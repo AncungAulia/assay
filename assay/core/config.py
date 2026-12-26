@@ -64,7 +64,7 @@ class Settings:
     proxy_host: str = field(default_factory=lambda: _env("PROXY_HOST", "0.0.0.0"))
     proxy_port: int = field(default_factory=lambda: _int("PROXY_PORT", 8800))
     # bump when validator logic changes
-    spec_version: int = field(default_factory=lambda: _int("SPEC_VERSION", 4))
+    spec_version: int = field(default_factory=lambda: _int("SPEC_VERSION", 5))
     log_level: str = field(default_factory=lambda: _env("LOG_LEVEL", "INFO"))
 
 

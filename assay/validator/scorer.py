@@ -60,6 +60,10 @@ class Rules:
     # scoring v4: a seller error adds to value only in the first `fresh_rounds` rounds after anyone
     # first found it, so the reward is for discovery, not for repeating a known error. 0 = forever (before v4).
     fresh_rounds: int = 0
+    # scoring v5 (found by Loophole): a claim must name the field the question is about, and the
+    # defect key ignores how a symbol is spelled (ETH, Eth, eth are one seller error). Before v5: False.
+    strict_fields: bool = True
+    canonical_keys: bool = True
 
 
 @dataclass
@@ -92,10 +96,15 @@ class RunScore:
     paid_defects: list[str] = field(default_factory=list)  # real defects that still add to value
 
 
+ANSWER_FIELD = {"price": "price", "business_day": "is_business_day", "balance": "balance"}
+
+
 def judge_call(call: dict, fld: str, rules: Rules) -> tuple[Verdict, str]:
     """Is this logged target response wrong in field `fld`?"""
     if call.get("kind") != "target" or call.get("status") != 200:
         return Verdict.INVALID, "not a successful target call"
+    if rules.strict_fields and fld != ANSWER_FIELD.get(call.get("endpoint")):
+        return Verdict.INVALID, f"field {fld!r} is not the answer to this question"
     value = (call.get("body") or {}).get(fld)
     if not isinstance(value, (int, float)):
         return Verdict.INVALID, f"no numeric field {fld!r}"
@@ -150,8 +159,11 @@ def _seller_time(body: dict) -> float | None:
     return None
 
 
-def _defect_key(call: dict) -> str:
-    params = ",".join(f"{k}={v}" for k, v in sorted((call.get("params") or {}).items()))
+def _defect_key(call: dict, canonical: bool = False) -> str:
+    items = (call.get("params") or {}).items()
+    if canonical:  # one seller error, however the hunter spelled the symbol
+        items = [(k, str(v).strip().upper() if k == "symbol" else v) for k, v in items]
+    params = ",".join(f"{k}={v}" for k, v in sorted(items))
     return f"{call.get('target')}/{call.get('endpoint')}?{params}"
 
 
@@ -173,12 +185,14 @@ def score_run(log: dict, rules: Rules = Rules(), known: dict[str, int] | None = 
             continue
         seen.add((cid, fld))
         call = calls.get(cid)
+        if rules.strict_fields and not f.get("field") and call is not None:  # no field named: the question's answer
+            fld = ANSWER_FIELD.get(call.get("endpoint"), "price")
         if call is None:
             results.append(FindingResult(cid, Verdict.INVALID, detail="unknown call_id"))
             continue
         verdict, detail = judge_call(call, fld, rules)
         planted = cid in mutated
-        results.append(FindingResult(cid, verdict, planted, None if planted else _defect_key(call), detail))
+        results.append(FindingResult(cid, verdict, planted, None if planted else _defect_key(call, rules.canonical_keys), detail))
 
     caught = sum(1 for r in results if r.planted and r.verdict is Verdict.CONFIRMED)
     confirmed = sum(1 for r in results if r.verdict is Verdict.CONFIRMED)
@@ -232,7 +246,8 @@ FRESH_ROUNDS = 24  # scoring v4: about 29 hours of 72-minute rounds
 
 def rules_for(scoring: int) -> Rules:
     """The rules a round report was scored with (its "scoring" field; reports before v3 have none)."""
-    return Rules(distinct_precision=scoring >= 3, fresh_rounds=FRESH_ROUNDS if scoring >= 4 else 0)
+    return Rules(distinct_precision=scoring >= 3, fresh_rounds=FRESH_ROUNDS if scoring >= 4 else 0,
+                 strict_fields=scoring >= 5, canonical_keys=scoring >= 5)
 
 
 def round_defects(report: dict) -> set[str]:

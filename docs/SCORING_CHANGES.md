@@ -1,5 +1,27 @@
 # Scoring changes
 
+## Version 5, 26 Dec 2026
+
+**Before:** a claim could name any number in a seller's answer. A hunter could report an honest price
+with the field `ts`; the seller's timestamp was then compared with the price band and confirmed as a
+seller error. Also, `ETH`, `Eth` and `eth` gave three different defect keys, so one real seller error
+could be paid several times.
+
+**Now:** a claim counts only for the field the question is about (`price`, `is_business_day` or
+`balance`); any other field is invalid and lowers precision. A claim with no field means that answer. In
+the defect key the symbol is trimmed and upper-cased, so a seller error is one error however it was
+spelled. Keys for symbols as the manifest lists them do not change, so the `known_defects` ledger
+carries on. Every round report carries `"scoring": 5`, and `assay.verify` rescores older reports with
+the old rules.
+
+**Found by:** Loophole, who ran their search on our version 4 scorer in their own simulation and reported
+both privately. In their runs the `ts` hunter won 48 of 48 rounds and the spelling hunter 40 of 48. They
+tried nothing on testnet.
+
+**Effect on past rounds:** none. No testnet claim used another field or another spelling; rescoring all
+428 runs from rounds 24175 to 24286 with the new rules gives the same result for every one. Tests:
+`tests/unit/test_scorer.py`.
+
 ## Version 4, 26 Dec 2026
 
 **Before:** a seller error paid every round, for as long as it stayed wrong. Since version 2 the same

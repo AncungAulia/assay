@@ -249,3 +249,31 @@ def test_v4_ledger_starts_at_the_first_v4_round_and_keeps_first_rounds():
     assert known_after(rep(10, 3, None, ["a"])) == {}                   # a v3 round starts nothing
     assert known_after(rep(11, 4, {}, ["a"])) == {"a": 11}
     assert known_after(rep(12, 4, {"a": 11}, ["a", "b"])) == {"a": 11, "b": 12}
+
+
+def test_v5_a_claim_must_name_the_field_the_question_is_about():
+    # Found by Loophole: an honest price with a "ts" field was compared with the price band.
+    c = call("t1", 100.0, symbol="SOL")
+    c["body"]["ts"] = 1_766_700_000
+    assert judge_call(c, "ts", Rules(strict_fields=False))[0] is Verdict.CONFIRMED  # the old hole
+    assert judge_call(c, "ts", Rules())[0] is Verdict.INVALID
+    log = {"calls": CALLS + [c], "findings": [{"call_id": "m1", "field": "price"}, {"call_id": "m2", "field": "price"},
+                                              {"call_id": "t1", "field": "ts"}]}
+    s = score_run(log)
+    assert s.real_defects == [] and s.invalid == 1 and s.value == 0
+
+
+def test_v5_a_claim_without_a_field_means_the_answer_of_its_question():
+    c = {"call_id": "b1", "kind": "target", "status": 200, "target": "nager", "endpoint": "business_day",
+         "params": {"country": "JP", "date": "2026-12-28"}, "body": {"is_business_day": False},
+         "mutant": None, "oracle": {"fact": "business_day", "truth": [True]}}
+    s = score_run({"calls": CALLS + [c], "findings": [{"call_id": "m1", "field": "price"}, {"call_id": "b1"}]})
+    assert s.real_defects == ["nager/business_day?country=JP,date=2026-12-28"]
+
+
+def test_v5_spelling_a_symbol_differently_is_the_same_seller_error():
+    calls = CALLS + [call("e1", 104.0, symbol="Eth"), call("e2", 104.0, symbol="eth "), call("e3", 104.0, symbol="ETH")]
+    log = log_with(["m1", "m2", "e1", "e2", "e3"], calls)
+    assert score_run(log, Rules(canonical_keys=False)).value == 3  # the old hole
+    s = score_run(log)
+    assert s.real_defects == ["beta/price?symbol=ETH"] and s.value == 1

@@ -61,6 +61,7 @@ call id you need to report this answer. Asking the same question again gives a n
 
 `POST /v1/findings` — a JSON list `[{"call_id": "...", "field": "price", "note": "why"}]`. `field` is the
 wrong field in the answer (`price`, or the `field` from the manifest). Each post replaces the last one.
+A claim about any other field is invalid.
 
 ## Scoring
 
