@@ -16,7 +16,7 @@ AI agents now **buy data per call**: a price, whether a date is a business day, 
 ![SDK](https://img.shields.io/badge/bittensor%20SDK-11.3.11-444444?style=for-the-badge)
 ![Rounds](https://img.shields.io/badge/testnet%20rounds-112%20in%20a%20row-8A5A00?style=for-the-badge)
 ![Verify](https://img.shields.io/badge/verify-109%20MATCH%20%C2%B7%200%20MISMATCH-2E7D32?style=for-the-badge)
-![Tests](https://img.shields.io/badge/tests-156%20unit-2E7D32?style=for-the-badge)
+![Tests](https://img.shields.io/badge/tests-152%20unit-2E7D32?style=for-the-badge)
 ![Licence](https://img.shields.io/badge/licence-MIT-2E7D32?style=for-the-badge)
 
 <br>
@@ -142,7 +142,7 @@ It runs from the next round. Your result appears in the round reports.
 
 ```bash
 pip install -e .[dev]
-pytest                                   # 156 unit tests
+pytest                                   # 152 unit tests
 python scripts/hunt_local.py hunters/naive hunters/repeat     # sandbox only, no chain
 scripts/localnet.sh && scripts/bootstrap_local.sh             # a local chain with the subnet and 3 miners
 python scripts/benchmark.py --reps 10    # the attack benchmark
