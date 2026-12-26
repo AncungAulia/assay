@@ -29,7 +29,7 @@ import sys
 from pathlib import Path
 
 from .protocol import exam_seed, mutation_for
-from .validator.scorer import round_weights, score_run
+from .validator.scorer import Rules, round_weights, score_run
 
 
 def read_log(logs: Path, run: str) -> dict | None:
@@ -107,7 +107,7 @@ def verify_round(report: dict, logs: Path, netuid: int) -> tuple[str, list[str]]
         bad = check_mutants(log, seed)
         if bad:
             return MISMATCH, [f"{label}: {bad}"]
-        got = score_run(log).score
+        got = score_run(log, Rules(distinct_precision=report.get("scoring", 2) >= 3)).score
         reported = (entry.get("score") or {}).get("score")
         if reported is None or not math.isclose(got, reported, rel_tol=1e-9, abs_tol=1e-12):
             return MISMATCH, [f"{label}: rescored {got} but the report says {reported}"]

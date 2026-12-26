@@ -124,3 +124,14 @@ def test_missing_log_is_incomplete_not_mismatch(tmp_path):
     (tmp_path / "s.jsonl").unlink()
     status, notes = verify_round(report, tmp_path, NETUID)
     assert status == "INCOMPLETE" and "not found" in notes[-1]
+
+
+def test_reports_before_scoring_v3_are_rescored_with_the_old_precision(tmp_path):
+    from assay.validator.scorer import Rules, score_run
+    calls = [{"call_id": f"r{i}", "kind": "target", "status": 200, "target": "beta", "endpoint": "price",
+              "params": {"symbol": "SOL"}, "body": {"price": 104.0}, "mutant": None,
+              "oracle": {"quotes": {"ex1": 100.0, "ex2": 100.1, "ex3": 99.95}}} for i in range(3)]
+    calls.append({**calls[0], "call_id": "ok", "params": {"symbol": "TAO"}, "body": {"price": 100.0}})
+    log = {"calls": calls, "findings": [{"call_id": c["call_id"], "field": "price"} for c in calls]}
+    assert score_run(log, Rules(distinct_precision=False)).precision == 0.75
+    assert score_run(log).precision == 0.5

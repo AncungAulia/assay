@@ -54,6 +54,9 @@ class Rules:
     min_refs: int = 2
     max_skew_s: float = 30.0  # seller timestamp vs reference snapshot; older -> judged as of its own timestamp
     max_asof_age_s: float = 3600.0  # older than this -> disputed
+    # scoring v3: in precision, a seller error confirmed on several calls counts once (as in value),
+    # so repeating one known error cannot buy a pass for false claims. Rounds before v3 used False.
+    distinct_precision: bool = True
 
 
 @dataclass
@@ -82,6 +85,7 @@ class RunScore:
     score: float
     findings: list[FindingResult] = field(default_factory=list)
     practice_defects: list[str] = field(default_factory=list)  # found, but not paid
+    confirmed_distinct: int = 0  # planted errors caught + distinct seller errors confirmed
 
 
 def judge_call(call: dict, fld: str, rules: Rules) -> tuple[Verdict, str]:
@@ -181,14 +185,16 @@ def score_run(log: dict, rules: Rules = Rules()) -> RunScore:
 
     planted = len(planted_ids)
     recall = caught / planted if planted else 0.0
-    judged = confirmed + false + invalid
-    precision = confirmed / judged if judged else 0.0
+    distinct = caught + len(found)
+    counted = distinct if rules.distinct_precision else confirmed
+    judged = counted + false + invalid
+    precision = counted / judged if judged else 0.0
     gate = planted > 0 and recall >= rules.min_recall and precision >= rules.min_precision
     trust = recall * precision**2
     value = float(len(real))
     score = trust * value if gate else 0.0
     return RunScore(planted, caught, confirmed, false, disputed, invalid, real,
-                    recall, precision, gate, trust, value, score, results, practice)
+                    recall, precision, gate, trust, value, score, results, practice, distinct)
 
 
 def round_weights(scores: dict[int, float], baseline: float, first_seen: dict[int, int] | None = None,

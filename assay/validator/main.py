@@ -50,6 +50,7 @@ log = logging.getLogger("assay.validator")
 ROUND_ATTEMPTS = 3  # give up on a round after this many failures
 CHAIN_TIMEOUT = 120  # seconds; a silent connection counts as a lost one
 BASELINE_DIR = Path(__file__).resolve().parents[2] / "hunters" / "naive"
+SCORING_VERSION = 3  # written into every round report; assay.verify picks the matching rules
 
 
 @dataclass
@@ -143,7 +144,8 @@ class Validator:
         rnd = round_of_block(block, self.s.round_blocks)
         subs = await self.read_submissions(client, block)
         seen_block = {uid: sub.first_seen for uid, sub in subs.items() if sub.first_seen is not None}
-        report: dict = {"round": rnd, "block": block, "world": self.s.world, "baseline": None, "miners": {}, "weights": None}
+        report: dict = {"round": rnd, "block": block, "world": self.s.world, "scoring": SCORING_VERSION,
+                        "baseline": None, "miners": {}, "weights": None}
 
         # Hunters and downloads run in a thread: blocking the event loop stops the websocket's keepalive.
         # one shared exam per round: same tape, same public mutant seed for the baseline and every miner

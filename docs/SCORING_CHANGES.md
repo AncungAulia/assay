@@ -1,5 +1,23 @@
 # Scoring changes
 
+## Version 3, 26 Dec 2026
+
+**Before:** in precision, every confirmed claim counted, even when several calls asked a seller the same
+question and got the same wrong answer. A hunter could report every answer as wrong and pad the claims
+with one known seller error asked again and again: each repeat was another "confirmed", enough to lift
+precision over the 0.6 gate.
+
+**Now:** precision counts each seller error once, as `value` already did. Planted errors still count per
+call, because each is a separate alteration. Every round report carries `"scoring": 3`, and
+`assay.verify` rescores older reports with the old rule.
+
+**Found by:** an outside reviewer during the hackathon, who reported it privately first. On the simulated
+world it passed the gate in 12 of 12 rounds, with a mean score of 6.5 and about 40 false claims a round;
+honest hunters still scored more. It was not seen on testnet.
+
+**Effect on past rounds:** none. Rescoring all 428 runs from rounds 24175 to 24286 with the new rule
+gives the same gate and score for every one. Tests: `tests/unit/test_scorer.py`.
+
 ## Version 2, 21 Dec 2026, from round 24187
 
 **Before:** a wrong answer from one of the validator's own simulated sellers earned the same as a wrong

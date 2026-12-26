@@ -200,3 +200,25 @@ def test_defects_of_practice_sellers_are_not_paid():
     assert (old.score, old.real_defects, old.practice_defects, old.recall, old.precision) == (0.0, [], ["beta/price?symbol=ETH"], 1.0, 1.0)
     assert (new.score, new.real_defects) == (1.0, ["shop/price?symbol=ETH"])
     assert round_weights({1: old.score}, 0.0) == {0: 1.0} and round_weights({1: old.score, 4: new.score}, 0.0) == {4: 1.0}
+
+
+def test_repeating_one_known_error_cannot_buy_a_pass_for_false_claims():
+    """Scoring v3 (reported by an outside reviewer): report everything, padded with one seller error
+    asked again and again. Each repeat used to count as another confirmed claim in precision."""
+    calls = [call("m1", 108.0, mutant=True), call("m2", 93.0, mutant=True, symbol="ETH")]
+    calls += [call(f"ok{i}", 100.0, symbol=f"S{i}", target="alpha") for i in range(10)]   # 10 false claims
+    calls += [call(f"r{i}", 104.0, symbol="SOL") for i in range(20)]                     # one error, 20 calls
+    log = log_with([c["call_id"] for c in calls], calls)
+
+    old = score_run(log, Rules(distinct_precision=False))
+    assert old.gate and old.score > 0                       # 22 / 32 = 0.69 -> passed before v3
+
+    new = score_run(log)
+    assert new.confirmed == 22 and new.confirmed_distinct == 3   # 2 planted + 1 distinct seller error
+    assert new.precision == pytest.approx(3 / 13)
+    assert not new.gate and new.score == 0.0
+
+
+def test_v3_leaves_an_honest_hunter_that_reports_a_repeated_error_unchanged():
+    s = score_run(log_with(["m1", "m2", "r1", "r2"], CALLS))
+    assert (s.precision, s.gate, s.score) == (1.0, True, 1.0)
