@@ -18,7 +18,7 @@ pip install -e .
 python -m assay.verify evidence/testnet-743/rounds --logs evidence/testnet-743/proxy
 ```
 
-Expected last line: `109/112 rounds MATCH, 0 MISMATCH, 3 INCOMPLETE`. The three incomplete rounds are
+Expected last line: `114/117 rounds MATCH, 0 MISMATCH, 3 INCOMPLETE`. The three incomplete rounds are
 explained in the table (two from before the seed was recorded, one missing log). Add `--network test`
 to also check the block hashes on chain.
 

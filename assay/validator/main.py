@@ -128,7 +128,7 @@ class Validator:
     def evaluate(self, label: str, hunter_dir: Path, exam: str, seed: str,
                  known: dict[str, int] | None = None, rnd: int | None = None) -> dict:
         run = secrets.token_hex(12)
-        self._admin("POST", "/admin/runs", {"run": run, "miner": label, "exam": exam, "seed": seed})
+        self._admin("POST", "/admin/runs", {"run": run, "miner": label, "exam": exam, "seed": seed, "round": rnd})
         res = sandbox.run_hunter(hunter_dir, run, self.s)
         runlog = self._admin("GET", f"/admin/runs/{run}")
         sc = score_run(runlog, rules_for(SCORING_VERSION), known, rnd)

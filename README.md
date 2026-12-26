@@ -14,8 +14,8 @@ AI agents now **buy data per call**: a price, whether a date is a business day, 
 
 ![Bittensor](https://img.shields.io/badge/Bittensor-testnet%20netuid%20743-1F1F1F?style=for-the-badge)
 ![SDK](https://img.shields.io/badge/bittensor%20SDK-11.3.11-444444?style=for-the-badge)
-![Rounds](https://img.shields.io/badge/testnet%20rounds-112%20in%20a%20row-8A5A00?style=for-the-badge)
-![Verify](https://img.shields.io/badge/verify-109%20MATCH%20%C2%B7%200%20MISMATCH-2E7D32?style=for-the-badge)
+![Rounds](https://img.shields.io/badge/testnet%20rounds-117%20in%20a%20row-8A5A00?style=for-the-badge)
+![Verify](https://img.shields.io/badge/verify-114%20MATCH%20%C2%B7%200%20MISMATCH-2E7D32?style=for-the-badge)
 ![Tests](https://img.shields.io/badge/tests-156%20unit-2E7D32?style=for-the-badge)
 ![Licence](https://img.shields.io/badge/licence-MIT-2E7D32?style=for-the-badge)
 
@@ -27,8 +27,8 @@ AI agents now **buy data per call**: a price, whether a date is a business day, 
 |---|---|
 | **Guide for judges** | **[JUDGE.md](JUDGE.md)** |
 | **Subnet** | Bittensor testnet, **netuid 743**. The validator has run every 360 blocks (about 72 minutes) since 20 Dec 2026 |
-| **Every round, published** | **[evidence/testnet-743/ROUNDS.md](evidence/testnet-743/ROUNDS.md)**: rounds 24175 to 24286, no gaps, weights set in 111 of 112. Round reports and the proxy log of every run are in the same folder |
-| **Check it yourself** | `python -m assay.verify evidence/testnet-743/rounds --logs evidence/testnet-743/proxy` rescores every run offline: **109 MATCH, 0 MISMATCH, 3 INCOMPLETE** |
+| **Every round, published** | **[evidence/testnet-743/ROUNDS.md](evidence/testnet-743/ROUNDS.md)**: rounds 24175 to 24291, no gaps, weights set in 116 of 117. Round reports and the proxy log of every run are in the same folder |
+| **Check it yourself** | `python -m assay.verify evidence/testnet-743/rounds --logs evidence/testnet-743/proxy` rescores every run offline: **114 MATCH, 0 MISMATCH, 3 INCOMPLETE** |
 | **Attack benchmark** | **[benchmark/results.md](benchmark/results.md)**: spammers, copies, replays and guessers score 0; switching off one defence at a time shows which attack it stops |
 | **Write a hunter** | **[docs/HUNTER_GUIDE.md](docs/HUNTER_GUIDE.md)**: one Python file, standard library only, no GPU, no server |
 | **Hunters on chain** | [assay-hunter-repeat](https://github.com/AncungAulia/assay-hunter-repeat) (honest), [assay-hunter-copycat](https://github.com/AncungAulia/assay-hunter-copycat) (renamed copy), [assay-hunter-spammer](https://github.com/AncungAulia/assay-hunter-spammer) (reports everything), [assay-hunter-m4](https://github.com/AncungAulia/assay-hunter-m4) (written from the public guide only, locked on chain before it was tested) |
@@ -113,7 +113,7 @@ Loophole then ran their search on the v4 scorer in their own simulation and foun
 
 From [ROUNDS.md](evidence/testnet-743/ROUNDS.md), generated from the validator's own reports:
 
-- **112 rounds in a row** (24175 to 24286), weights set on chain in 111.
+- **117 rounds in a row** (24175 to 24291), weights set on chain in 116.
 - Since scoring v2 (round 24187, only third-party errors are paid): **100 rounds, champion uid 4 in all 100**. The errors it found are in a free public holiday list: Japan's 2026-09-22 national holiday and 2027-03-22 substitute holiday are missing, so a business-day check built on it calls both days working days. The list's maintainers have been told.
 - The renamed copy (uid 2) was rejected by the AST fingerprint in **100 miner-rounds**. The spammer (uid 3) was stopped by the gate every time.
 - From scoring v4 (26 Dec 2026) those two holiday errors pay for 24 more rounds only. After that, rounds burn until a hunter finds a new error.

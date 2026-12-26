@@ -97,6 +97,7 @@ class Exam:
     seed: str
     tape: dict[tuple, tuple] = field(default_factory=dict)
     replay: dict | None = None  # {"targets": [...], "references": [...], "symbols": [...]}
+    countries: tuple[str, ...] = facts.COUNTRIES  # regions offered in this exam's round (facts.countries_for)
 
 
 @dataclass
@@ -133,6 +134,11 @@ def _params(request: Request, allowed: tuple[str, ...]) -> dict[str, str]:
     if extra:
         raise HTTPException(400, f"parameters not allowed: {sorted(extra)}")
     return {k: request.query_params[k][:64] for k in allowed if k in request.query_params}
+
+
+def _offered(run: Run, params: dict[str, str]) -> None:
+    if run.exam.replay is None and "country" in params and params["country"] not in run.exam.countries:
+        raise HTTPException(400, f"country must be one of {list(run.exam.countries)} in this round")
 
 
 def _log(run: Run, record: dict) -> None:
@@ -234,13 +240,13 @@ def _record_call(run: Run, kind: str, target: str, endpoint: str, params: dict, 
 
 
 # --- hunter API ---------------------------------------------------------------
-def _fact_manifest(targets: dict, references: dict) -> dict:
+def _fact_manifest(targets: dict, references: dict, countries: tuple[str, ...] = facts.COUNTRIES) -> dict:
     if not targets:
         return {}
     return {
         "targets": {t: {e: {"params": list(spec[1]), "field": spec[2][0]} for e, spec in eps.items()} for t, eps in targets.items()},
         "references": {s: {e: {"params": list(spec[1])} for e, spec in eps.items()} for s, eps in references.items()},
-        "countries": list(facts.COUNTRIES), "years": list(facts.YEARS),
+        "countries": list(countries), "years": list(facts.YEARS),
         "addresses": list(facts.ADDRESSES), "assets": list(facts.ASSETS),
     }
 
@@ -260,7 +266,7 @@ def manifest(x_assay_run: str | None = Header(default=None)):
         "references": {s: {e: {"params": list(spec[1])} for e, spec in eps.items()} for s, eps in REFERENCES.items()},
         "practice": sorted(PRACTICE),
         "symbols": SYMBOLS,
-        "facts": _fact_manifest(FACTS, FACT_REFERENCES),
+        "facts": _fact_manifest(FACTS, FACT_REFERENCES, _run(x_assay_run).exam.countries),
         "tolerance": 0.005,
         "max_calls": MAX_CALLS_PER_RUN,
     }
@@ -276,6 +282,7 @@ def call(target: str, endpoint: str, request: Request, x_assay_run: str | None =
         raise HTTPException(404, "unknown target endpoint")
     path, allowed, numeric = spec
     params = _params(request, allowed)
+    _offered(run, params)
     _check_budget(run)
 
     def fill():
@@ -318,6 +325,7 @@ def ref(source: str, endpoint: str, request: Request, x_assay_run: str | None = 
         raise HTTPException(404, "unknown reference endpoint")
     path, allowed = spec
     params = _params(request, allowed)
+    _offered(run, params)
     _check_budget(run)
     status, body, *_ = _taped(run, ("ref", source, endpoint, tuple(sorted(params.items()))), lambda: _fetch(path, params))
     rec = _record_call(run, "ref", source, endpoint, params, status, body, None)
@@ -356,7 +364,9 @@ def create_run(body: dict = Body(...), x_admin_token: str | None = Header(defaul
     exam_id = str(body.get("exam") or f"private-{body['run']}")
     exam = EXAMS.get(exam_id)
     if exam is None:
-        exam = EXAMS[exam_id] = Exam(exam=exam_id, seed=str(body["seed"]))
+        rnd = body.get("round")
+        exam = EXAMS[exam_id] = Exam(exam=exam_id, seed=str(body["seed"]),
+                                     countries=facts.countries_for(int(rnd) if rnd is not None else None))
     run = Run(run=str(body["run"]), miner=str(body.get("miner", "")), exam=exam)
     RUNS[run.run] = run
     _log(run, {"type": "start", "miner": run.miner, "t": run.started})

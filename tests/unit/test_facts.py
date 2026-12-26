@@ -102,3 +102,50 @@ def test_planting_never_hides_a_real_wrong_yes_no(monkeypatch, tmp_path):
     assert get("wrong") is True and get("right") is True
     calls = c.get("/admin/runs/z1", headers={"X-Admin-Token": "a"}).json()["calls"]
     assert [x["mutant"] is not None for x in calls] == [False, True]
+
+
+UK = {"england-and-wales": {"events": [{"date": f"2027-0{m}-0{d}"} for m in range(1, 9) for d in (5,)]},
+      "scotland": {"events": [{"date": f"2027-0{m}-05"} for m in range(1, 10)]},
+      "northern-ireland": {"events": [{"date": f"2027-0{m}-06"} for m in range(1, 9)] + [{"date": "2027-09-13"}]}}
+for _div in UK.values():  # a full 2026 too, or the list is not truth (test_an_incomplete_official_list_is_not_truth)
+    _div["events"] += [{"date": "2026" + e["date"][4:]} for e in _div["events"]]
+HK = {"vcalendar": [{"vevent": [{"dtstart": [f"{y}{m:02d}07", {"value": "DATE"}]} for m in range(1, 10) for y in (2026, 2027)]}]}
+NAGER_GB_2027 = [{"date": "2027-01-05", "global": False, "counties": ["GB-ENG", "GB-NIR", "GB-SCT", "GB-WLS"]},
+                 {"date": "2027-09-11", "global": False, "counties": ["GB-NIR"]}]  # made up: a holiday not moved off a Saturday
+
+
+def regions_http(url, data=None):
+    if url == facts.GOV_UK:
+        return json.dumps(UK).encode()
+    if url == facts.HK_1823:
+        return ("\ufeff" + json.dumps(HK)).encode("utf-8")
+    if url.endswith("/2027/GB"):
+        return json.dumps(NAGER_GB_2027).encode()
+    if url.endswith("/2027/HK"):
+        return json.dumps([{"date": "2027-01-07", "global": True, "counties": None}]).encode()
+    raise AssertionError(url)
+
+
+def test_new_regions_read_their_own_official_list():
+    f = Facts(regions_http)
+    assert f.truth_business_day("GB-NIR", "2027-09-13") is False
+    assert f.ask_business_day("nager", "GB-NIR", "2027-09-13")["is_business_day"] is True
+    assert f.ask_business_day("nager", "GB-SCT", "2027-01-05")["is_business_day"] is False  # a region holiday
+    assert f.ask_business_day("nager", "GB", "2027-09-13")["is_business_day"] is True  # England keeps working
+    assert f.truth_business_day("GB-SCT", "2027-01-05") is False and f.truth_business_day("HK", "2027-01-07") is False
+    assert f.ask_business_day("nager", "HK", "2027-01-07")["is_business_day"] is False
+
+
+def test_new_regions_are_offered_only_from_their_round(monkeypatch, tmp_path):
+    first = facts.REGIONS_FROM_ROUND
+    assert facts.countries_for(first - 1) == ("JP", "GB") and facts.countries_for(first) == facts.COUNTRIES
+    monkeypatch.setattr(proxy, "ADMIN_TOKEN", "a")
+    monkeypatch.setattr(proxy, "LOG_DIR", tmp_path)
+    monkeypatch.setattr(proxy, "_fetch", lambda path, params: (200, {"is_business_day": True}))
+    monkeypatch.setattr(proxy, "FACTS", {"nager": {"business_day": ("/facts/nager/business_day", ("country", "date"), ("is_business_day",))}})
+    c, a = TestClient(proxy.app), {"X-Admin-Token": "a"}
+    for run, rnd in (("early", first - 1), ("late", first)):
+        c.post("/admin/runs", json={"run": run, "seed": "s", "exam": run, "round": rnd}, headers=a)
+    ask = lambda run: c.get("/v1/call/nager/business_day?country=GB-SCT&date=2027-01-05", headers={"X-Assay-Run": run}).status_code
+    assert c.get("/v1/manifest", headers={"X-Assay-Run": "early"}).json()["facts"]["countries"] == ["JP", "GB"]
+    assert ask("early") == 400 and ask("late") == 200

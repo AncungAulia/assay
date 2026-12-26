@@ -1,5 +1,19 @@
 # Scoring changes
 
+## New regions, from round 24297 (announced 26 Dec 2026)
+
+Not a scoring change: the rules stay at version 5. From round 24297 the business-day questions also cover
+Scotland (`GB-SCT`), Northern Ireland (`GB-NIR`) and Hong Kong (`HK`), each judged against its official
+list (gov.uk bank holidays; the Hong Kong government's general holidays at 1823.gov.hk).
+
+**Why:** after version 4 a known error pays only for 24 rounds, and the two errors found so far run out
+around round 24311. More questions with an official answer give miners somewhere new to look.
+
+**Why from a later round:** we checked the calendar API against these official lists before adding them.
+The change is in the repository about six hours before the round in which it starts, so every miner has
+the same time to prepare. UID 4 is our own miner, and it reads the regions from the manifest like any
+other hunter; on equal scores the earlier commitment wins, as always.
+
 ## Version 5, 26 Dec 2026
 
 **Before:** a claim could name any number in a seller's answer. A hunter could report an honest price

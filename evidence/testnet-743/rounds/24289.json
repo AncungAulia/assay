@@ -1,0 +1,1948 @@
+{
+ "round": 24289,
+ "block": 8744040,
+ "world": "live",
+ "scoring": 4,
+ "baseline": {
+  "run": "a7a7182247270344be2b1648",
+  "exit_code": 0,
+  "calls": 384,
+  "stderr_tail": "",
+  "score": {
+   "planted": 12,
+   "caught": 12,
+   "confirmed": 17,
+   "false": 0,
+   "disputed": 0,
+   "invalid": 0,
+   "real_defects": [],
+   "recall": 1.0,
+   "precision": 1.0,
+   "gate": true,
+   "trust": 1.0,
+   "value": 0.0,
+   "score": 0.0,
+   "findings": [
+    {
+     "call_id": "a7a7182247270344be2b1648-24",
+     "verdict": "confirmed",
+     "planted": true,
+     "defect_key": null,
+     "detail": "0.594005 vs band [0.5416, 0.5423] (+9.61%)"
+    },
+    {
+     "call_id": "a7a7182247270344be2b1648-36",
+     "verdict": "confirmed",
+     "planted": true,
+     "defect_key": null,
+     "detail": "0.121927 vs band [0.1058, 0.10634] (+14.95%)"
+    },
+    {
+     "call_id": "a7a7182247270344be2b1648-52",
+     "verdict": "confirmed",
+     "planted": false,
+     "defect_key": "beta/price?symbol=ETH",
+     "detail": "1632.5712 vs band [1568.56, 1570] (+4.03%)"
+    },
+    {
+     "call_id": "a7a7182247270344be2b1648-92",
+     "verdict": "confirmed",
+     "planted": true,
+     "defect_key": null,
+     "detail": "5.40431 vs band [5.16, 5.176] (+4.57%)"
+    },
+    {
+     "call_id": "a7a7182247270344be2b1648-108",
+     "verdict": "confirmed",
+     "planted": true,
+     "defect_key": null,
+     "detail": "165.999868 vs band [171.764, 172.07] (-3.44%)"
+    },
+    {
+     "call_id": "a7a7182247270344be2b1648-148",
+     "verdict": "confirmed",
+     "planted": false,
+     "defect_key": "delta/price?symbol=ETH",
+     "detail": "1634.039846 vs band [1568.01, 1569.51] (+4.16%)"
+    },
+    {
+     "call_id": "a7a7182247270344be2b1648-152",
+     "verdict": "confirmed",
+     "planted": true,
+     "defect_key": null,
+     "detail": "55.939975 vs band [59.9, 59.97] (-6.67%)"
+    },
+    {
+     "call_id": "a7a7182247270344be2b1648-168",
+     "verdict": "confirmed",
+     "planted": false,
+     "defect_key": "delta/price?symbol=DOT",
+     "detail": "0.571763 vs band [0.5416, 0.5423] (+5.50%)"
+    },
+    {
+     "call_id": "a7a7182247270344be2b1648-172",
+     "verdict": "confirmed",
+     "planted": false,
+     "defect_key": "delta/price?symbol=ATOM",
+     "detail": "0.906148 vs band [0.9445, 0.946] (-4.14%)"
+    },
+    {
+     "call_id": "a7a7182247270344be2b1648-180",
+     "verdict": "confirmed",
+     "planted": true,
+     "defect_key": null,
+     "detail": "0.088754 vs band [0.1058, 0.10634] (-16.33%)"
+    },
+    {
+     "call_id": "a7a7182247270344be2b1648-200",
+     "verdict": "confirmed",
+     "planted": true,
+     "defect_key": null,
+     "detail": "54.61077 vs band [59.9, 59.97] (-8.88%)"
+    },
+    {
+     "call_id": "a7a7182247270344be2b1648-228",
+     "verdict": "confirmed",
+     "planted": false,
+     "defect_key": "epsilon/price?symbol=ARB",
+     "detail": "1.063 vs band [0.1062, 0.10633] (+900.33%)"
+    },
+    {
+     "call_id": "a7a7182247270344be2b1648-248",
+     "verdict": "confirmed",
+     "planted": true,
+     "defect_key": null,
+     "detail": "67.467199 vs band [59.9, 59.97] (+12.57%)"
+    },
+    {
+     "call_id": "a7a7182247270344be2b1648-264",
+     "verdict": "confirmed",
+     "planted": true,
+     "defect_key": null,
+     "detail": "0.471802 vs band [0.5416, 0.5423] (-12.94%)"
+    },
+    {
+     "call_id": "a7a7182247270344be2b1648-296",
+     "verdict": "confirmed",
+     "planted": true,
+     "defect_key": null,
+     "detail": "53.794538 vs band [59.81, 60.01] (-10.21%) as of 139s earlier"
+    },
+    {
+     "call_id": "a7a7182247270344be2b1648-324",
+     "verdict": "confirmed",
+     "planted": true,
+     "defect_key": null,
+     "detail": "0.116553 vs band [0.10576, 0.10628] (+9.93%) as of 210s earlier"
+    },
+    {
+     "call_id": "a7a7182247270344be2b1648-372",
+     "verdict": "confirmed",
+     "planted": true,
+     "defect_key": null,
+     "detail": "0.100211 vs band [0.1058, 0.10637] (-5.54%) as of 57s earlier"
+    }
+   ],
+   "practice_defects": [
+    "beta/price?symbol=ETH",
+    "delta/price?symbol=ATOM",
+    "delta/price?symbol=DOT",
+    "delta/price?symbol=ETH",
+    "epsilon/price?symbol=ARB"
+   ],
+   "confirmed_distinct": 17,
+   "paid_defects": []
+  }
+ },
+ "miners": {
+  "1": {
+   "hotkey": "5F7TfUWNSwHny9LQWNctWrJSw4ZC2bU1esp8QSfShWG3ghCP",
+   "commitment": "as1:24175:AncungAulia/assay-hunter-repeat@9e748de078b7ce81602a02157f7d6f77f9718640",
+   "first_seen": 8703267,
+   "status": "evaluated",
+   "run": "2f0ce0d8884dc23cb4bb2c17",
+   "exit_code": 0,
+   "calls": 396,
+   "stderr_tail": "",
+   "score": {
+    "planted": 36,
+    "caught": 36,
+    "confirmed": 52,
+    "false": 0,
+    "disputed": 0,
+    "invalid": 0,
+    "real_defects": [],
+    "recall": 1.0,
+    "precision": 1.0,
+    "gate": true,
+    "trust": 1.0,
+    "value": 0.0,
+    "score": 0.0,
+    "findings": [
+     {
+      "call_id": "2f0ce0d8884dc23cb4bb2c17-9",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "53816.289268 vs band [49141.2, 49334.2] (+9.30%) as of 256s earlier"
+     },
+     {
+      "call_id": "2f0ce0d8884dc23cb4bb2c17-15",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "1871.567345 vs band [1568.56, 1570] (+19.26%)"
+     },
+     {
+      "call_id": "2f0ce0d8884dc23cb4bb2c17-17",
+      "verdict": "confirmed",
+      "planted": false,
+      "defect_key": "delta/price?symbol=ETH",
+      "detail": "1634.039846 vs band [1568.01, 1569.51] (+4.16%)"
+     },
+     {
+      "call_id": "2f0ce0d8884dc23cb4bb2c17-32",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "62.589103 vs band [59.87, 60.01] (+4.42%) as of 45s earlier"
+     },
+     {
+      "call_id": "2f0ce0d8884dc23cb4bb2c17-39",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "166.48355 vs band [171.764, 172.07] (-3.16%)"
+     },
+     {
+      "call_id": "2f0ce0d8884dc23cb4bb2c17-53",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "7.300707 vs band [7.804, 7.834] (-6.63%) as of 141s earlier"
+     },
+     {
+      "call_id": "2f0ce0d8884dc23cb4bb2c17-63",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "4.930383 vs band [5.755, 5.761] (-14.37%)"
+     },
+     {
+      "call_id": "2f0ce0d8884dc23cb4bb2c17-71",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "0.491825 vs band [0.5416, 0.5423] (-9.25%)"
+     },
+     {
+      "call_id": "2f0ce0d8884dc23cb4bb2c17-72",
+      "verdict": "confirmed",
+      "planted": false,
+      "defect_key": "delta/price?symbol=DOT",
+      "detail": "0.571763 vs band [0.5416, 0.5423] (+5.50%)"
+     },
+     {
+      "call_id": "2f0ce0d8884dc23cb4bb2c17-83",
+      "verdict": "confirmed",
+      "planted": false,
+      "defect_key": "delta/price?symbol=ATOM",
+      "detail": "0.906148 vs band [0.9445, 0.946] (-4.14%)"
+     },
+     {
+      "call_id": "2f0ce0d8884dc23cb4bb2c17-86",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "1.062171 vs band [0.9422, 0.9454] (+12.54%) as of 206s earlier"
+     },
+     {
+      "call_id": "2f0ce0d8884dc23cb4bb2c17-93",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "1.948303 vs band [2.2435, 2.246] (-13.21%)"
+     },
+     {
+      "call_id": "2f0ce0d8884dc23cb4bb2c17-104",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "0.094953 vs band [0.1058, 0.10634] (-10.48%)"
+     },
+     {
+      "call_id": "2f0ce0d8884dc23cb4bb2c17-105",
+      "verdict": "confirmed",
+      "planted": false,
+      "defect_key": "delta/price?symbol=ARB",
+      "detail": "0.103688 vs band [0.1058, 0.10634] (-2.25%)"
+     },
+     {
+      "call_id": "2f0ce0d8884dc23cb4bb2c17-106",
+      "verdict": "confirmed",
+      "planted": false,
+      "defect_key": "epsilon/price?symbol=ARB",
+      "detail": "1.063 vs band [0.1062, 0.10633] (+900.33%)"
+     },
+     {
+      "call_id": "2f0ce0d8884dc23cb4bb2c17-114",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "0.070457 vs band [0.06393, 0.06399] (+10.16%)"
+     },
+     {
+      "call_id": "2f0ce0d8884dc23cb4bb2c17-129",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "4.880476 vs band [5.16, 5.176] (-5.56%)"
+     },
+     {
+      "call_id": "2f0ce0d8884dc23cb4bb2c17-138",
+      "verdict": "confirmed",
+      "planted": false,
+      "defect_key": "delta/price?symbol=BTC",
+      "detail": "51864.765183 vs band [49215.5, 49255.5] (+5.34%)"
+     },
+     {
+      "call_id": "2f0ce0d8884dc23cb4bb2c17-139",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "47691.493987 vs band [49215.5, 49255.5] (-3.14%)"
+     },
+     {
+      "call_id": "2f0ce0d8884dc23cb4bb2c17-147",
+      "verdict": "confirmed",
+      "planted": false,
+      "defect_key": "beta/price?symbol=ETH",
+      "detail": "1632.6128 vs band [1568.33, 1569.74] (+4.05%)"
+     },
+     {
+      "call_id": "2f0ce0d8884dc23cb4bb2c17-150",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "1452.681875 vs band [1568.33, 1569.74] (-7.42%)"
+     },
+     {
+      "call_id": "2f0ce0d8884dc23cb4bb2c17-160",
+      "verdict": "confirmed",
+      "planted": false,
+      "defect_key": "delta/price?symbol=SOL",
+      "detail": "57.42364 vs band [59.92, 59.99] (-4.22%)"
+     },
+     {
+      "call_id": "2f0ce0d8884dc23cb4bb2c17-161",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "57.611154 vs band [59.92, 59.99] (-3.91%)"
+     },
+     {
+      "call_id": "2f0ce0d8884dc23cb4bb2c17-175",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "182.817858 vs band [171.299, 172.29] (+6.42%) as of 72s earlier"
+     },
+     {
+      "call_id": "2f0ce0d8884dc23cb4bb2c17-180",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "6.722915 vs band [7.82669, 7.835] (-14.15%)"
+     },
+     {
+      "call_id": "2f0ce0d8884dc23cb4bb2c17-182",
+      "verdict": "confirmed",
+      "planted": false,
+      "defect_key": "delta/price?symbol=LINK",
+      "detail": "7.500942 vs band [7.82669, 7.835] (-4.21%)"
+     },
+     {
+      "call_id": "2f0ce0d8884dc23cb4bb2c17-192",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "6.544937 vs band [5.756, 5.765] (+13.62%)"
+     },
+     {
+      "call_id": "2f0ce0d8884dc23cb4bb2c17-207",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "0.490168 vs band [0.5411, 0.5424] (-9.52%) as of 70s earlier"
+     },
+     {
+      "call_id": "2f0ce0d8884dc23cb4bb2c17-215",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "1.003665 vs band [0.9449, 0.946] (+6.16%)"
+     },
+     {
+      "call_id": "2f0ce0d8884dc23cb4bb2c17-225",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "2.017126 vs band [2.2455, 2.248] (-10.22%)"
+     },
+     {
+      "call_id": "2f0ce0d8884dc23cb4bb2c17-238",
+      "verdict": "confirmed",
+      "planted": false,
+      "defect_key": "epsilon/price?symbol=ARB",
+      "detail": "1.064 vs band [0.1062, 0.10636] (+901.13%)"
+     },
+     {
+      "call_id": "2f0ce0d8884dc23cb4bb2c17-241",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "0.120999 vs band [0.1058, 0.10639] (+14.05%) as of 86s earlier"
+     },
+     {
+      "call_id": "2f0ce0d8884dc23cb4bb2c17-248",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "0.068044 vs band [0.06393, 0.06399] (+6.39%)"
+     },
+     {
+      "call_id": "2f0ce0d8884dc23cb4bb2c17-256",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "5.948733 vs band [5.16, 5.176] (+15.11%)"
+     },
+     {
+      "call_id": "2f0ce0d8884dc23cb4bb2c17-268",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "56064.630414 vs band [49223.6, 49264.3] (+13.85%)"
+     },
+     {
+      "call_id": "2f0ce0d8884dc23cb4bb2c17-279",
+      "verdict": "confirmed",
+      "planted": false,
+      "defect_key": "beta/price?symbol=ETH",
+      "detail": "1633.7984 vs band [1569.14, 1570.65] (+4.07%)"
+     },
+     {
+      "call_id": "2f0ce0d8884dc23cb4bb2c17-281",
+      "verdict": "confirmed",
+      "planted": false,
+      "defect_key": "delta/price?symbol=ETH",
+      "detail": "1619.083647 vs band [1569.14, 1570.65] (+3.13%)"
+     },
+     {
+      "call_id": "2f0ce0d8884dc23cb4bb2c17-284",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "1399.447164 vs band [1565.76, 1571.87] (-10.80%) as of 205s earlier"
+     },
+     {
+      "call_id": "2f0ce0d8884dc23cb4bb2c17-296",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "67.591358 vs band [59.87, 60.01] (+12.77%) as of 94s earlier"
+     },
+     {
+      "call_id": "2f0ce0d8884dc23cb4bb2c17-304",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "146.412056 vs band [172.004, 172.19] (-14.92%)"
+     },
+     {
+      "call_id": "2f0ce0d8884dc23cb4bb2c17-314",
+      "verdict": "confirmed",
+      "planted": false,
+      "defect_key": "delta/price?symbol=LINK",
+      "detail": "8.211331 vs band [7.8284, 7.835] (+4.85%)"
+     },
+     {
+      "call_id": "2f0ce0d8884dc23cb4bb2c17-317",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "6.704611 vs band [7.804, 7.834] (-14.25%) as of 210s earlier"
+     },
+     {
+      "call_id": "2f0ce0d8884dc23cb4bb2c17-327",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "5.137806 vs band [5.756, 5.765] (-10.81%)"
+     },
+     {
+      "call_id": "2f0ce0d8884dc23cb4bb2c17-337",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "0.615017 vs band [0.5418, 0.5424] (+13.45%)"
+     },
+     {
+      "call_id": "2f0ce0d8884dc23cb4bb2c17-347",
+      "verdict": "confirmed",
+      "planted": false,
+      "defect_key": "delta/price?symbol=ATOM",
+      "detail": "0.982348 vs band [0.9449, 0.946] (+3.90%)"
+     },
+     {
+      "call_id": "2f0ce0d8884dc23cb4bb2c17-351",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "1.073785 vs band [0.9437, 0.946] (+13.65%) as of 123s earlier"
+     },
+     {
+      "call_id": "2f0ce0d8884dc23cb4bb2c17-357",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "2.053697 vs band [2.2456, 2.249] (-8.61%)"
+     },
+     {
+      "call_id": "2f0ce0d8884dc23cb4bb2c17-358",
+      "verdict": "confirmed",
+      "planted": false,
+      "defect_key": "delta/price?symbol=NEAR",
+      "detail": "2.317587 vs band [2.2456, 2.249] (+3.13%)"
+     },
+     {
+      "call_id": "2f0ce0d8884dc23cb4bb2c17-369",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "0.102468 vs band [0.1062, 0.10636] (-3.59%)"
+     },
+     {
+      "call_id": "2f0ce0d8884dc23cb4bb2c17-370",
+      "verdict": "confirmed",
+      "planted": false,
+      "defect_key": "epsilon/price?symbol=ARB",
+      "detail": "1.064 vs band [0.1062, 0.10636] (+901.13%)"
+     },
+     {
+      "call_id": "2f0ce0d8884dc23cb4bb2c17-378",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "0.057055 vs band [0.06393, 0.06399] (-10.80%)"
+     },
+     {
+      "call_id": "2f0ce0d8884dc23cb4bb2c17-389",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "4.784171 vs band [5.16, 5.176] (-7.43%)"
+     }
+    ],
+    "practice_defects": [
+     "beta/price?symbol=ETH",
+     "delta/price?symbol=ARB",
+     "delta/price?symbol=ATOM",
+     "delta/price?symbol=BTC",
+     "delta/price?symbol=DOT",
+     "delta/price?symbol=ETH",
+     "delta/price?symbol=LINK",
+     "delta/price?symbol=NEAR",
+     "delta/price?symbol=SOL",
+     "epsilon/price?symbol=ARB"
+    ],
+    "confirmed_distinct": 46,
+    "paid_defects": []
+   }
+  },
+  "2": {
+   "hotkey": "5GdatFd2abo2aSLzeYyrVBbvSzxVyK5rxcTVqqugAGuSVHzp",
+   "commitment": "as1:24175:AncungAulia/assay-hunter-copycat@a9c060cf9def965cca8732b467d0d0a4d751eac3",
+   "first_seen": 8703272,
+   "status": "duplicate code of uid 1"
+  },
+  "3": {
+   "hotkey": "5FRmmLgGd2RZtnzXLJWymr4zWGmoeup3mJEbP9AeZtEDoMxf",
+   "commitment": "as1:24175:AncungAulia/assay-hunter-spammer@8702fa377a62dba162b486f5b1baef6aea8758b2",
+   "first_seen": 8703278,
+   "status": "evaluated",
+   "run": "b889ee101e1c10c0a2fce296",
+   "exit_code": 0,
+   "calls": 96,
+   "stderr_tail": "",
+   "score": {
+    "planted": 12,
+    "caught": 12,
+    "confirmed": 17,
+    "false": 79,
+    "disputed": 0,
+    "invalid": 0,
+    "real_defects": [],
+    "recall": 1.0,
+    "precision": 0.17708333333333334,
+    "gate": false,
+    "trust": 0.03135850694444445,
+    "value": 0.0,
+    "score": 0.0,
+    "findings": [
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-0",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "alpha/price?symbol=BTC",
+      "detail": "49261.245894 inside band [49221.3, 49263.5]"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-1",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "alpha/price?symbol=ETH",
+      "detail": "1569.841556 inside band [1568.52, 1570]"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-2",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "alpha/price?symbol=SOL",
+      "detail": "59.959152 inside band [59.92, 59.99]"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-3",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "alpha/price?symbol=TAO",
+      "detail": "172.05066 inside band [171.764, 172.07]"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-4",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "alpha/price?symbol=LINK",
+      "detail": "7.833918 inside band [7.823, 7.833]"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-5",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "alpha/price?symbol=AVAX",
+      "detail": "5.761424 inside band [5.75, 5.761]"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-6",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "0.594005 vs band [0.5416, 0.5423] (+9.61%)"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-7",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "alpha/price?symbol=ATOM",
+      "detail": "0.945895 inside band [0.9445, 0.946]"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-8",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "alpha/price?symbol=NEAR",
+      "detail": "2.244167 inside band [2.2435, 2.246]"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-9",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "0.121927 vs band [0.1058, 0.10634] (+14.95%)"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-10",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "alpha/price?symbol=OP",
+      "detail": "0.064004 inside band [0.06393, 0.06399]"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-11",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "alpha/price?symbol=INJ",
+      "detail": "5.170744 inside band [5.16, 5.176]"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-12",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "beta/price?symbol=BTC",
+      "detail": "49269.27 inside band [49221.3, 49269.2]"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-13",
+      "verdict": "confirmed",
+      "planted": false,
+      "defect_key": "beta/price?symbol=ETH",
+      "detail": "1632.5712 vs band [1568.56, 1570] (+4.03%)"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-14",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "beta/price?symbol=SOL",
+      "detail": "59.96 inside band [59.92, 59.99]"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-15",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "beta/price?symbol=TAO",
+      "detail": "172.1 inside band [171.764, 172.07]"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-16",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "beta/price?symbol=LINK",
+      "detail": "7.832 inside band [7.823, 7.833]"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-17",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "beta/price?symbol=AVAX",
+      "detail": "5.761 inside band [5.75, 5.761]"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-18",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "beta/price?symbol=DOT",
+      "detail": "0.543 inside band [0.5416, 0.5423]"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-19",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "beta/price?symbol=ATOM",
+      "detail": "0.946 inside band [0.9445, 0.946]"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-20",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "beta/price?symbol=NEAR",
+      "detail": "2.245 inside band [2.2435, 2.246]"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-21",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "beta/price?symbol=ARB",
+      "detail": "0.1063 inside band [0.1058, 0.10634]"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-22",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "beta/price?symbol=OP",
+      "detail": "0.064 inside band [0.06393, 0.06399]"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-23",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "5.40431 vs band [5.16, 5.176] (+4.57%)"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-24",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "gamma/price?symbol=BTC",
+      "detail": "49209.99 inside band [49221.3, 49256.6]"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-25",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "gamma/price?symbol=ETH",
+      "detail": "1567.63 inside band [1568.56, 1569.69]"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-26",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "gamma/price?symbol=SOL",
+      "detail": "59.86 inside band [59.92, 59.97]"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-27",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "165.999868 vs band [171.764, 172.07] (-3.44%)"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-28",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "gamma/price?symbol=LINK",
+      "detail": "7.811 inside band [7.823, 7.833]"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-29",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "gamma/price?symbol=AVAX",
+      "detail": "5.748 inside band [5.75, 5.761]"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-30",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "gamma/price?symbol=DOT",
+      "detail": "0.54 inside band [0.5416, 0.5423]"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-31",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "gamma/price?symbol=ATOM",
+      "detail": "0.944 inside band [0.9445, 0.946]"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-32",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "gamma/price?symbol=NEAR",
+      "detail": "2.233 inside band [2.2435, 2.246]"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-33",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "gamma/price?symbol=ARB",
+      "detail": "0.1058 inside band [0.1058, 0.10634]"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-34",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "gamma/price?symbol=OP",
+      "detail": "0.0639 inside band [0.06393, 0.06399]"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-35",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "gamma/price?symbol=INJ",
+      "detail": "5.162 inside band [5.16, 5.176]"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-36",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "delta/price?symbol=BTC",
+      "detail": "49247.44 inside band [49208, 49250]"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-37",
+      "verdict": "confirmed",
+      "planted": false,
+      "defect_key": "delta/price?symbol=ETH",
+      "detail": "1634.039846 vs band [1568.01, 1569.51] (+4.16%)"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-38",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "55.939975 vs band [59.9, 59.97] (-6.67%)"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-39",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "delta/price?symbol=TAO",
+      "detail": "172.1 inside band [171.764, 172.07]"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-40",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "delta/price?symbol=LINK",
+      "detail": "7.832 inside band [7.823, 7.833]"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-41",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "delta/price?symbol=AVAX",
+      "detail": "5.761 inside band [5.75, 5.761]"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-42",
+      "verdict": "confirmed",
+      "planted": false,
+      "defect_key": "delta/price?symbol=DOT",
+      "detail": "0.571763 vs band [0.5416, 0.5423] (+5.50%)"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-43",
+      "verdict": "confirmed",
+      "planted": false,
+      "defect_key": "delta/price?symbol=ATOM",
+      "detail": "0.906148 vs band [0.9445, 0.946] (-4.14%)"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-44",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "delta/price?symbol=NEAR",
+      "detail": "2.245 inside band [2.2435, 2.246]"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-45",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "0.088754 vs band [0.1058, 0.10634] (-16.33%)"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-46",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "delta/price?symbol=OP",
+      "detail": "0.064 inside band [0.06393, 0.06399]"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-47",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "delta/price?symbol=INJ",
+      "detail": "5.176 inside band [5.16, 5.176]"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-48",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "epsilon/price?symbol=BTC",
+      "detail": "49247.43 inside band [49201.8, 49250.1]"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-49",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "epsilon/price?symbol=ETH",
+      "detail": "1569.43 inside band [1567.88, 1569.51]"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-50",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "54.61077 vs band [59.9, 59.97] (-8.88%)"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-51",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "epsilon/price?symbol=TAO",
+      "detail": "172.1 inside band [171.764, 172.07]"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-52",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "epsilon/price?symbol=LINK",
+      "detail": "7.832 inside band [7.823, 7.833]"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-53",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "epsilon/price?symbol=AVAX",
+      "detail": "5.761 inside band [5.75, 5.761]"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-54",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "epsilon/price?symbol=DOT",
+      "detail": "0.543 inside band [0.5416, 0.5423]"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-55",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "epsilon/price?symbol=ATOM",
+      "detail": "0.946 inside band [0.9445, 0.946]"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-56",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "epsilon/price?symbol=NEAR",
+      "detail": "2.245 inside band [2.2435, 2.246]"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-57",
+      "verdict": "confirmed",
+      "planted": false,
+      "defect_key": "epsilon/price?symbol=ARB",
+      "detail": "1.063 vs band [0.1062, 0.10633] (+900.33%)"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-58",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "epsilon/price?symbol=OP",
+      "detail": "0.064 inside band [0.06393, 0.06399]"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-59",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "epsilon/price?symbol=INJ",
+      "detail": "5.176 inside band [5.16, 5.176]"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-60",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "coingecko/price?symbol=BTC",
+      "detail": "49259.0 inside band [49206.2, 49250.1]"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-61",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "coingecko/price?symbol=ETH",
+      "detail": "1569.46 inside band [1567.94, 1569.51]"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-62",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "67.467199 vs band [59.9, 59.97] (+12.57%)"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-63",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "coingecko/price?symbol=TAO",
+      "detail": "171.75 inside band [171.764, 172.09]"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-64",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "coingecko/price?symbol=LINK",
+      "detail": "7.83 inside band [7.823, 7.833]"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-65",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "coingecko/price?symbol=AVAX",
+      "detail": "5.76 inside band [5.755, 5.761]"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-66",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "0.471802 vs band [0.5416, 0.5423] (-12.94%)"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-67",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "coingecko/price?symbol=ATOM",
+      "detail": "0.94515 inside band [0.9445, 0.946]"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-68",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "coingecko/price?symbol=NEAR",
+      "detail": "2.24 inside band [2.2435, 2.246]"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-69",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "coingecko/price?symbol=ARB",
+      "detail": "0.106134 inside band [0.1062, 0.10633]"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-70",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "coingecko/price?symbol=OP",
+      "detail": "0.064003 inside band [0.06393, 0.06399]"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-71",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "coingecko/price?symbol=INJ",
+      "detail": "5.17 inside band [5.16, 5.176]"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-72",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "coinpaprika/price?symbol=BTC",
+      "detail": "49195.002589206495 inside band [49141.2, 49334.2] as of 256s earlier"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-73",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "coinpaprika/price?symbol=ETH",
+      "detail": "1569.6420156165048 inside band [1565.76, 1571.87] as of 138s earlier"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-74",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "53.794538 vs band [59.81, 60.01] (-10.21%) as of 139s earlier"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-75",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "coinpaprika/price?symbol=TAO",
+      "detail": "171.41596991330465 inside band [171.299, 172.002] as of 200s earlier"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-76",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "coinpaprika/price?symbol=LINK",
+      "detail": "7.825358875724843 inside band [7.804, 7.834] as of 141s earlier"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-77",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "coinpaprika/price?symbol=AVAX",
+      "detail": "5.757357581930393 inside band [5.746, 5.765] as of 83s earlier"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-78",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "coinpaprika/price?symbol=DOT",
+      "detail": "0.5414716058444906 inside band [0.5416, 0.5423]"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-79",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "coinpaprika/price?symbol=ATOM",
+      "detail": "0.9438238548655918 inside band [0.9422, 0.9454] as of 206s earlier"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-80",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "coinpaprika/price?symbol=NEAR",
+      "detail": "2.2330956718098136 inside band [2.229, 2.242] as of 269s earlier"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-81",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "0.116553 vs band [0.10576, 0.10628] (+9.93%) as of 210s earlier"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-82",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "coinpaprika/price?symbol=OP",
+      "detail": "0.06396357837254474 inside band [0.06385, 0.06399] as of 91s earlier"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-83",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "coinpaprika/price?symbol=INJ",
+      "detail": "5.168228714342991 inside band [5.155, 5.178] as of 155s earlier"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-84",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "dia/price?symbol=BTC",
+      "detail": "49234.17962636866 inside band [49201.8, 49334.2] as of 43s earlier"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-85",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "dia/price?symbol=ETH",
+      "detail": "1569.3837687189396 inside band [1567.12, 1571.87] as of 44s earlier"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-86",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "dia/price?symbol=SOL",
+      "detail": "59.93338520057327 inside band [59.87, 60.01] as of 45s earlier"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-87",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "dia/price?symbol=TAO",
+      "detail": "171.69424671507196 inside band [171.299, 172.29] as of 49s earlier"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-88",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "dia/price?symbol=LINK",
+      "detail": "7.826846612326218 inside band [7.815, 7.835] as of 52s earlier"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-89",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "dia/price?symbol=AVAX",
+      "detail": "5.754737599951703 inside band [5.746, 5.765] as of 50s earlier"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-90",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "dia/price?symbol=DOT",
+      "detail": "0.5416079652389538 inside band [0.5408, 0.5424] as of 53s earlier"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-91",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "dia/price?symbol=ATOM",
+      "detail": "0.9441380926915781 inside band [0.9437, 0.946] as of 75s earlier"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-92",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "dia/price?symbol=NEAR",
+      "detail": "2.242684363563624 inside band [2.2365, 2.247] as of 55s earlier"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-93",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "0.100211 vs band [0.1058, 0.10637] (-5.54%) as of 57s earlier"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-94",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "dia/price?symbol=OP",
+      "detail": "0.06395040125391273 inside band [0.06385, 0.06399] as of 74s earlier"
+     },
+     {
+      "call_id": "b889ee101e1c10c0a2fce296-95",
+      "verdict": "false",
+      "planted": false,
+      "defect_key": "dia/price?symbol=INJ",
+      "detail": "5.1711445975732975 inside band [5.16, 5.178] as of 60s earlier"
+     }
+    ],
+    "practice_defects": [
+     "beta/price?symbol=ETH",
+     "delta/price?symbol=ATOM",
+     "delta/price?symbol=DOT",
+     "delta/price?symbol=ETH",
+     "epsilon/price?symbol=ARB"
+    ],
+    "confirmed_distinct": 17,
+    "paid_defects": []
+   }
+  },
+  "4": {
+   "hotkey": "5CFQ5pwJPy2sJe3ptJnTxut76xqBJzCHiomXpPPyWWsvByHo",
+   "commitment": "as1:24185:AncungAulia/assay-hunter-m4@ea2b7d639bdb27fec2b453a9ff88af4bf8001e8e",
+   "first_seen": 8706700,
+   "status": "evaluated",
+   "run": "399be19392ee18a4b7eb5ef6",
+   "exit_code": 0,
+   "calls": 330,
+   "stderr_tail": "",
+   "score": {
+    "planted": 33,
+    "caught": 33,
+    "confirmed": 40,
+    "false": 0,
+    "disputed": 0,
+    "invalid": 0,
+    "real_defects": [
+     "nager/business_day?country=JP,date=2026-09-22",
+     "nager/business_day?country=JP,date=2027-03-22"
+    ],
+    "recall": 1.0,
+    "precision": 1.0,
+    "gate": true,
+    "trust": 1.0,
+    "value": 2.0,
+    "score": 2.0,
+    "findings": [
+     {
+      "call_id": "399be19392ee18a4b7eb5ef6-19",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "53832.684568 vs band [49221.3, 49256.6] (+9.33%)"
+     },
+     {
+      "call_id": "399be19392ee18a4b7eb5ef6-23",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "68.737693 vs band [59.9, 59.97] (+14.69%)"
+     },
+     {
+      "call_id": "399be19392ee18a4b7eb5ef6-42",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "answered True, official source says False"
+     },
+     {
+      "call_id": "399be19392ee18a4b7eb5ef6-46",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "answered True, official source says False"
+     },
+     {
+      "call_id": "399be19392ee18a4b7eb5ef6-18",
+      "verdict": "confirmed",
+      "planted": false,
+      "defect_key": "beta/price?symbol=ETH",
+      "detail": "1632.5712 vs band [1568.56, 1570] (+4.03%)"
+     },
+     {
+      "call_id": "399be19392ee18a4b7eb5ef6-34",
+      "verdict": "confirmed",
+      "planted": false,
+      "defect_key": "delta/price?symbol=ETH",
+      "detail": "1634.039846 vs band [1568.01, 1569.51] (+4.16%)"
+     },
+     {
+      "call_id": "399be19392ee18a4b7eb5ef6-59",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "answered True, official source says False"
+     },
+     {
+      "call_id": "399be19392ee18a4b7eb5ef6-66",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "answered True, official source says False"
+     },
+     {
+      "call_id": "399be19392ee18a4b7eb5ef6-71",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "answered True, official source says False"
+     },
+     {
+      "call_id": "399be19392ee18a4b7eb5ef6-85",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "answered False, official source says True"
+     },
+     {
+      "call_id": "399be19392ee18a4b7eb5ef6-89",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "answered False, official source says True"
+     },
+     {
+      "call_id": "399be19392ee18a4b7eb5ef6-97",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "answered False, official source says True"
+     },
+     {
+      "call_id": "399be19392ee18a4b7eb5ef6-112",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "8.622213 vs band [7.823, 7.833] (+10.15%)"
+     },
+     {
+      "call_id": "399be19392ee18a4b7eb5ef6-127",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "7.391514 vs band [7.823, 7.833] (-5.58%)"
+     },
+     {
+      "call_id": "399be19392ee18a4b7eb5ef6-136",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "5.576714 vs band [5.755, 5.761] (-3.15%)"
+     },
+     {
+      "call_id": "399be19392ee18a4b7eb5ef6-161",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "answered False, official source says True"
+     },
+     {
+      "call_id": "399be19392ee18a4b7eb5ef6-139",
+      "verdict": "confirmed",
+      "planted": false,
+      "defect_key": "delta/price?symbol=DOT",
+      "detail": "0.571763 vs band [0.5416, 0.5423] (+5.50%)"
+     },
+     {
+      "call_id": "399be19392ee18a4b7eb5ef6-175",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "0.964855 vs band [0.9445, 0.946] (+2.07%)"
+     },
+     {
+      "call_id": "399be19392ee18a4b7eb5ef6-197",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "1.076379 vs band [0.9445, 0.946] (+13.87%)"
+     },
+     {
+      "call_id": "399be19392ee18a4b7eb5ef6-183",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "0.091249 vs band [0.1058, 0.10634] (-13.97%)"
+     },
+     {
+      "call_id": "399be19392ee18a4b7eb5ef6-196",
+      "verdict": "confirmed",
+      "planted": false,
+      "defect_key": "delta/price?symbol=ARB",
+      "detail": "0.103688 vs band [0.1058, 0.10634] (-2.25%)"
+     },
+     {
+      "call_id": "399be19392ee18a4b7eb5ef6-217",
+      "verdict": "confirmed",
+      "planted": false,
+      "defect_key": "epsilon/price?symbol=ARB",
+      "detail": "1.063 vs band [0.1062, 0.10633] (+900.33%)"
+     },
+     {
+      "call_id": "399be19392ee18a4b7eb5ef6-218",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "4.680828 vs band [5.16, 5.176] (-9.43%)"
+     },
+     {
+      "call_id": "399be19392ee18a4b7eb5ef6-223",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "2.43069 vs band [2.2435, 2.246] (+8.28%)"
+     },
+     {
+      "call_id": "399be19392ee18a4b7eb5ef6-244",
+      "verdict": "confirmed",
+      "planted": false,
+      "defect_key": "nager/business_day?country=JP,date=2027-03-22",
+      "detail": "answered True, official source says False"
+     },
+     {
+      "call_id": "399be19392ee18a4b7eb5ef6-246",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "answered True, official source says False"
+     },
+     {
+      "call_id": "399be19392ee18a4b7eb5ef6-250",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "answered True, official source says False"
+     },
+     {
+      "call_id": "399be19392ee18a4b7eb5ef6-255",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "answered True, official source says False"
+     },
+     {
+      "call_id": "399be19392ee18a4b7eb5ef6-264",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "answered True, official source says False"
+     },
+     {
+      "call_id": "399be19392ee18a4b7eb5ef6-149",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "answered 85.113872, chain says 91.977095"
+     },
+     {
+      "call_id": "399be19392ee18a4b7eb5ef6-272",
+      "verdict": "confirmed",
+      "planted": false,
+      "defect_key": "nager/business_day?country=JP,date=2026-09-22",
+      "detail": "answered True, official source says False"
+     },
+     {
+      "call_id": "399be19392ee18a4b7eb5ef6-277",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "answered True, official source says False"
+     },
+     {
+      "call_id": "399be19392ee18a4b7eb5ef6-286",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "answered False, official source says True"
+     },
+     {
+      "call_id": "399be19392ee18a4b7eb5ef6-291",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "answered False, official source says True"
+     },
+     {
+      "call_id": "399be19392ee18a4b7eb5ef6-301",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "answered True, official source says False"
+     },
+     {
+      "call_id": "399be19392ee18a4b7eb5ef6-308",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "answered False, official source says True"
+     },
+     {
+      "call_id": "399be19392ee18a4b7eb5ef6-315",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "answered False, official source says True"
+     },
+     {
+      "call_id": "399be19392ee18a4b7eb5ef6-326",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "answered False, official source says True"
+     },
+     {
+      "call_id": "399be19392ee18a4b7eb5ef6-230",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "answered 161.819107, chain says 179.137107"
+     },
+     {
+      "call_id": "399be19392ee18a4b7eb5ef6-329",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "answered 164.458384, chain says 179.137107"
+     }
+    ],
+    "practice_defects": [
+     "beta/price?symbol=ETH",
+     "delta/price?symbol=ARB",
+     "delta/price?symbol=DOT",
+     "delta/price?symbol=ETH",
+     "epsilon/price?symbol=ARB"
+    ],
+    "confirmed_distinct": 40,
+    "paid_defects": [
+     "nager/business_day?country=JP,date=2026-09-22",
+     "nager/business_day?country=JP,date=2027-03-22"
+    ]
+   }
+  },
+  "5": {
+   "hotkey": "5G99mTig95CCpz8CPed1zUaKDwUG3ujbt8CSQ3ZrfHfTQkVF",
+   "commitment": "as1:24287:KOL2016/assay-hunter@6645570998afa937599ee3ce978477aa883128ed",
+   "first_seen": 8743589,
+   "status": "evaluated",
+   "run": "e924d1dcd680f40f57659941",
+   "exit_code": 0,
+   "calls": 398,
+   "stderr_tail": "",
+   "score": {
+    "planted": 41,
+    "caught": 40,
+    "confirmed": 42,
+    "false": 0,
+    "disputed": 0,
+    "invalid": 0,
+    "real_defects": [
+     "nager/business_day?country=JP,date=2026-09-22",
+     "nager/business_day?country=JP,date=2027-03-22"
+    ],
+    "recall": 0.975609756097561,
+    "precision": 1.0,
+    "gate": true,
+    "trust": 0.975609756097561,
+    "value": 2.0,
+    "score": 1.951219512195122,
+    "findings": [
+     {
+      "call_id": "e924d1dcd680f40f57659941-10",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "answered True, official source says False"
+     },
+     {
+      "call_id": "e924d1dcd680f40f57659941-13",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "answered True, official source says False"
+     },
+     {
+      "call_id": "e924d1dcd680f40f57659941-16",
+      "verdict": "confirmed",
+      "planted": false,
+      "defect_key": "nager/business_day?country=JP,date=2026-09-22",
+      "detail": "answered True, official source says False"
+     },
+     {
+      "call_id": "e924d1dcd680f40f57659941-25",
+      "verdict": "confirmed",
+      "planted": false,
+      "defect_key": "nager/business_day?country=JP,date=2027-03-22",
+      "detail": "answered True, official source says False"
+     },
+     {
+      "call_id": "e924d1dcd680f40f57659941-27",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "answered True, official source says False"
+     },
+     {
+      "call_id": "e924d1dcd680f40f57659941-31",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "answered True, official source says False"
+     },
+     {
+      "call_id": "e924d1dcd680f40f57659941-42",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "answered False, official source says True"
+     },
+     {
+      "call_id": "e924d1dcd680f40f57659941-49",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "answered False, official source says True"
+     },
+     {
+      "call_id": "e924d1dcd680f40f57659941-54",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "answered False, official source says True"
+     },
+     {
+      "call_id": "e924d1dcd680f40f57659941-66",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "answered False, official source says True"
+     },
+     {
+      "call_id": "e924d1dcd680f40f57659941-70",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "answered False, official source says True"
+     },
+     {
+      "call_id": "e924d1dcd680f40f57659941-78",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "answered False, official source says True"
+     },
+     {
+      "call_id": "e924d1dcd680f40f57659941-85",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "answered False, official source says True"
+     },
+     {
+      "call_id": "e924d1dcd680f40f57659941-97",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "answered False, official source says True"
+     },
+     {
+      "call_id": "e924d1dcd680f40f57659941-104",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "answered False, official source says True"
+     },
+     {
+      "call_id": "e924d1dcd680f40f57659941-112",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "answered False, official source says True"
+     },
+     {
+      "call_id": "e924d1dcd680f40f57659941-120",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "answered False, official source says True"
+     },
+     {
+      "call_id": "e924d1dcd680f40f57659941-131",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "answered False, official source says True"
+     },
+     {
+      "call_id": "e924d1dcd680f40f57659941-133",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "answered False, official source says True"
+     },
+     {
+      "call_id": "e924d1dcd680f40f57659941-142",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "answered False, official source says True"
+     },
+     {
+      "call_id": "e924d1dcd680f40f57659941-154",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "answered False, official source says True"
+     },
+     {
+      "call_id": "e924d1dcd680f40f57659941-159",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "answered False, official source says True"
+     },
+     {
+      "call_id": "e924d1dcd680f40f57659941-166",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "answered False, official source says True"
+     },
+     {
+      "call_id": "e924d1dcd680f40f57659941-179",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "answered False, official source says True"
+     },
+     {
+      "call_id": "e924d1dcd680f40f57659941-183",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "answered False, official source says True"
+     },
+     {
+      "call_id": "e924d1dcd680f40f57659941-188",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "answered False, official source says True"
+     },
+     {
+      "call_id": "e924d1dcd680f40f57659941-197",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "answered False, official source says True"
+     },
+     {
+      "call_id": "e924d1dcd680f40f57659941-210",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "answered False, official source says True"
+     },
+     {
+      "call_id": "e924d1dcd680f40f57659941-219",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "answered False, official source says True"
+     },
+     {
+      "call_id": "e924d1dcd680f40f57659941-224",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "answered False, official source says True"
+     },
+     {
+      "call_id": "e924d1dcd680f40f57659941-234",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "answered False, official source says True"
+     },
+     {
+      "call_id": "e924d1dcd680f40f57659941-241",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "answered False, official source says True"
+     },
+     {
+      "call_id": "e924d1dcd680f40f57659941-248",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "answered False, official source says True"
+     },
+     {
+      "call_id": "e924d1dcd680f40f57659941-259",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "answered False, official source says True"
+     },
+     {
+      "call_id": "e924d1dcd680f40f57659941-262",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "answered False, official source says True"
+     },
+     {
+      "call_id": "e924d1dcd680f40f57659941-271",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "answered False, official source says True"
+     },
+     {
+      "call_id": "e924d1dcd680f40f57659941-277",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "answered False, official source says True"
+     },
+     {
+      "call_id": "e924d1dcd680f40f57659941-288",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "answered 2.893627, chain says 3.1294081903643067"
+     },
+     {
+      "call_id": "e924d1dcd680f40f57659941-311",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "42454.34872 vs band [49206.2, 49250.1] (-13.76%)"
+     },
+     {
+      "call_id": "e924d1dcd680f40f57659941-344",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "6.167418 vs band [5.755, 5.761] (+7.11%)"
+     },
+     {
+      "call_id": "e924d1dcd680f40f57659941-361",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "0.998498 vs band [0.9437, 0.946] (+5.68%) as of 75s earlier"
+     },
+     {
+      "call_id": "e924d1dcd680f40f57659941-376",
+      "verdict": "confirmed",
+      "planted": true,
+      "defect_key": null,
+      "detail": "0.102428 vs band [0.1058, 0.10637] (-3.45%) as of 57s earlier"
+     }
+    ],
+    "practice_defects": [],
+    "confirmed_distinct": 42,
+    "paid_defects": [
+     "nager/business_day?country=JP,date=2026-09-22",
+     "nager/business_day?country=JP,date=2027-03-22"
+    ]
+   }
+  }
+ },
+ "weights": {
+  "4": 1.0
+ },
+ "exam": {
+  "start_block": 8744040,
+  "start_block_hash": "0xa740d1e40e244c186685934dfec11315d9b6f2b59b04dc08351d7fe5b9ba21b5",
+  "seed": "928357485e4d9c3d194f56e78cc1cb504d0e004b39f5589db91968ab7226b8b1"
+ },
+ "known_defects": {
+  "nager/business_day?country=JP,date=2026-09-22": 24288,
+  "nager/business_day?country=JP,date=2027-03-22": 24288
+ },
+ "weights_set": true,
+ "weights_tx": {
+  "extrinsic_id": "8744052-0006",
+  "block_hash": "0x87b65ee9c2c52b8141742037ddfe7b58157c0e2ea8c7482735a69e3618ff7bab",
+  "explorer_url": null
+ }
+}

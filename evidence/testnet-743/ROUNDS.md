@@ -1,6 +1,6 @@
 # Testnet rounds (netuid 743)
 
-Generated 2026-12-26 04:53 UTC by `python scripts/rounds_summary.py` from the validator's own round reports (`rounds/`) and the proxy logs of every run (`proxy/`).
+Generated 2026-12-26 10:44 UTC by `python scripts/rounds_summary.py` from the validator's own round reports (`rounds/`) and the proxy logs of every run (`proxy/`).
 
 Check any of it yourself, offline, with only this repository:
 
@@ -11,12 +11,12 @@ python -m assay.verify evidence/testnet-743/rounds --logs evidence/testnet-743/p
 
 ## Summary
 
-- Rounds 24175 to 24286 (112 rounds, about 72 minutes each), no gaps.
-- Weights set on chain in 111 of 112 rounds.
-- Recomputed from the published files: **109 MATCH, 0 MISMATCH, 3 INCOMPLETE** (incomplete = a file needed for the check is missing; see the table).
-- Since scoring v2 (round 24187, only third-party errors are paid): 100 rounds, champion uid 4 in 100.
-- Third-party errors the champion reported in those rounds: `nager/business_day?country=JP,date=2026-09-22` (100 rounds), `nager/business_day?country=JP,date=2027-03-22` (100 rounds).
-- Code-copy rejections by the AST fingerprint: 100 miner-rounds. Miners stopped by the recall/precision gate: 108 miner-rounds.
+- Rounds 24175 to 24291 (117 rounds, about 72 minutes each), no gaps.
+- Weights set on chain in 116 of 117 rounds.
+- Recomputed from the published files: **114 MATCH, 0 MISMATCH, 3 INCOMPLETE** (incomplete = a file needed for the check is missing; see the table).
+- Since scoring v2 (round 24187, only third-party errors are paid): 105 rounds, champion uid 4 in 105.
+- Third-party errors the champion reported in those rounds: `nager/business_day?country=JP,date=2026-09-22` (105 rounds), `nager/business_day?country=JP,date=2027-03-22` (105 rounds).
+- Code-copy rejections by the AST fingerprint: 105 miner-rounds. Miners stopped by the recall/precision gate: 113 miner-rounds.
 - All miners on this testnet subnet are run by the subnet owner (one honest baseline-beater, a renamed copy, a spammer and the blind-test hunter). No outside miner has joined yet.
 
 ## Every round
@@ -135,3 +135,8 @@ python -m assay.verify evidence/testnet-743/rounds --logs evidence/testnet-743/p
 | 24284 | 8742240 | 4 | 0 | 1.9375 | yes | MATCH |  |
 | 24285 | 8742600 | 4 | 0 | 2 | yes | MATCH |  |
 | 24286 | 8742960 | 4 | 0 | 2 | yes | MATCH |  |
+| 24287 | 8743320 | 4 | 0 | 2 | yes | MATCH |  |
+| 24288 | 8743680 | 4 | 0 | 2 | yes | MATCH |  |
+| 24289 | 8744040 | 4 | 0 | 2 | yes | MATCH |  |
+| 24290 | 8744400 | 4 | 0 | 2 | yes | MATCH |  |
+| 24291 | 8744760 | 4 | 0 | 2 | yes | MATCH |  |
