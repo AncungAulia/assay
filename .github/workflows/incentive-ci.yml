@@ -1,0 +1,34 @@
+name: incentive-ci
+# Non-blocking report. Runs Assay's incentive tests (tests/incentives) against this repo's own scorer on every
+# pull request and on push to main/master, and prints what each scripted strategy earns. It does NOT gate merges:
+# `continue-on-error: true` means a red result is a signal, never a block. No secrets, no schedule, read-only token.
+#
+# To remove: delete this file and the tests/incentives/ directory. Nothing else depends on it.
+on:
+  pull_request:
+  push:
+    branches: [main, master]
+
+permissions:
+  contents: read            # read-only; no write scopes, no secrets used
+
+jobs:
+  incentives:
+    runs-on: ubuntu-latest
+    continue-on-error: true   # report only — never blocks a merge
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: "3.12"
+      - name: Install incentive-ci (pinned)
+        run: pip install "incentive-ci==0.4.8"
+        # Assay's scorer imports only the standard library, so there is nothing else to install here.
+      - name: Run the incentive tests (report only)
+        run: incentive-ci run tests/incentives --json incentive-ci.json
+      - name: Upload the earnings report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: incentive-ci-results
+          path: incentive-ci.json
