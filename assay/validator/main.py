@@ -50,7 +50,7 @@ log = logging.getLogger("assay.validator")
 ROUND_ATTEMPTS = 3  # give up on a round after this many failures
 CHAIN_TIMEOUT = 120  # seconds; a silent connection counts as a lost one
 BASELINE_DIR = Path(__file__).resolve().parents[2] / "hunters" / "naive"
-SCORING_VERSION = 5  # written into every round report; assay.verify picks the matching rules
+SCORING_VERSION = 6  # written into every round report; assay.verify picks the matching rules
 
 
 @dataclass

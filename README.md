@@ -105,7 +105,7 @@ The recall gate changed no outcome in these runs: the other defences already sto
 
 Swift Bot Labs checked the scorer during the hackathon and found one hole: a hunter could report everything as wrong and pad its claims by asking one known seller error again and again, which lifted precision over the gate. It was reported privately, fixed the same day (scoring v3), and confirmed fixed by them: **[issue #1](https://github.com/AncungAulia/assay/issues/1)**. Their attack is kept as [`hunters/padder`](hunters/padder). Their note that one miner was being paid round after round for the same two known errors led to scoring v4.
 
-Loophole then ran their search on the v4 scorer in their own simulation and found two more: a claim could name a field other than the answer (a seller's timestamp was compared with the price band), and `ETH`, `Eth` and `eth` counted as three seller errors. Both were reported privately and fixed the same day (scoring v5). Neither had been used on testnet. Every change and the round that prompted it: [docs/SCORING_CHANGES.md](docs/SCORING_CHANGES.md).
+Loophole then ran their search on the v4 scorer in their own simulation and found two more: a claim could name a field other than the answer (a seller's timestamp was compared with the price band), and `ETH`, `Eth` and `eth` counted as three seller errors. Both were reported privately and fixed the same day (scoring v5). Their next search found one more, in v5 itself: an empty field was filled in after the duplicate check, so one claim could count twice. Fixed the same day too (scoring v6). None had been used on testnet. Every change and the round that prompted it: [docs/SCORING_CHANGES.md](docs/SCORING_CHANGES.md).
 
 ## Receipts: check them yourself
 

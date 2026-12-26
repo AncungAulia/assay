@@ -64,6 +64,9 @@ class Rules:
     # defect key ignores how a symbol is spelled (ETH, Eth, eth are one seller error). Before v5: False.
     strict_fields: bool = True
     canonical_keys: bool = True
+    # scoring v6 (found by Loophole): an empty field is filled in before the duplicate check, so one claim
+    # cannot count twice, and recall counts planted calls caught, not claims, so it never exceeds 1. Before v6: False.
+    one_claim_per_answer: bool = True
 
 
 @dataclass
@@ -181,12 +184,14 @@ def score_run(log: dict, rules: Rules = Rules(), known: dict[str, int] | None = 
     seen: set[tuple[str, str]] = set()
     for f in log.get("findings", []):
         cid, fld = f.get("call_id", ""), f.get("field") or "price"
+        call = calls.get(cid)
+        if rules.strict_fields and rules.one_claim_per_answer and not f.get("field") and call is not None:
+            fld = ANSWER_FIELD.get(call.get("endpoint"), "price")  # no field named: the question's answer
         if (cid, fld) in seen:  # the same claim twice counts once
             continue
         seen.add((cid, fld))
-        call = calls.get(cid)
-        if rules.strict_fields and not f.get("field") and call is not None:  # no field named: the question's answer
-            fld = ANSWER_FIELD.get(call.get("endpoint"), "price")
+        if rules.strict_fields and not rules.one_claim_per_answer and not f.get("field") and call is not None:
+            fld = ANSWER_FIELD.get(call.get("endpoint"), "price")  # scoring v5 filled it in after the check
         if call is None:
             results.append(FindingResult(cid, Verdict.INVALID, detail="unknown call_id"))
             continue
@@ -194,7 +199,8 @@ def score_run(log: dict, rules: Rules = Rules(), known: dict[str, int] | None = 
         planted = cid in mutated
         results.append(FindingResult(cid, verdict, planted, None if planted else _defect_key(call, rules.canonical_keys), detail))
 
-    caught = sum(1 for r in results if r.planted and r.verdict is Verdict.CONFIRMED)
+    caught_ids = [r.call_id for r in results if r.planted and r.verdict is Verdict.CONFIRMED]
+    caught = len(set(caught_ids)) if rules.one_claim_per_answer else len(caught_ids)
     confirmed = sum(1 for r in results if r.verdict is Verdict.CONFIRMED)
     false = sum(1 for r in results if r.verdict is Verdict.FALSE)
     disputed = sum(1 for r in results if r.verdict is Verdict.DISPUTED)
@@ -247,7 +253,7 @@ FRESH_ROUNDS = 24  # scoring v4: about 29 hours of 72-minute rounds
 def rules_for(scoring: int) -> Rules:
     """The rules a round report was scored with (its "scoring" field; reports before v3 have none)."""
     return Rules(distinct_precision=scoring >= 3, fresh_rounds=FRESH_ROUNDS if scoring >= 4 else 0,
-                 strict_fields=scoring >= 5, canonical_keys=scoring >= 5)
+                 strict_fields=scoring >= 5, canonical_keys=scoring >= 5, one_claim_per_answer=scoring >= 6)
 
 
 def round_defects(report: dict) -> set[str]:

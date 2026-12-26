@@ -1,5 +1,21 @@
 # Scoring changes
 
+## Version 6, 26 Dec 2026
+
+**Before:** version 5 read a claim with no field as a claim about the question's answer, but it checked for
+duplicates before filling the field in. So one planted error claimed once with the field name and once
+without it counted twice, and recall could go above 1.
+
+**Now:** the field is filled in first, then duplicates are dropped. Recall also counts the planted calls
+that were caught, not the claims about them, so it can never be above 1. Every round report carries
+`"scoring": 6`.
+
+**Found by:** Loophole, in their search on version 5, in their own simulation. In their smallest case
+recall was 2.00 and the score 2.00 instead of 1.00. Nothing was tried on testnet.
+
+**Effect on past rounds:** none. Rescoring all 452 runs from rounds 24175 to 24291 with the new rules
+gives the same result for every one. Tests: `tests/unit/test_scorer.py`.
+
 ## A second calendar, from round 24303 (announced 26 Dec 2026)
 
 Not a scoring change. From round 24303 the business-day questions also go to OpenHolidays API, for mainland

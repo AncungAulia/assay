@@ -277,3 +277,26 @@ def test_v5_spelling_a_symbol_differently_is_the_same_seller_error():
     assert score_run(log, Rules(canonical_keys=False)).value == 3  # the old hole
     s = score_run(log)
     assert s.real_defects == ["beta/price?symbol=ETH"] and s.value == 1
+
+
+@pytest.mark.parametrize("endpoint,fld,served,truth", [
+    ("business_day", "is_business_day", True, [False]),
+    ("balance", "balance", 99.0, [91.9, 91.9]),
+])
+def test_v6_an_empty_field_and_the_named_field_are_one_claim(endpoint, fld, served, truth):
+    # Found by Loophole: v5 checked for duplicates before filling in an empty field, so one planted
+    # error claimed with and without the field name counted twice and recall reached 2.00.
+    c = {"call_id": "p", "kind": "target", "status": 200, "target": "t", "endpoint": endpoint, "params": {},
+         "body": {fld: served}, "mutant": {"field": fld, "original": None, "factor": None},
+         "oracle": {"fact": endpoint, "truth": truth, "t": 1.0}}
+    log = {"calls": [c], "findings": [{"call_id": "p", "field": fld}, {"call_id": "p"}, {"call_id": "p", "field": ""}]}
+    old = score_run(log, Rules(one_claim_per_answer=False))
+    assert old.recall == 2.0  # the old hole
+    s = score_run(log)
+    assert s.caught == 1 and s.recall == 1.0 and s.score == 0.0  # planted only: no seller error to pay
+
+
+def test_v6_recall_never_exceeds_one_whatever_the_claims():
+    log = log_with(["m1", "m2"], CALLS)
+    log["findings"] += [{"call_id": "m1"}, {"call_id": "m2", "field": None}]
+    assert score_run(log).recall == 1.0
