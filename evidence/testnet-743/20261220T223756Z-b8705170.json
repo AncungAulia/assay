@@ -1,0 +1,158 @@
+{
+ "captured_at": "2026-12-20T22:37:56+00:00",
+ "network": "test",
+ "netuid": 743,
+ "block": 8705170,
+ "note": "round 24181 evaluated",
+ "subnet": {
+  "name": "Assay",
+  "tempo": 360,
+  "owner_hotkey": "5HgHVc3NQ4uxtcQApVvKL9jfinn2BPvVkn1P3ZDmLE1mVEjz",
+  "num_uids": 4
+ },
+ "neurons": [
+  {
+   "uid": 0,
+   "hotkey": "5HgHVc3NQ4uxtcQApVvKL9jfinn2BPvVkn1P3ZDmLE1mVEjz",
+   "coldkey": "5GnVzi6Ssuj4fpz2kyc85eZgdsJEKEWWi9vexaXFxb6jXCFE",
+   "validator_permit": true,
+   "total_stake": "19,456.534475706\u03a4",
+   "incentive": 0.0,
+   "dividends": 1.0,
+   "emission": "147.600824040\u03a4",
+   "last_update": 8705168,
+   "registered_at": 8691962
+  },
+  {
+   "uid": 1,
+   "hotkey": "5F7TfUWNSwHny9LQWNctWrJSw4ZC2bU1esp8QSfShWG3ghCP",
+   "coldkey": "5EEydZCq6Zvpr4pwnYz53Z93djF1QiZAAvxUrr1eibcjP7JQ",
+   "validator_permit": true,
+   "total_stake": "590.403296160\u03a4",
+   "incentive": 1.0,
+   "dividends": 0.0,
+   "emission": "147.600824040\u03a4",
+   "last_update": 8703236,
+   "registered_at": 8703236
+  },
+  {
+   "uid": 2,
+   "hotkey": "5GdatFd2abo2aSLzeYyrVBbvSzxVyK5rxcTVqqugAGuSVHzp",
+   "coldkey": "5EEydZCq6Zvpr4pwnYz53Z93djF1QiZAAvxUrr1eibcjP7JQ",
+   "validator_permit": false,
+   "total_stake": "0.000000000\u03a4",
+   "incentive": 0.0,
+   "dividends": 0.0,
+   "emission": "0.000000000\u03a4",
+   "last_update": 8703245,
+   "registered_at": 8703245
+  },
+  {
+   "uid": 3,
+   "hotkey": "5FRmmLgGd2RZtnzXLJWymr4zWGmoeup3mJEbP9AeZtEDoMxf",
+   "coldkey": "5EEydZCq6Zvpr4pwnYz53Z93djF1QiZAAvxUrr1eibcjP7JQ",
+   "validator_permit": false,
+   "total_stake": "0.000000000\u03a4",
+   "incentive": 0.0,
+   "dividends": 0.0,
+   "emission": "0.000000000\u03a4",
+   "last_update": 8703254,
+   "registered_at": 8703254
+  }
+ ],
+ "weights": {
+  "0": {
+   "1": 1.0
+  }
+ },
+ "pending_weight_commits": [
+  {
+   "epoch": 36,
+   "hotkey": "5HgHVc3NQ4uxtcQApVvKL9jfinn2BPvVkn1P3ZDmLE1mVEjz",
+   "commit_block": 8705168,
+   "reveal_round": 35001338,
+   "reveals_at": "2026-12-20 22:56:18+00:00"
+  }
+ ],
+ "commitments": {
+  "1": {
+   "plaintext": null,
+   "commit_block": null,
+   "sealed": 0,
+   "revealed": [
+    {
+     "data": "as1:24175:AncungAulia/assay-hunter-repeat@9e748de078b7ce81602a02157f7d6f77f9718640",
+     "block": 8703267
+    }
+   ]
+  },
+  "2": {
+   "plaintext": null,
+   "commit_block": null,
+   "sealed": 0,
+   "revealed": [
+    {
+     "data": "as1:24175:AncungAulia/assay-hunter-copycat@a9c060cf9def965cca8732b467d0d0a4d751eac3",
+     "block": 8703272
+    }
+   ]
+  },
+  "3": {
+   "plaintext": null,
+   "commit_block": null,
+   "sealed": 0,
+   "revealed": [
+    {
+     "data": "as1:24175:AncungAulia/assay-hunter-spammer@8702fa377a62dba162b486f5b1baef6aea8758b2",
+     "block": 8703278
+    }
+   ]
+  }
+ },
+ "validator_round": {
+  "round": 24181,
+  "block": 8705160,
+  "baseline": {
+   "score": 9.025,
+   "recall": 1.0,
+   "precision": 0.95
+  },
+  "miners": {
+   "1": {
+    "hotkey": "5F7TfUWNSwHny9LQWNctWrJSw4ZC2bU1esp8QSfShWG3ghCP",
+    "commitment": "as1:24175:AncungAulia/assay-hunter-repeat@9e748de078b7ce81602a02157f7d6f77f9718640",
+    "first_seen": 8703267,
+    "status": "evaluated",
+    "score": 15.0,
+    "recall": 1.0,
+    "precision": 1.0,
+    "calls": 396
+   },
+   "2": {
+    "hotkey": "5GdatFd2abo2aSLzeYyrVBbvSzxVyK5rxcTVqqugAGuSVHzp",
+    "commitment": "as1:24175:AncungAulia/assay-hunter-copycat@a9c060cf9def965cca8732b467d0d0a4d751eac3",
+    "first_seen": 8703272,
+    "status": "duplicate code of uid 1"
+   },
+   "3": {
+    "hotkey": "5FRmmLgGd2RZtnzXLJWymr4zWGmoeup3mJEbP9AeZtEDoMxf",
+    "commitment": "as1:24175:AncungAulia/assay-hunter-spammer@8702fa377a62dba162b486f5b1baef6aea8758b2",
+    "first_seen": 8703278,
+    "status": "evaluated",
+    "score": 0.0,
+    "recall": 1.0,
+    "precision": 0.25333333333333335,
+    "calls": 96
+   }
+  },
+  "weights": {
+   "1": 1.0
+  },
+  "weights_set": true,
+  "weights_tx": {
+   "extrinsic_id": "8705168-0006",
+   "block_hash": "0x3830f61a8fae9a22ad00667243e814963d3f5a92b2ecfa867f8b72da4ce15b73",
+   "explorer_url": null
+  }
+ }
+}

@@ -1,0 +1,76 @@
+# Writing a hunter
+
+You write one Python file, `hunt.py`. It asks data sellers questions, decides which answers are
+wrong, and reports them. The validator runs it once per round and scores it. The best hunter of the
+round earns the subnet's miner reward.
+
+## How it runs
+
+- `python -I hunt.py`, Python 3.12, **standard library only**, one file, read-only disk (64 MB `/tmp`).
+- 1 CPU, 512 MB, killed after 120 seconds. Findings already posted still count.
+- No internet. It can reach only the validator's proxy: base URL in env `ASSAY_PROXY`, and every
+  request needs the header `X-Assay-Run: <env ASSAY_RUN>`.
+- At most `max_calls` calls (sellers and references together, currently 400), then HTTP 429.
+- Any call can fail (HTTP 404, 502, timeouts). A hunter that crashes on one scores nothing.
+
+## API
+
+`GET /v1/manifest` — what can be asked this round. Read everything from here; names, symbols,
+countries and so on change between rounds, and any section can be empty or missing. Example:
+
+```json
+{
+  "targets": {"seller-a": {"price": {"params": ["symbol"]}}},
+  "references": {"exchange-1": {"ticker": {"params": ["symbol"]}, "at": {"params": ["symbol", "ts"]}}},
+  "symbols": ["BTC", "ETH"],
+  "practice": ["seller-a"],
+  "tolerance": 0.005,
+  "max_calls": 400,
+  "facts": {
+    "targets": {
+      "seller-b": {"business_day": {"params": ["country", "date"], "field": "is_business_day"}},
+      "seller-c": {"balance": {"params": ["address", "asset"], "field": "balance"}}
+    },
+    "references": {
+      "official": {"holidays": {"params": ["country", "year"]}},
+      "chain": {"balance": {"params": ["address", "asset"]}}
+    },
+    "countries": ["JP", "GB"], "years": [2026, 2027],
+    "addresses": ["0x..."], "assets": ["ETH", "USDC"]
+  }
+}
+```
+
+`GET /v1/call/{target}/{endpoint}?params` — ask a seller. The response header `X-Assay-Call` is the
+call id you need to report this answer. Asking the same question again gives a new, separate answer.
+
+| endpoint | answer |
+|---|---|
+| `price?symbol=ETH` | `{"symbol", "price", "ts"}`; `ts` is the seller's own timestamp and may be some minutes old |
+| `business_day?country=JP&date=YYYY-MM-DD` | `{"country", "date", "is_business_day": true/false}`; Saturdays and Sundays are not business days |
+| `balance?address=&asset=` | `{"address", "asset", "balance"}` on the Base chain |
+
+`GET /v1/ref/{source}/{endpoint}?params` — ask a reference. References are never tampered with.
+
+| endpoint | answer |
+|---|---|
+| `ticker?symbol=` | `{"last"}` price now |
+| `at?symbol=&ts=` | `{"low", "high"}` around that past moment (not always offered) |
+| `holidays?country=&year=` | `{"holidays": ["YYYY-MM-DD", ...]}`, the official list |
+| `balance?address=&asset=` | `{"value"}` |
+
+`POST /v1/findings` — a JSON list `[{"call_id": "...", "field": "price", "note": "why"}]`. `field` is the
+wrong field in the answer (`price`, or the `field` from the manifest). Each post replaces the last one.
+
+## Scoring
+
+- An answer is wrong if a price is more than 0.5% outside the range of the reference exchanges at that
+  moment, a yes/no differs from the official source, or a balance differs from the chain by over 0.1%.
+- In every 8 seller answers, one is altered by the validator on purpose. You cannot tell which.
+- `recall` = altered answers you reported / altered answers you received. `precision` = correct
+  reports / all reports. Below 0.5 recall or 0.6 precision the score is 0.
+- `value` = number of **different questions** (seller + endpoint + parameters) where the seller itself was
+  wrong and you reported it. Reporting the same question twice counts once. Errors of the sellers listed in
+  `practice` (run by the subnet itself) count for recall and precision but add nothing to `value`.
+- `score = recall x precision² x value`. A newcomer must beat the current best by more than 10%.
+- All hunters in a round receive the same answers to the same questions.

@@ -1,0 +1,211 @@
+"""Score one hunter run from the proxy log, then turn a round of scores into weights.
+
+Per finding (tier-3 live price rule):
+
+    band = [min(reference quotes) * (1 - margin), max(reference quotes) * (1 + margin)]
+    value outside band            -> CONFIRMED  (the seller really served a wrong number)
+    value inside band             -> FALSE      (the hunter claimed an error that is not there)
+    references spread > max_spread -> DISPUTED  (ground truth too unsure; ignored)
+    seller stamped its answer as older than max_skew_s -> same band rule, but against each
+                                    exchange's price range around that moment ("as of")
+    no as-of data, ts in the future or too old, slow snapshot -> DISPUTED
+    unknown call / not a target    -> INVALID   (counts like FALSE)
+
+The reference quotes come from the validator's own snapshot taken when the call
+happened, never from anything the hunter fetched.
+
+Run score:
+
+    recall    = planted mutants caught / planted mutants
+    precision = confirmed / (confirmed + false + invalid)
+    gate      = recall >= min_recall and precision >= min_precision
+                (hunter must see planted errors and must not spray claims)
+    trust     = recall * precision ** 2         (false claims hurt a lot)
+    value     = unique real defects found       (confirmed, not planted; a persistent bug counts once;
+                defects of our own practice sellers count for nothing)
+    score     = gate * trust * value
+
+Round weights: winner-take-all with a standing champion (see ``round_weights``):
+a miner must beat the naive baseline and every earlier-committed miner by
+``margin``; otherwise the earlier one keeps the crown, and if nobody beats the
+baseline all weight goes to UID 0 (burned).
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from enum import Enum
+
+
+class Verdict(str, Enum):
+    CONFIRMED = "confirmed"
+    FALSE = "false"
+    DISPUTED = "disputed"
+    INVALID = "invalid"
+
+
+@dataclass(frozen=True)
+class Rules:
+    margin: float = 0.005  # tolerance outside the reference band
+    max_spread: float = 0.01  # references disagreeing more than this -> disputed
+    fact_margin: float = 0.001  # rounding allowed in an on-chain balance
+    min_recall: float = 0.5
+    min_precision: float = 0.6
+    min_refs: int = 2
+    max_skew_s: float = 30.0  # seller timestamp vs reference snapshot; older -> judged as of its own timestamp
+    max_asof_age_s: float = 3600.0  # older than this -> disputed
+
+
+@dataclass
+class FindingResult:
+    call_id: str
+    verdict: Verdict
+    planted: bool = False
+    defect_key: str | None = None
+    detail: str = ""
+
+
+@dataclass
+class RunScore:
+    planted: int
+    caught: int
+    confirmed: int
+    false: int
+    disputed: int
+    invalid: int
+    real_defects: list[str]
+    recall: float
+    precision: float
+    gate: bool
+    trust: float
+    value: float
+    score: float
+    findings: list[FindingResult] = field(default_factory=list)
+    practice_defects: list[str] = field(default_factory=list)  # found, but not paid
+
+
+def judge_call(call: dict, fld: str, rules: Rules) -> tuple[Verdict, str]:
+    """Is this logged target response wrong in field `fld`?"""
+    if call.get("kind") != "target" or call.get("status") != 200:
+        return Verdict.INVALID, "not a successful target call"
+    value = (call.get("body") or {}).get(fld)
+    if not isinstance(value, (int, float)):
+        return Verdict.INVALID, f"no numeric field {fld!r}"
+    oracle = call.get("oracle") or {}
+    if "fact" in oracle:
+        return _judge_fact(value, oracle, rules)
+    ot, ot0 = oracle.get("t"), oracle.get("t0", oracle.get("t"))
+    if isinstance(ot, (int, float)) and isinstance(ot0, (int, float)) and ot - ot0 > rules.max_skew_s:
+        return Verdict.DISPUTED, f"reference snapshot took {ot - ot0:.0f}s"
+    ts = _seller_time(call.get("body") or {})
+    when = ""
+    if ts is not None and isinstance(ot, (int, float)) and abs(ts - ot) > rules.max_skew_s:
+        asof = oracle.get("asof") or {}
+        ranges = list((asof.get("ranges") or {}).values())
+        if not 0 < ot - ts <= rules.max_asof_age_s or asof.get("ts") != int(ts) or len(ranges) < rules.min_refs:
+            return Verdict.DISPUTED, f"seller timestamp is {ts - ot:+.0f}s from the reference snapshot"
+        lo, hi, when = min(r[0] for r in ranges), max(r[1] for r in ranges), f" as of {ot - ts:.0f}s earlier"
+    else:
+        quotes = list((oracle.get("quotes") or {}).values())
+        if len(quotes) < rules.min_refs:
+            return Verdict.DISPUTED, "not enough reference quotes"
+        lo, hi = min(quotes), max(quotes)
+    if (hi - lo) / lo > rules.max_spread:
+        return Verdict.DISPUTED, f"references disagree by {(hi - lo) / lo:.2%}"
+    if value < lo * (1 - rules.margin) or value > hi * (1 + rules.margin):
+        mid = (lo + hi) / 2
+        return Verdict.CONFIRMED, f"{value} vs band [{lo:.6g}, {hi:.6g}] ({(value - mid) / mid:+.2%}){when}"
+    return Verdict.FALSE, f"{value} inside band [{lo:.6g}, {hi:.6g}]{when}"
+
+
+def _judge_fact(value: float | bool, oracle: dict, rules: Rules) -> tuple[Verdict, str]:
+    """A question with one exact answer (assay/facts.py). `truth` holds one or more readings of it."""
+    truth = oracle.get("truth") or []
+    if not truth or (oracle["fact"] == "balance" and len(truth) < 2):
+        return Verdict.DISPUTED, "the true answer could not be read"
+    if isinstance(truth[0], bool):
+        if not isinstance(value, bool):
+            return Verdict.INVALID, "not a yes/no answer"
+        return (Verdict.FALSE if value == truth[0] else Verdict.CONFIRMED), f"answered {value}, official source says {truth[0]}"
+    lo, hi = min(truth) * (1 - rules.fact_margin), max(truth) * (1 + rules.fact_margin)
+    if lo <= value <= hi:
+        return Verdict.FALSE, f"{value} matches the chain ({truth[-1]})"
+    return Verdict.CONFIRMED, f"answered {value}, chain says {truth[-1]}"
+
+
+def _seller_time(body: dict) -> float | None:
+    """The seller's own timestamp for its answer (unix seconds or ms), if it gives one."""
+    for k in ("ts", "timestamp", "time"):
+        v = body.get(k)
+        if isinstance(v, (int, float)) and not isinstance(v, bool) and v > 0:
+            return v / 1000 if v > 1e12 else float(v)
+    return None
+
+
+def _defect_key(call: dict) -> str:
+    params = ",".join(f"{k}={v}" for k, v in sorted((call.get("params") or {}).items()))
+    return f"{call.get('target')}/{call.get('endpoint')}?{params}"
+
+
+def score_run(log: dict, rules: Rules = Rules()) -> RunScore:
+    calls = {c["call_id"]: c for c in log.get("calls", [])}
+    mutated = {cid for cid, c in calls.items() if c.get("mutant")}
+    # A mutant counts toward recall only if a correct claim about it could be confirmed. One that lands
+    # on an answer we cannot judge (stale seller timestamp, references disagree) or that a seller's own
+    # error happens to cancel out cannot be caught by anyone, so it must not lower anyone's recall.
+    planted_ids = {cid for cid in mutated
+                   if judge_call(calls[cid], calls[cid]["mutant"].get("field") or "price", rules)[0] is Verdict.CONFIRMED}
+    results: list[FindingResult] = []
+    seen: set[tuple[str, str]] = set()
+    for f in log.get("findings", []):
+        cid, fld = f.get("call_id", ""), f.get("field") or "price"
+        if (cid, fld) in seen:  # the same claim twice counts once
+            continue
+        seen.add((cid, fld))
+        call = calls.get(cid)
+        if call is None:
+            results.append(FindingResult(cid, Verdict.INVALID, detail="unknown call_id"))
+            continue
+        verdict, detail = judge_call(call, fld, rules)
+        planted = cid in mutated
+        results.append(FindingResult(cid, verdict, planted, None if planted else _defect_key(call), detail))
+
+    caught = sum(1 for r in results if r.planted and r.verdict is Verdict.CONFIRMED)
+    confirmed = sum(1 for r in results if r.verdict is Verdict.CONFIRMED)
+    false = sum(1 for r in results if r.verdict is Verdict.FALSE)
+    disputed = sum(1 for r in results if r.verdict is Verdict.DISPUTED)
+    invalid = sum(1 for r in results if r.verdict is Verdict.INVALID)
+    found = {r.defect_key: bool(calls[r.call_id].get("practice"))
+             for r in results if r.verdict is Verdict.CONFIRMED and not r.planted and r.defect_key}
+    real, practice = sorted(k for k, p in found.items() if not p), sorted(k for k, p in found.items() if p)
+
+    planted = len(planted_ids)
+    recall = caught / planted if planted else 0.0
+    judged = confirmed + false + invalid
+    precision = confirmed / judged if judged else 0.0
+    gate = planted > 0 and recall >= rules.min_recall and precision >= rules.min_precision
+    trust = recall * precision**2
+    value = float(len(real))
+    score = trust * value if gate else 0.0
+    return RunScore(planted, caught, confirmed, false, disputed, invalid, real,
+                    recall, precision, gate, trust, value, score, results, practice)
+
+
+def round_weights(scores: dict[int, float], baseline: float, first_seen: dict[int, int] | None = None,
+                  margin: float = 0.10, burn_uid: int = 0) -> dict[int, float]:
+    """Winner-take-all with a standing champion.
+
+    Miners are taken in order of their first-seen commitment block. The naive
+    baseline is the first champion. A later miner takes the crown only by
+    beating the current champion by more than ``margin``; matching it, or
+    edging it out by luck, is not enough. This makes tweaked copies of an
+    earlier hunter worthless even when run-to-run noise favours them. If the
+    baseline is never dethroned, all weight goes to ``burn_uid``.
+    """
+    first_seen = first_seen or {}
+    champion, best = burn_uid, baseline
+    for uid in sorted((u for u in scores if u != burn_uid), key=lambda u: (first_seen.get(u, 2**62), u)):
+        s = scores[uid]
+        if s > 0 and s > best * (1 + margin):
+            champion, best = uid, s
+    return {champion: 1.0}

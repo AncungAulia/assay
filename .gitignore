@@ -1,0 +1,24 @@
+# secrets and wallets (never commit)
+.env
+.env.*
+!.env.example
+.wallets/
+wallets/
+**/coldkey
+**/hotkeys/
+*.key
+*.pem
+.bittensor/
+
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# runtime state and logs
+.state/
+*.log
+evidence/tmp/
+*.egg-info/
+build/

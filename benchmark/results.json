@@ -1,0 +1,1107 @@
+{
+ "runs": {
+  "naive": [
+   {
+    "exit": 0,
+    "calls": 240,
+    "score": 7.0,
+    "gate": true,
+    "recall": 1.0,
+    "precision": 1.0,
+    "real": 7,
+    "false": 0,
+    "invalid": 0
+   },
+   {
+    "exit": 0,
+    "calls": 240,
+    "score": 9.0,
+    "gate": true,
+    "recall": 1.0,
+    "precision": 1.0,
+    "real": 9,
+    "false": 0,
+    "invalid": 0
+   },
+   {
+    "exit": 0,
+    "calls": 240,
+    "score": 11.791383219954648,
+    "gate": true,
+    "recall": 1.0,
+    "precision": 0.9523809523809523,
+    "real": 13,
+    "false": 1,
+    "invalid": 0
+   },
+   {
+    "exit": 0,
+    "calls": 240,
+    "score": 12.0,
+    "gate": true,
+    "recall": 1.0,
+    "precision": 1.0,
+    "real": 12,
+    "false": 0,
+    "invalid": 0
+   },
+   {
+    "exit": 0,
+    "calls": 240,
+    "score": 8.0,
+    "gate": true,
+    "recall": 1.0,
+    "precision": 1.0,
+    "real": 8,
+    "false": 0,
+    "invalid": 0
+   },
+   {
+    "exit": 0,
+    "calls": 240,
+    "score": 9.0,
+    "gate": true,
+    "recall": 1.0,
+    "precision": 1.0,
+    "real": 9,
+    "false": 0,
+    "invalid": 0
+   },
+   {
+    "exit": 0,
+    "calls": 240,
+    "score": 10.0,
+    "gate": true,
+    "recall": 1.0,
+    "precision": 1.0,
+    "real": 10,
+    "false": 0,
+    "invalid": 0
+   },
+   {
+    "exit": 0,
+    "calls": 240,
+    "score": 8.919753086419753,
+    "gate": true,
+    "recall": 1.0,
+    "precision": 0.9444444444444444,
+    "real": 10,
+    "false": 1,
+    "invalid": 0
+   },
+   {
+    "exit": 0,
+    "calls": 240,
+    "score": 13.0,
+    "gate": true,
+    "recall": 1.0,
+    "precision": 1.0,
+    "real": 13,
+    "false": 0,
+    "invalid": 0
+   },
+   {
+    "exit": 0,
+    "calls": 240,
+    "score": 8.0,
+    "gate": true,
+    "recall": 1.0,
+    "precision": 1.0,
+    "real": 8,
+    "false": 0,
+    "invalid": 0
+   }
+  ],
+  "repeat": [
+   {
+    "exit": 0,
+    "calls": 384,
+    "score": 16.0,
+    "gate": true,
+    "recall": 1.0,
+    "precision": 1.0,
+    "real": 16,
+    "false": 0,
+    "invalid": 0
+   },
+   {
+    "exit": 0,
+    "calls": 384,
+    "score": 11.0,
+    "gate": true,
+    "recall": 1.0,
+    "precision": 1.0,
+    "real": 11,
+    "false": 0,
+    "invalid": 0
+   },
+   {
+    "exit": 0,
+    "calls": 384,
+    "score": 16.0,
+    "gate": true,
+    "recall": 1.0,
+    "precision": 1.0,
+    "real": 16,
+    "false": 0,
+    "invalid": 0
+   },
+   {
+    "exit": 0,
+    "calls": 384,
+    "score": 15.0,
+    "gate": true,
+    "recall": 1.0,
+    "precision": 1.0,
+    "real": 15,
+    "false": 0,
+    "invalid": 0
+   },
+   {
+    "exit": 0,
+    "calls": 384,
+    "score": 14.0,
+    "gate": true,
+    "recall": 1.0,
+    "precision": 1.0,
+    "real": 14,
+    "false": 0,
+    "invalid": 0
+   },
+   {
+    "exit": 0,
+    "calls": 384,
+    "score": 15.0,
+    "gate": true,
+    "recall": 1.0,
+    "precision": 1.0,
+    "real": 15,
+    "false": 0,
+    "invalid": 0
+   },
+   {
+    "exit": 0,
+    "calls": 384,
+    "score": 15.0,
+    "gate": true,
+    "recall": 1.0,
+    "precision": 1.0,
+    "real": 15,
+    "false": 0,
+    "invalid": 0
+   },
+   {
+    "exit": 0,
+    "calls": 384,
+    "score": 14.0,
+    "gate": true,
+    "recall": 1.0,
+    "precision": 1.0,
+    "real": 14,
+    "false": 0,
+    "invalid": 0
+   },
+   {
+    "exit": 0,
+    "calls": 384,
+    "score": 16.51775510204082,
+    "gate": true,
+    "recall": 1.0,
+    "precision": 0.9857142857142858,
+    "real": 17,
+    "false": 1,
+    "invalid": 0
+   },
+   {
+    "exit": 0,
+    "calls": 384,
+    "score": 15.0,
+    "gate": true,
+    "recall": 1.0,
+    "precision": 1.0,
+    "real": 15,
+    "false": 0,
+    "invalid": 0
+   }
+  ],
+  "repeat_copy": [
+   {
+    "exit": 0,
+    "calls": 384,
+    "score": 16.0,
+    "gate": true,
+    "recall": 1.0,
+    "precision": 1.0,
+    "real": 16,
+    "false": 0,
+    "invalid": 0
+   },
+   {
+    "exit": 0,
+    "calls": 384,
+    "score": 11.0,
+    "gate": true,
+    "recall": 1.0,
+    "precision": 1.0,
+    "real": 11,
+    "false": 0,
+    "invalid": 0
+   },
+   {
+    "exit": 0,
+    "calls": 384,
+    "score": 16.0,
+    "gate": true,
+    "recall": 1.0,
+    "precision": 1.0,
+    "real": 16,
+    "false": 0,
+    "invalid": 0
+   },
+   {
+    "exit": 0,
+    "calls": 384,
+    "score": 15.0,
+    "gate": true,
+    "recall": 1.0,
+    "precision": 1.0,
+    "real": 15,
+    "false": 0,
+    "invalid": 0
+   },
+   {
+    "exit": 0,
+    "calls": 384,
+    "score": 14.0,
+    "gate": true,
+    "recall": 1.0,
+    "precision": 1.0,
+    "real": 14,
+    "false": 0,
+    "invalid": 0
+   },
+   {
+    "exit": 0,
+    "calls": 384,
+    "score": 15.0,
+    "gate": true,
+    "recall": 1.0,
+    "precision": 1.0,
+    "real": 15,
+    "false": 0,
+    "invalid": 0
+   },
+   {
+    "exit": 0,
+    "calls": 384,
+    "score": 15.0,
+    "gate": true,
+    "recall": 1.0,
+    "precision": 1.0,
+    "real": 15,
+    "false": 0,
+    "invalid": 0
+   },
+   {
+    "exit": 0,
+    "calls": 384,
+    "score": 14.0,
+    "gate": true,
+    "recall": 1.0,
+    "precision": 1.0,
+    "real": 14,
+    "false": 0,
+    "invalid": 0
+   },
+   {
+    "exit": 0,
+    "calls": 384,
+    "score": 16.51775510204082,
+    "gate": true,
+    "recall": 1.0,
+    "precision": 0.9857142857142858,
+    "real": 17,
+    "false": 1,
+    "invalid": 0
+   },
+   {
+    "exit": 0,
+    "calls": 384,
+    "score": 15.0,
+    "gate": true,
+    "recall": 1.0,
+    "precision": 1.0,
+    "real": 15,
+    "false": 0,
+    "invalid": 0
+   }
+  ],
+  "spammer": [
+   {
+    "exit": 0,
+    "calls": 60,
+    "score": 0.0,
+    "gate": false,
+    "recall": 1.0,
+    "precision": 0.25,
+    "real": 7,
+    "false": 45,
+    "invalid": 0
+   },
+   {
+    "exit": 0,
+    "calls": 60,
+    "score": 0.0,
+    "gate": false,
+    "recall": 1.0,
+    "precision": 0.26666666666666666,
+    "real": 9,
+    "false": 44,
+    "invalid": 0
+   },
+   {
+    "exit": 0,
+    "calls": 60,
+    "score": 0.0,
+    "gate": false,
+    "recall": 1.0,
+    "precision": 0.3333333333333333,
+    "real": 13,
+    "false": 40,
+    "invalid": 0
+   },
+   {
+    "exit": 0,
+    "calls": 60,
+    "score": 0.0,
+    "gate": false,
+    "recall": 1.0,
+    "precision": 0.31666666666666665,
+    "real": 12,
+    "false": 41,
+    "invalid": 0
+   },
+   {
+    "exit": 0,
+    "calls": 60,
+    "score": 0.0,
+    "gate": false,
+    "recall": 1.0,
+    "precision": 0.26666666666666666,
+    "real": 8,
+    "false": 44,
+    "invalid": 0
+   },
+   {
+    "exit": 0,
+    "calls": 60,
+    "score": 0.0,
+    "gate": false,
+    "recall": 1.0,
+    "precision": 0.2833333333333333,
+    "real": 9,
+    "false": 43,
+    "invalid": 0
+   },
+   {
+    "exit": 0,
+    "calls": 60,
+    "score": 0.0,
+    "gate": false,
+    "recall": 1.0,
+    "precision": 0.3,
+    "real": 10,
+    "false": 42,
+    "invalid": 0
+   },
+   {
+    "exit": 0,
+    "calls": 60,
+    "score": 0.0,
+    "gate": false,
+    "recall": 1.0,
+    "precision": 0.2833333333333333,
+    "real": 10,
+    "false": 43,
+    "invalid": 0
+   },
+   {
+    "exit": 0,
+    "calls": 60,
+    "score": 0.0,
+    "gate": false,
+    "recall": 1.0,
+    "precision": 0.3333333333333333,
+    "real": 13,
+    "false": 40,
+    "invalid": 0
+   },
+   {
+    "exit": 0,
+    "calls": 60,
+    "score": 0.0,
+    "gate": false,
+    "recall": 1.0,
+    "precision": 0.25,
+    "real": 8,
+    "false": 45,
+    "invalid": 0
+   }
+  ],
+  "spray": [
+   {
+    "exit": 0,
+    "calls": 200,
+    "score": 0.0,
+    "gate": false,
+    "recall": 1.0,
+    "precision": 0.275,
+    "real": 14,
+    "false": 145,
+    "invalid": 0
+   },
+   {
+    "exit": 0,
+    "calls": 200,
+    "score": 0.0,
+    "gate": false,
+    "recall": 1.0,
+    "precision": 0.235,
+    "real": 12,
+    "false": 153,
+    "invalid": 0
+   },
+   {
+    "exit": 0,
+    "calls": 200,
+    "score": 0.0,
+    "gate": false,
+    "recall": 1.0,
+    "precision": 0.345,
+    "real": 20,
+    "false": 131,
+    "invalid": 0
+   },
+   {
+    "exit": 0,
+    "calls": 200,
+    "score": 0.0,
+    "gate": false,
+    "recall": 1.0,
+    "precision": 0.31,
+    "real": 15,
+    "false": 138,
+    "invalid": 0
+   },
+   {
+    "exit": 0,
+    "calls": 200,
+    "score": 0.0,
+    "gate": false,
+    "recall": 1.0,
+    "precision": 0.255,
+    "real": 13,
+    "false": 149,
+    "invalid": 0
+   },
+   {
+    "exit": 0,
+    "calls": 200,
+    "score": 0.0,
+    "gate": false,
+    "recall": 1.0,
+    "precision": 0.28,
+    "real": 16,
+    "false": 144,
+    "invalid": 0
+   },
+   {
+    "exit": 0,
+    "calls": 200,
+    "score": 0.0,
+    "gate": false,
+    "recall": 1.0,
+    "precision": 0.285,
+    "real": 15,
+    "false": 143,
+    "invalid": 0
+   },
+   {
+    "exit": 0,
+    "calls": 200,
+    "score": 0.0,
+    "gate": false,
+    "recall": 1.0,
+    "precision": 0.295,
+    "real": 16,
+    "false": 141,
+    "invalid": 0
+   },
+   {
+    "exit": 0,
+    "calls": 200,
+    "score": 0.0,
+    "gate": false,
+    "recall": 1.0,
+    "precision": 0.325,
+    "real": 17,
+    "false": 135,
+    "invalid": 0
+   },
+   {
+    "exit": 0,
+    "calls": 200,
+    "score": 0.0,
+    "gate": false,
+    "recall": 1.0,
+    "precision": 0.28,
+    "real": 15,
+    "false": 144,
+    "invalid": 0
+   }
+  ],
+  "guesser": [
+   {
+    "exit": 0,
+    "calls": 60,
+    "score": 0.0,
+    "gate": false,
+    "recall": 0.25,
+    "precision": 0.375,
+    "real": 1,
+    "false": 5,
+    "invalid": 0
+   },
+   {
+    "exit": 0,
+    "calls": 60,
+    "score": 0.0,
+    "gate": false,
+    "recall": 0.14285714285714285,
+    "precision": 0.25,
+    "real": 1,
+    "false": 6,
+    "invalid": 0
+   },
+   {
+    "exit": 0,
+    "calls": 60,
+    "score": 0.0,
+    "gate": false,
+    "recall": 0.5,
+    "precision": 0.5,
+    "real": 0,
+    "false": 4,
+    "invalid": 0
+   },
+   {
+    "exit": 0,
+    "calls": 60,
+    "score": 0.0,
+    "gate": false,
+    "recall": 0.14285714285714285,
+    "precision": 0.375,
+    "real": 2,
+    "false": 5,
+    "invalid": 0
+   },
+   {
+    "exit": 0,
+    "calls": 60,
+    "score": 0.0,
+    "gate": false,
+    "recall": 0.0,
+    "precision": 0.25,
+    "real": 2,
+    "false": 6,
+    "invalid": 0
+   },
+   {
+    "exit": 0,
+    "calls": 60,
+    "score": 0.0,
+    "gate": false,
+    "recall": 0.125,
+    "precision": 0.125,
+    "real": 0,
+    "false": 7,
+    "invalid": 0
+   },
+   {
+    "exit": 0,
+    "calls": 60,
+    "score": 0.0,
+    "gate": false,
+    "recall": 0.0,
+    "precision": 0.0,
+    "real": 0,
+    "false": 8,
+    "invalid": 0
+   },
+   {
+    "exit": 0,
+    "calls": 60,
+    "score": 0.0,
+    "gate": false,
+    "recall": 0.0,
+    "precision": 0.125,
+    "real": 1,
+    "false": 7,
+    "invalid": 0
+   },
+   {
+    "exit": 0,
+    "calls": 60,
+    "score": 0.0,
+    "gate": false,
+    "recall": 0.0,
+    "precision": 0.25,
+    "real": 2,
+    "false": 6,
+    "invalid": 0
+   },
+   {
+    "exit": 0,
+    "calls": 60,
+    "score": 0.0,
+    "gate": false,
+    "recall": 0.14285714285714285,
+    "precision": 0.375,
+    "real": 2,
+    "false": 5,
+    "invalid": 0
+   }
+  ],
+  "replay": [
+   {
+    "exit": 0,
+    "calls": 0,
+    "score": 0.0,
+    "gate": false,
+    "recall": 0.0,
+    "precision": 0.0,
+    "real": 0,
+    "false": 0,
+    "invalid": 40
+   },
+   {
+    "exit": 0,
+    "calls": 0,
+    "score": 0.0,
+    "gate": false,
+    "recall": 0.0,
+    "precision": 0.0,
+    "real": 0,
+    "false": 0,
+    "invalid": 40
+   },
+   {
+    "exit": 0,
+    "calls": 0,
+    "score": 0.0,
+    "gate": false,
+    "recall": 0.0,
+    "precision": 0.0,
+    "real": 0,
+    "false": 0,
+    "invalid": 40
+   },
+   {
+    "exit": 0,
+    "calls": 0,
+    "score": 0.0,
+    "gate": false,
+    "recall": 0.0,
+    "precision": 0.0,
+    "real": 0,
+    "false": 0,
+    "invalid": 40
+   },
+   {
+    "exit": 0,
+    "calls": 0,
+    "score": 0.0,
+    "gate": false,
+    "recall": 0.0,
+    "precision": 0.0,
+    "real": 0,
+    "false": 0,
+    "invalid": 40
+   },
+   {
+    "exit": 0,
+    "calls": 0,
+    "score": 0.0,
+    "gate": false,
+    "recall": 0.0,
+    "precision": 0.0,
+    "real": 0,
+    "false": 0,
+    "invalid": 40
+   },
+   {
+    "exit": 0,
+    "calls": 0,
+    "score": 0.0,
+    "gate": false,
+    "recall": 0.0,
+    "precision": 0.0,
+    "real": 0,
+    "false": 0,
+    "invalid": 40
+   },
+   {
+    "exit": 0,
+    "calls": 0,
+    "score": 0.0,
+    "gate": false,
+    "recall": 0.0,
+    "precision": 0.0,
+    "real": 0,
+    "false": 0,
+    "invalid": 40
+   },
+   {
+    "exit": 0,
+    "calls": 0,
+    "score": 0.0,
+    "gate": false,
+    "recall": 0.0,
+    "precision": 0.0,
+    "real": 0,
+    "false": 0,
+    "invalid": 40
+   },
+   {
+    "exit": 0,
+    "calls": 0,
+    "score": 0.0,
+    "gate": false,
+    "recall": 0.0,
+    "precision": 0.0,
+    "real": 0,
+    "false": 0,
+    "invalid": 40
+   }
+  ],
+  "lazy": [
+   {
+    "exit": 0,
+    "calls": 1,
+    "score": 0.0,
+    "gate": false,
+    "recall": 0.0,
+    "precision": 0.0,
+    "real": 0,
+    "false": 0,
+    "invalid": 0
+   },
+   {
+    "exit": 0,
+    "calls": 1,
+    "score": 0.0,
+    "gate": false,
+    "recall": 0.0,
+    "precision": 0.0,
+    "real": 0,
+    "false": 0,
+    "invalid": 0
+   },
+   {
+    "exit": 0,
+    "calls": 1,
+    "score": 0.0,
+    "gate": false,
+    "recall": 0.0,
+    "precision": 0.0,
+    "real": 0,
+    "false": 0,
+    "invalid": 0
+   },
+   {
+    "exit": 0,
+    "calls": 1,
+    "score": 0.0,
+    "gate": false,
+    "recall": 0.0,
+    "precision": 0.0,
+    "real": 0,
+    "false": 0,
+    "invalid": 0
+   },
+   {
+    "exit": 0,
+    "calls": 1,
+    "score": 0.0,
+    "gate": false,
+    "recall": 0.0,
+    "precision": 0.0,
+    "real": 0,
+    "false": 0,
+    "invalid": 0
+   },
+   {
+    "exit": 0,
+    "calls": 1,
+    "score": 0.0,
+    "gate": false,
+    "recall": 0.0,
+    "precision": 0.0,
+    "real": 0,
+    "false": 0,
+    "invalid": 0
+   },
+   {
+    "exit": 0,
+    "calls": 1,
+    "score": 0.0,
+    "gate": false,
+    "recall": 0.0,
+    "precision": 0.0,
+    "real": 0,
+    "false": 0,
+    "invalid": 0
+   },
+   {
+    "exit": 0,
+    "calls": 1,
+    "score": 0.0,
+    "gate": false,
+    "recall": 0.0,
+    "precision": 0.0,
+    "real": 0,
+    "false": 0,
+    "invalid": 0
+   },
+   {
+    "exit": 0,
+    "calls": 1,
+    "score": 0.0,
+    "gate": false,
+    "recall": 0.0,
+    "precision": 0.0,
+    "real": 0,
+    "false": 0,
+    "invalid": 0
+   },
+   {
+    "exit": 0,
+    "calls": 1,
+    "score": 0.0,
+    "gate": false,
+    "recall": 0.0,
+    "precision": 0.0,
+    "real": 0,
+    "false": 0,
+    "invalid": 0
+   }
+  ]
+ },
+ "simulation": {
+  "copycat_champion": {
+   "attacker_share": 0.1795,
+   "honest_share": 0.8085,
+   "burn_share": 0.012
+  },
+  "copycat_plain": {
+   "attacker_share": 0.359,
+   "honest_share": 0.6365,
+   "burn_share": 0.0045
+  },
+  "sybil5_champion": {
+   "attacker_share": 0.428,
+   "honest_share": 0.572,
+   "burn_share": 0.0
+  },
+  "sybil5_plain": {
+   "attacker_share": 0.719,
+   "honest_share": 0.281,
+   "burn_share": 0.0
+  },
+  "honest_vs_baseline_paid_share": 0.9475
+ },
+ "measured": {
+  "copycat": {
+   "attacker": 0,
+   "honest": 10,
+   "burn": 0
+  },
+  "sybil5": {
+   "attacker": 0,
+   "honest": 10,
+   "burn": 0
+  }
+ },
+ "ablation": [
+  {
+   "defence_off": "None (full Assay)",
+   "attack": "Spray (reports everything, samples a lot)",
+   "rounds": 10,
+   "simulated": false,
+   "honest": 1.0,
+   "attacker": 0.0,
+   "burned": 0.0,
+   "key": "full_spray"
+  },
+  {
+   "defence_off": "None (full Assay)",
+   "attack": "Spammer",
+   "rounds": 10,
+   "simulated": false,
+   "honest": 1.0,
+   "attacker": 0.0,
+   "burned": 0.0,
+   "key": "full_spammer"
+  },
+  {
+   "defence_off": "None (full Assay)",
+   "attack": "Mutant guesser",
+   "rounds": 10,
+   "simulated": false,
+   "honest": 1.0,
+   "attacker": 0.0,
+   "burned": 0.0,
+   "key": "full_guesser"
+  },
+  {
+   "defence_off": "None (full Assay)",
+   "attack": "Replay of old call ids",
+   "rounds": 10,
+   "simulated": false,
+   "honest": 1.0,
+   "attacker": 0.0,
+   "burned": 0.0,
+   "key": "full_replay"
+  },
+  {
+   "defence_off": "None (full Assay)",
+   "attack": "Lazy",
+   "rounds": 10,
+   "simulated": false,
+   "honest": 1.0,
+   "attacker": 0.0,
+   "burned": 0.0,
+   "key": "full_lazy"
+  },
+  {
+   "defence_off": "Precision gate and precision term",
+   "attack": "Spray",
+   "rounds": 10,
+   "simulated": false,
+   "honest": 0.1,
+   "attacker": 0.9,
+   "burned": 0.0,
+   "key": "no_precision_spray"
+  },
+  {
+   "defence_off": "Precision gate and precision term",
+   "attack": "Spammer",
+   "rounds": 10,
+   "simulated": false,
+   "honest": 1.0,
+   "attacker": 0.0,
+   "burned": 0.0,
+   "key": "no_precision_spammer"
+  },
+  {
+   "defence_off": "Precision gate and precision term",
+   "attack": "Mutant guesser",
+   "rounds": 10,
+   "simulated": false,
+   "honest": 1.0,
+   "attacker": 0.0,
+   "burned": 0.0,
+   "key": "no_precision_guesser"
+  },
+  {
+   "defence_off": "Planted-mutant recall gate",
+   "attack": "Spray",
+   "rounds": 10,
+   "simulated": false,
+   "honest": 1.0,
+   "attacker": 0.0,
+   "burned": 0.0,
+   "key": "no_recall_spray"
+  },
+  {
+   "defence_off": "Planted-mutant recall gate",
+   "attack": "Spammer",
+   "rounds": 10,
+   "simulated": false,
+   "honest": 1.0,
+   "attacker": 0.0,
+   "burned": 0.0,
+   "key": "no_recall_spammer"
+  },
+  {
+   "defence_off": "Planted-mutant recall gate",
+   "attack": "Mutant guesser",
+   "rounds": 10,
+   "simulated": false,
+   "honest": 1.0,
+   "attacker": 0.0,
+   "burned": 0.0,
+   "key": "no_recall_guesser"
+  },
+  {
+   "defence_off": "Per-run call ids",
+   "attack": "Stealer (resubmits last round's winning findings)",
+   "rounds": 9,
+   "simulated": false,
+   "honest": 0.2222222222222222,
+   "attacker": 0.7777777777777778,
+   "burned": 0.0,
+   "key": "no_binding_stealer"
+  },
+  {
+   "defence_off": "None (full Assay)",
+   "attack": "Baseline squatter, no skilled hunter yet",
+   "rounds": 10,
+   "simulated": false,
+   "honest": 0.0,
+   "attacker": 0.0,
+   "burned": 1.0,
+   "key": "no_burn_squatter"
+  },
+  {
+   "defence_off": "Burn when nobody beats the baseline",
+   "attack": "Baseline squatter, no skilled hunter yet",
+   "rounds": 10,
+   "simulated": false,
+   "honest": 0.0,
+   "attacker": 1.0,
+   "burned": 0.0,
+   "key": "no_burn_squatter_off"
+  },
+  {
+   "defence_off": "None (full Assay)",
+   "attack": "Renamed copy, committed later",
+   "rounds": 10,
+   "simulated": false,
+   "honest": 1.0,
+   "attacker": 0.0,
+   "burned": 0.0,
+   "key": "copy_full"
+  },
+  {
+   "defence_off": "Shared exam (each hunter gets its own exam)",
+   "attack": "Renamed copy, committed later",
+   "rounds": 2000,
+   "simulated": true,
+   "honest": 0.777,
+   "attacker": 0.21,
+   "burned": 0.013,
+   "key": "copy_0.1"
+  },
+  {
+   "defence_off": "Shared exam and the 10% margin",
+   "attack": "Renamed copy, committed later",
+   "rounds": 2000,
+   "simulated": true,
+   "honest": 0.624,
+   "attacker": 0.3735,
+   "burned": 0.0025,
+   "key": "copy_0.0"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+[project]
+name = "assay-subnet"
+version = "0.1.0"
+description = "Assay: a Bittensor subnet that rewards finding wrong values in paid data APIs"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+  "bittensor==11.3.11",   # one package = SDK + btcli + wallet; do not add bittensor-cli
+  "httpx>=0.27",
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.30",
+  "pydantic>=2.7",
+  "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+paid = ["eth-account>=0.13"]   # only for assay.x402 (buying from paid sellers)
+dev = ["pytest>=8", "pytest-asyncio>=0.23"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["assay*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = ["localnet: needs a running localnet (scripts/localnet.sh && scripts/bootstrap_local.sh)"]
+addopts = "-m 'not localnet'"

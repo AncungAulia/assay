@@ -1,0 +1,16 @@
+[Unit]
+Description=Assay validator (Bittensor subnet)
+After=network-online.target docker.service
+Wants=network-online.target
+Requires=docker.service
+
+[Service]
+User=assay
+WorkingDirectory=/home/assay/assay-subnet
+EnvironmentFile=/home/assay/validator.env
+ExecStart=/home/assay/.venv/bin/python -m assay.validator.main
+Restart=always
+RestartSec=30
+
+[Install]
+WantedBy=multi-user.target

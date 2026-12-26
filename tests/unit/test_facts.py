@@ -1,0 +1,104 @@
+import json
+
+import pytest
+from fastapi.testclient import TestClient
+
+from assay import facts
+from assay.facts import FactError, Facts
+from assay.validator import proxy
+from assay.validator.scorer import Verdict, judge_call, score_run
+
+JP = ["2026/1/1", "2026/9/21", "2026/9/22", "2026/9/23"] + [f"2026/2/{d}" for d in range(1, 8)] + [f"2027/3/{d}" for d in range(1, 10)]
+CSV = ("国民の祝日・休日月日,国民の祝日・休日名称\r\n" + "\r\n".join(f"{d},休日" for d in JP)).encode("shift_jis")
+
+
+def http(url, data=None):
+    if url == facts.CAO:
+        return CSV
+    if "nager" in url:
+        return json.dumps([{"date": d, "global": True, "counties": None} for d in ("2026-09-21", "2026-09-23")]).encode()
+    if data:
+        return json.dumps({"result": hex(5 * 10**18 if data["method"] == "eth_getBalance" else 91_976_095)}).encode()
+    raise AssertionError(url)
+
+
+def test_holiday_wedged_between_two_holidays_is_not_a_working_day():
+    f = Facts(http)
+    assert f.truth_business_day("JP", "2026-09-22") is False
+    assert f.ask_business_day("nager", "JP", "2026-09-22")["is_business_day"] is True  # the real bug of 21 Dec 2026
+    assert f.truth_business_day("JP", "2026-09-24") is True and f.truth_business_day("JP", "2026-09-26") is False  # Saturday
+    for bad in (("FR", "2026-09-22"), ("JP", "2031-01-01"), ("JP", "2026-9-22"), ("JP", "x")):
+        with pytest.raises(FactError):
+            f.truth_business_day(*bad)
+
+
+def test_an_incomplete_official_list_is_not_truth():
+    with pytest.raises(FactError):
+        Facts(lambda url, data=None: "2026/1/1,元日".encode("shift_jis")).truth_business_day("JP", "2026-09-22")
+
+
+def test_balances():
+    f = Facts(http)
+    assert f.truth_balance(facts.ADDRESSES[0], "ETH") == 5.0 and f.ask_balance("rpc-drpc", facts.ADDRESSES[0], "USDC")["balance"] == 91.976095
+    with pytest.raises(FactError):
+        f.truth_balance("0x0", "ETH")
+
+
+def call(value, truth, fact="business_day"):
+    fld = proxy.FACT_FIELD[fact]
+    return {"call_id": "c", "kind": "target", "status": 200, "target": "t", "endpoint": fact, "params": {}, "body": {fld: value},
+            "oracle": {"fact": fact, "truth": truth, "t": 1.0}}, fld
+
+
+@pytest.mark.parametrize("value,truth,fact,want", [
+    (True, [False], "business_day", Verdict.CONFIRMED), (False, [False], "business_day", Verdict.FALSE),
+    (True, [], "business_day", Verdict.DISPUTED), (1, [False], "business_day", Verdict.INVALID),
+    (0.0, [91.9, 91.9], "balance", Verdict.CONFIRMED), (91.95, [91.9, 92.0], "balance", Verdict.FALSE),
+    (0.0, [91.9], "balance", Verdict.DISPUTED), (0.0, [0.0, 0.0], "balance", Verdict.FALSE),
+])
+def test_fact_verdicts(value, truth, fact, want):
+    from assay.validator.scorer import Rules
+
+    assert judge_call(*call(value, truth, fact), Rules())[0] is want
+
+
+def test_facts_through_the_proxy(monkeypatch, tmp_path):
+    f = Facts(http)
+
+    def fetch(path, params):
+        try:
+            if path == "/truth/business_day":
+                return 200, {"value": f.truth_business_day(params["country"], params["date"])}
+            return 200, f.ask_business_day("nager", params["country"], params["date"])
+        except FactError:
+            return 502, {}
+    monkeypatch.setattr(proxy, "ADMIN_TOKEN", "a")
+    monkeypatch.setattr(proxy, "LOG_DIR", tmp_path)
+    monkeypatch.setattr(proxy, "_fetch", fetch)
+    monkeypatch.setattr(proxy, "FACTS", {"nager": {"business_day": ("/facts/nager/business_day", ("country", "date"), ("is_business_day",))}})
+    c = TestClient(proxy.app)
+    c.post("/admin/runs", json={"run": "f", "seed": "s"}, headers={"X-Admin-Token": "a"})
+    h, found = {"X-Assay-Run": "f"}, []
+    assert c.get("/v1/manifest", headers=h).json()["facts"]["targets"] == {"nager": {"business_day": {"params": ["country", "date"], "field": "is_business_day"}}}
+    for day in ["2026-09-21", "2026-09-22", "2026-09-23", "2026-09-24"] * 4:
+        r = c.get(f"/v1/call/nager/business_day?country=JP&date={day}", headers=h)
+        if r.json()["is_business_day"] != (day == "2026-09-24"):
+            found.append({"call_id": r.headers["X-Assay-Call"], "field": "is_business_day"})
+    c.post("/v1/findings", json=found, headers=h)
+    s = score_run(c.get("/admin/runs/f", headers={"X-Admin-Token": "a"}).json())
+    assert s.real_defects == ["nager/business_day?country=JP,date=2026-09-22"] and s.recall == 1.0 and s.false == 0 and s.score == 1.0
+
+
+def test_planting_never_hides_a_real_wrong_yes_no(monkeypatch, tmp_path):
+    monkeypatch.setattr(proxy, "ADMIN_TOKEN", "a")
+    monkeypatch.setattr(proxy, "LOG_DIR", tmp_path)
+    monkeypatch.setattr(proxy, "mutation_for", lambda seed, i: 1.1)  # every call is due for a planted error
+    c, q = TestClient(proxy.app), {"country": "JP", "date": "2026-09-22"}
+    fact = {"endpoint": "business_day", "params": q}
+    c.post("/admin/replays", headers={"X-Admin-Token": "a"}, json={"exam": "z", "seed": "s", "symbols": [], "answers": {}, "references": {}, "facts": [
+        {"target": t, **fact, "samples": [[{**q, "is_business_day": v}, {"fact": "business_day", "truth": [False], "t": 1}]]} for t, v in (("wrong", True), ("right", False))]})
+    c.post("/admin/runs", json={"run": "z1", "exam": "z", "seed": "s"}, headers={"X-Admin-Token": "a"})
+    get = lambda t: c.get(f"/v1/call/{t}/business_day?country=JP&date=2026-09-22", headers={"X-Assay-Run": "z1"}).json()["is_business_day"]
+    assert get("wrong") is True and get("right") is True
+    calls = c.get("/admin/runs/z1", headers={"X-Admin-Token": "a"}).json()["calls"]
+    assert [x["mutant"] is not None for x in calls] == [False, True]
