@@ -135,3 +135,17 @@ def test_reports_before_scoring_v3_are_rescored_with_the_old_precision(tmp_path)
     log = {"calls": calls, "findings": [{"call_id": c["call_id"], "field": "price"} for c in calls]}
     assert score_run(log, Rules(distinct_precision=False)).precision == 0.75
     assert score_run(log).precision == 0.5
+
+
+def test_v4_known_defects_must_follow_from_the_previous_round(tmp_path):
+    from assay.verify import MISMATCH, verify_round
+    prev = {"round": 5, "scoring": 4, "known_defects": {}, "baseline": {"score": {"real_defects": ["x"]}}, "miners": {}}
+    report = {"round": 6, "scoring": 4, "known_defects": {}, "exam": {"seed": "s", "start_block_hash": "0x1", "start_block": 1}}
+    import assay.verify as v
+    orig = v.exam_seed
+    v.exam_seed = lambda *a: "s"
+    try:
+        status, notes = verify_round(report, tmp_path, 743, prev)
+    finally:
+        v.exam_seed = orig
+    assert status == MISMATCH and "do not follow" in notes[0]

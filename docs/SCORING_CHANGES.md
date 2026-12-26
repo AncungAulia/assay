@@ -1,5 +1,28 @@
 # Scoring changes
 
+## Version 4, 26 Dec 2026
+
+**Before:** a seller error paid every round, for as long as it stayed wrong. Since version 2 the same
+miner won 100 rounds in a row with the same two errors in a public holiday list.
+
+**Now:** a seller error adds to `value` only in the first 24 rounds (about 29 hours) after anyone first
+found it. After that it still counts for precision, but it earns nothing. The reward is for finding
+errors, not for repeating them. If nobody finds a new error, the miner share is burned.
+
+Every round report carries the ledger it used (`"known_defects"`: each error and the round it was first
+found) and `"scoring": 4`. The ledger starts empty at the first version 4 round and is carried from one
+report to the next, so `assay.verify` checks that each report's ledger follows from the previous one.
+
+**Why not pay again when an error comes back?** The validator cannot tell "the seller fixed it" from
+"nobody asked". A miner could stay quiet for a while and report the same error again. An error on another
+date or from another seller is a new error and pays again.
+
+**Prompted by:** the same review by Swift Bot Labs ([issue #1](https://github.com/AncungAulia/assay/issues/1)),
+which noted that one miner was being paid round after round for the same two known errors.
+
+**Known consequence:** on testnet the live world has had only those two errors, so once their 24 rounds
+are over, rounds burn until a hunter finds a new one.
+
 ## Version 3, 26 Dec 2026
 
 **Before:** in precision, every confirmed claim counted, even when several calls asked a seller the same

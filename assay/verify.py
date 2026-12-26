@@ -29,7 +29,7 @@ import sys
 from pathlib import Path
 
 from .protocol import exam_seed, mutation_for
-from .validator.scorer import Rules, round_weights, score_run
+from .validator.scorer import known_after, round_weights, rules_for, score_run
 
 
 def read_log(logs: Path, run: str) -> dict | None:
@@ -85,7 +85,7 @@ def check_mutants(log: dict, seed: str) -> str | None:
 MATCH, MISMATCH, INCOMPLETE = "MATCH", "MISMATCH", "INCOMPLETE"
 
 
-def verify_round(report: dict, logs: Path, netuid: int) -> tuple[str, list[str]]:
+def verify_round(report: dict, logs: Path, netuid: int, previous: dict | None = None) -> tuple[str, list[str]]:
     """MATCH, MISMATCH (recomputed something different) or INCOMPLETE (a file needed to check is missing)."""
     notes: list[str] = []
     ex = report.get("exam") or {}
@@ -96,6 +96,16 @@ def verify_round(report: dict, logs: Path, netuid: int) -> tuple[str, list[str]]
     if want != seed:
         return MISMATCH, [f"seed {seed[:12]}… is not sha256 of block {ex.get('start_block')} hash (expected {want[:12]}…)"]
 
+    scoring = report.get("scoring", 2)
+    known = None
+    if scoring >= 4:
+        known = report.get("known_defects") or {}
+        if previous is not None:
+            want = known_after(previous)
+            if want != known:
+                return MISMATCH, [f"known defects {known} do not follow from round {previous.get('round')} (expected {want})"]
+        else:
+            notes.append("known defects taken from the report (previous round not given)")
     runs = {"baseline": report.get("baseline") or {}}
     runs.update({f"uid{u}": m for u, m in (report.get("miners") or {}).items() if m.get("status") == "evaluated"})
     scores: dict[int, float] = {}
@@ -107,7 +117,7 @@ def verify_round(report: dict, logs: Path, netuid: int) -> tuple[str, list[str]]
         bad = check_mutants(log, seed)
         if bad:
             return MISMATCH, [f"{label}: {bad}"]
-        got = score_run(log, Rules(distinct_precision=report.get("scoring", 2) >= 3)).score
+        got = score_run(log, rules_for(scoring), known, int(report["round"])).score
         reported = (entry.get("score") or {}).get("score")
         if reported is None or not math.isclose(got, reported, rel_tol=1e-9, abs_tol=1e-12):
             return MISMATCH, [f"{label}: rescored {got} but the report says {reported}"]
@@ -152,8 +162,8 @@ def main(argv: list[str] | None = None) -> int:
         blocks = [r["exam"]["start_block"] for r in reports if (r.get("exam") or {}).get("start_block") is not None]
         onchain = asyncio.run(chain_hashes(a.network, blocks))
     count = {MATCH: 0, MISMATCH: 0, INCOMPLETE: 0}
-    for report in reports:
-        status, notes = verify_round(report, a.logs, a.netuid)
+    for i, report in enumerate(reports):
+        status, notes = verify_round(report, a.logs, a.netuid, reports[i - 1] if i else None)
         ex = report.get("exam") or {}
         if a.network and status == MATCH:
             got = onchain.get(ex.get("start_block"))

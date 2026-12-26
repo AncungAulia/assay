@@ -222,3 +222,30 @@ def test_repeating_one_known_error_cannot_buy_a_pass_for_false_claims():
 def test_v3_leaves_an_honest_hunter_that_reports_a_repeated_error_unchanged():
     s = score_run(log_with(["m1", "m2", "r1", "r2"], CALLS))
     assert (s.precision, s.gate, s.score) == (1.0, True, 1.0)
+
+
+def test_v4_a_known_error_stops_paying_after_the_fresh_window():
+    from assay.validator.scorer import FRESH_ROUNDS, rules_for
+    log = log_with(["m1", "m2", "r1", "r2"], CALLS)
+    key = "beta/price?symbol=SOL"
+    first = score_run(log, rules_for(4), {}, 100)                       # nobody knew it: paid
+    assert first.paid_defects == [key] and first.score == 1.0
+    late = score_run(log, rules_for(4), {key: 100}, 100 + FRESH_ROUNDS - 1)
+    assert late.score == 1.0                                            # still inside the window
+    stale = score_run(log, rules_for(4), {key: 100}, 100 + FRESH_ROUNDS)
+    assert stale.real_defects == [key] and stale.paid_defects == []     # still found and reported...
+    assert stale.gate and stale.value == 0.0 and stale.score == 0.0     # ...but no longer paid
+    assert score_run(log, rules_for(3), {key: 100}, 999).score == 1.0   # rounds before v4: unchanged
+
+
+def test_v4_ledger_starts_at_the_first_v4_round_and_keeps_first_rounds():
+    from assay.validator.scorer import known_after
+    def rep(rnd, scoring, known, defects):
+        return {"round": rnd, "scoring": scoring, "known_defects": known,
+                "baseline": {"score": {"real_defects": []}},
+                "miners": {"4": {"status": "evaluated", "score": {"real_defects": defects}},
+                           "2": {"status": "duplicate code of uid 1", "score": {"real_defects": ["ignored"]}}}}
+    assert known_after(None) == {}
+    assert known_after(rep(10, 3, None, ["a"])) == {}                   # a v3 round starts nothing
+    assert known_after(rep(11, 4, {}, ["a"])) == {"a": 11}
+    assert known_after(rep(12, 4, {"a": 11}, ["a", "b"])) == {"a": 11, "b": 12}

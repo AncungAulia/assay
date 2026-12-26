@@ -44,13 +44,13 @@ from ..evidence import snapshot
 from ..protocol import CommitmentError, HunterRef, exam_seed, parse_commitment, round_of_block, round_start_block
 from . import sandbox
 from .fetch import FetchError, fetch
-from .scorer import round_weights, score_run
+from .scorer import known_after, round_weights, rules_for, score_run
 
 log = logging.getLogger("assay.validator")
 ROUND_ATTEMPTS = 3  # give up on a round after this many failures
 CHAIN_TIMEOUT = 120  # seconds; a silent connection counts as a lost one
 BASELINE_DIR = Path(__file__).resolve().parents[2] / "hunters" / "naive"
-SCORING_VERSION = 3  # written into every round report; assay.verify picks the matching rules
+SCORING_VERSION = 4  # written into every round report; assay.verify picks the matching rules
 
 
 @dataclass
@@ -125,12 +125,13 @@ class Validator:
                 time.sleep(1)
         raise RuntimeError("proxy did not come up")
 
-    def evaluate(self, label: str, hunter_dir: Path, exam: str, seed: str) -> dict:
+    def evaluate(self, label: str, hunter_dir: Path, exam: str, seed: str,
+                 known: dict[str, int] | None = None, rnd: int | None = None) -> dict:
         run = secrets.token_hex(12)
         self._admin("POST", "/admin/runs", {"run": run, "miner": label, "exam": exam, "seed": seed})
         res = sandbox.run_hunter(hunter_dir, run, self.s)
         runlog = self._admin("GET", f"/admin/runs/{run}")
-        sc = score_run(runlog)
+        sc = score_run(runlog, rules_for(SCORING_VERSION), known, rnd)
         log.info("%-10s exit=%s calls=%d score=%.3f recall=%d/%d precision=%.2f real=%s",
                  label, res.exit_code, len(runlog["calls"]), sc.score, sc.caught, sc.planted, sc.precision, sc.real_defects)
         summary = asdict(sc)
@@ -156,7 +157,9 @@ class Validator:
         seed = exam_seed(self.s.netuid, rnd, info.hash)
         exam = f"round-{rnd}-{secrets.token_hex(4)}"
         report["exam"] = {"start_block": start, "start_block_hash": info.hash, "seed": seed}
-        report["baseline"] = await asyncio.to_thread(self.evaluate, "baseline", BASELINE_DIR, exam, seed)
+        known = known_after(self._previous_report(rnd))
+        report["known_defects"] = known
+        report["baseline"] = await asyncio.to_thread(self.evaluate, "baseline", BASELINE_DIR, exam, seed, known, rnd)
         baseline_score = report["baseline"]["score"]["score"]
 
         # fetch and dedupe identical code (earliest submitter keeps it)
@@ -188,7 +191,7 @@ class Validator:
 
         scores: dict[int, float] = {}
         for uid, fh in fetched.items():
-            result = await asyncio.to_thread(self.evaluate, f"uid{uid}", fh.path, exam, seed)
+            result = await asyncio.to_thread(self.evaluate, f"uid{uid}", fh.path, exam, seed, known, rnd)
             report["miners"][uid].update(status="evaluated", **result)
             scores[uid] = result["score"]["score"]
 
@@ -201,6 +204,16 @@ class Validator:
         log.info("round %s: baseline=%.3f scores=%s -> weights=%s (set=%s)", rnd, baseline_score, scores, weights, tx is not None)
         await self._evidence(client, f"round {rnd} evaluated")
         return report
+
+    def _previous_report(self, rnd: int) -> dict | None:
+        """The latest saved round report before `rnd` (the known-defect ledger is carried from it)."""
+        earlier = [int(p.stem) for p in (self.state / "rounds").glob("*.json") if p.stem.isdigit() and int(p.stem) < rnd]
+        if not earlier:
+            return None
+        try:
+            return json.loads((self.state / "rounds" / f"{max(earlier)}.json").read_text())
+        except (OSError, ValueError):
+            return None
 
     def _save_report(self, report: dict) -> None:
         out = self.state / "rounds"

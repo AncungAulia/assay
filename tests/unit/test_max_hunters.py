@@ -20,7 +20,7 @@ def test_hunters_over_the_limit_wait_and_earliest_run_first(tmp_path, monkeypatc
 
     ran = []
 
-    def evaluate(label, path, exam, seed):
+    def evaluate(label, path, exam, seed, known=None, rnd=None):
         ran.append(label)
         return {"score": {"score": 1.0}}
 

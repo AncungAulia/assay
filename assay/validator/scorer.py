@@ -57,6 +57,9 @@ class Rules:
     # scoring v3: in precision, a seller error confirmed on several calls counts once (as in value),
     # so repeating one known error cannot buy a pass for false claims. Rounds before v3 used False.
     distinct_precision: bool = True
+    # scoring v4: a seller error adds to value only in the first `fresh_rounds` rounds after anyone
+    # first found it, so the reward is for discovery, not for repeating a known error. 0 = forever (before v4).
+    fresh_rounds: int = 0
 
 
 @dataclass
@@ -86,6 +89,7 @@ class RunScore:
     findings: list[FindingResult] = field(default_factory=list)
     practice_defects: list[str] = field(default_factory=list)  # found, but not paid
     confirmed_distinct: int = 0  # planted errors caught + distinct seller errors confirmed
+    paid_defects: list[str] = field(default_factory=list)  # real defects that still add to value
 
 
 def judge_call(call: dict, fld: str, rules: Rules) -> tuple[Verdict, str]:
@@ -151,7 +155,9 @@ def _defect_key(call: dict) -> str:
     return f"{call.get('target')}/{call.get('endpoint')}?{params}"
 
 
-def score_run(log: dict, rules: Rules = Rules()) -> RunScore:
+def score_run(log: dict, rules: Rules = Rules(), known: dict[str, int] | None = None,
+              rnd: int | None = None) -> RunScore:
+    """Score one hunter run. `known` maps a real defect to the round it was first found (scoring v4)."""
     calls = {c["call_id"]: c for c in log.get("calls", [])}
     mutated = {cid for cid, c in calls.items() if c.get("mutant")}
     # A mutant counts toward recall only if a correct claim about it could be confirmed. One that lands
@@ -191,10 +197,14 @@ def score_run(log: dict, rules: Rules = Rules()) -> RunScore:
     precision = counted / judged if judged else 0.0
     gate = planted > 0 and recall >= rules.min_recall and precision >= rules.min_precision
     trust = recall * precision**2
-    value = float(len(real))
+    if rules.fresh_rounds and known is not None and rnd is not None:
+        paid = [k for k in real if rnd - known.get(k, rnd) < rules.fresh_rounds]
+    else:
+        paid = list(real)
+    value = float(len(paid))
     score = trust * value if gate else 0.0
     return RunScore(planted, caught, confirmed, false, disputed, invalid, real,
-                    recall, precision, gate, trust, value, score, results, practice, distinct)
+                    recall, precision, gate, trust, value, score, results, practice, distinct, paid)
 
 
 def round_weights(scores: dict[int, float], baseline: float, first_seen: dict[int, int] | None = None,
@@ -215,3 +225,28 @@ def round_weights(scores: dict[int, float], baseline: float, first_seen: dict[in
         if s > 0 and s > best * (1 + margin):
             champion, best = uid, s
     return {champion: 1.0}
+
+
+FRESH_ROUNDS = 24  # scoring v4: about 29 hours of 72-minute rounds
+
+
+def rules_for(scoring: int) -> Rules:
+    """The rules a round report was scored with (its "scoring" field; reports before v3 have none)."""
+    return Rules(distinct_precision=scoring >= 3, fresh_rounds=FRESH_ROUNDS if scoring >= 4 else 0)
+
+
+def round_defects(report: dict) -> set[str]:
+    """Every real seller error confirmed in a round, by the baseline or any evaluated miner."""
+    runs = [report.get("baseline") or {}] + [m for m in (report.get("miners") or {}).values()
+                                              if m.get("status") == "evaluated"]
+    return {k for r in runs for k in ((r.get("score") or {}).get("real_defects") or [])}
+
+
+def known_after(report: dict | None) -> dict[str, int]:
+    """The known-defect ledger for the round after `report`. It starts empty at the first v4 round."""
+    if not report or report.get("scoring", 2) < 4:
+        return {}
+    known = dict(report.get("known_defects") or {})
+    for k in sorted(round_defects(report)):
+        known.setdefault(k, int(report["round"]))
+    return known
