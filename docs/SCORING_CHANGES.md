@@ -11,7 +11,8 @@ precision over the 0.6 gate.
 call, because each is a separate alteration. Every round report carries `"scoring": 3`, and
 `assay.verify` rescores older reports with the old rule.
 
-**Found by:** an outside reviewer during the hackathon, who reported it privately first. On the simulated
+**Found by:** Swift Bot Labs, who checked our scoring code during the hackathon and reported this
+privately first. Their attack is reproduced in [`hunters/padder`](../hunters/padder). On the simulated
 world it passed the gate in 12 of 12 rounds, with a mean score of 6.5 and about 40 false claims a round;
 honest hunters still scored more. It was not seen on testnet.
 

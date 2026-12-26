@@ -43,6 +43,7 @@ HUNTERS = {
     "repeat_copy": "Copycat: the good hunter with every identifier renamed",
     "spammer": "Spammer: reports every response as wrong",
     "spray": "Spray: samples as much as the good hunter, reports every answer as wrong",
+    "padder": "Padder: reports everything, padded with one known seller error asked again and again",
     "guesser": "Mutant guesser: reports one random call per block of 8",
     "replay": "Replay: resubmits call ids from an earlier round",
     "lazy": "Lazy: calls once, reports nothing",
@@ -111,6 +112,8 @@ def variant_score(log: dict, variant: str) -> float:
     if variant == "no_precision":  # no precision gate, no precision term: score = recall * value
         sc = score_run(log, Rules(min_precision=0.0))
         return sc.recall * sc.value if sc.gate else 0.0
+    if variant == "old_precision":  # before scoring v3: every confirmed call counts in precision
+        return score_run(log, Rules(distinct_precision=False)).score
     if variant == "no_recall":  # no planted-mutant check: score = precision^2 * value
         sc = score_run(log, Rules(min_recall=0.0))
         return sc.precision ** 2 * sc.value if sc.gate else 0.0
@@ -126,7 +129,7 @@ def ablation(logs: dict[str, list[dict]], rng: random.Random, rounds: int) -> li
     """Who wins each measured round when one defence is off. Attacker is uid 1 (committed first, the
     worst case for a standing champion), the honest good hunter uid 2, unless the row says otherwise."""
     reps = len(logs["naive"])
-    score = {v: {n: [variant_score(lg, v) for lg in ls] for n, ls in logs.items()} for v in ("full", "no_precision", "no_recall")}
+    score = {v: {n: [variant_score(lg, v) for lg in ls] for n, ls in logs.items()} for v in ("full", "no_precision", "no_recall", "old_precision")}
     rows = []
 
     def tally(name: str, off: str, attack: str, pairs: list[tuple[dict[int, float], float]], burn: bool = True,
@@ -138,7 +141,8 @@ def ablation(logs: dict[str, list[dict]], rng: random.Random, rounds: int) -> li
                      "burned": sum(x == 0 for x in w) / n, "key": name})
 
     full = score["full"]
-    for atk, label in (("spray", "Spray (reports everything, samples a lot)"), ("spammer", "Spammer"),
+    for atk, label in (("spray", "Spray (reports everything, samples a lot)"),
+                       ("padder", "Padder (reports everything, repeats one known error)"), ("spammer", "Spammer"),
                        ("guesser", "Mutant guesser"), ("replay", "Replay of old call ids"), ("lazy", "Lazy")):
         tally(f"full_{atk}", "None (full Assay)", label,
               [({1: full[atk][i], 2: full["repeat"][i]}, full["naive"][i]) for i in range(reps)])
@@ -147,6 +151,10 @@ def ablation(logs: dict[str, list[dict]], rng: random.Random, rounds: int) -> li
         for atk in ("spray", "spammer", "guesser"):
             tally(f"{v}_{atk}", off, HUNTERS[atk].split(":")[0],
                   [({1: sv[atk][i], 2: sv["repeat"][i]}, sv["naive"][i]) for i in range(reps)])
+    so = score["old_precision"]
+    tally("old_precision_padder", "Each seller error counted once in precision (scoring v3)",
+          "Padder (reports everything, repeats one known error)",
+          [({1: so["padder"][i], 2: so["repeat"][i]}, so["naive"][i]) for i in range(reps)])
     # Call ids not bound to the run: the attacker resubmits the champion's published findings from the
     # previous round, which would then be judged in their original run and score what they scored there.
     tally("no_binding_stealer", "Per-run call ids", "Stealer (resubmits last round's winning findings)",
