@@ -136,9 +136,19 @@ def _params(request: Request, allowed: tuple[str, ...]) -> dict[str, str]:
     return {k: request.query_params[k][:64] for k in allowed if k in request.query_params}
 
 
-def _offered(run: Run, params: dict[str, str]) -> None:
-    if run.exam.replay is None and "country" in params and params["country"] not in run.exam.countries:
-        raise HTTPException(400, f"country must be one of {list(run.exam.countries)} in this round")
+def _covers(target: str, countries: tuple[str, ...]) -> list[str]:
+    """The regions of this round that a calendar covers (all of them for a calendar we do not know)."""
+    covered = facts.CALENDAR_COUNTRIES.get(target, countries)
+    return [c for c in countries if c in covered]
+
+
+def _offered(run: Run, params: dict[str, str], target: str | None = None) -> None:
+    """Refused before the call budget: asking about a region that is not offered costs nothing."""
+    if run.exam.replay is not None or "country" not in params:
+        return
+    allowed = _covers(target, run.exam.countries) if target else list(run.exam.countries)
+    if params["country"] not in allowed:
+        raise HTTPException(400, f"country must be one of {allowed} here in this round")
 
 
 def _log(run: Run, record: dict) -> None:
@@ -244,7 +254,9 @@ def _fact_manifest(targets: dict, references: dict, countries: tuple[str, ...] =
     if not targets:
         return {}
     return {
-        "targets": {t: {e: {"params": list(spec[1]), "field": spec[2][0]} for e, spec in eps.items()} for t, eps in targets.items()},
+        "targets": {t: {e: {"params": list(spec[1]), "field": spec[2][0],
+                            **({"countries": _covers(t, countries)} if e == "business_day" else {})}
+                        for e, spec in eps.items()} for t, eps in targets.items()},
         "references": {s: {e: {"params": list(spec[1])} for e, spec in eps.items()} for s, eps in references.items()},
         "countries": list(countries), "years": list(facts.YEARS),
         "addresses": list(facts.ADDRESSES), "assets": list(facts.ASSETS),
@@ -282,7 +294,7 @@ def call(target: str, endpoint: str, request: Request, x_assay_run: str | None =
         raise HTTPException(404, "unknown target endpoint")
     path, allowed, numeric = spec
     params = _params(request, allowed)
-    _offered(run, params)
+    _offered(run, params, target)
     _check_budget(run)
 
     def fill():

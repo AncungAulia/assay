@@ -27,7 +27,7 @@ def test_holiday_wedged_between_two_holidays_is_not_a_working_day():
     assert f.truth_business_day("JP", "2026-09-22") is False
     assert f.ask_business_day("nager", "JP", "2026-09-22")["is_business_day"] is True  # the real bug of 21 Dec 2026
     assert f.truth_business_day("JP", "2026-09-24") is True and f.truth_business_day("JP", "2026-09-26") is False  # Saturday
-    for bad in (("FR", "2026-09-22"), ("JP", "2031-01-01"), ("JP", "2026-9-22"), ("JP", "x")):
+    for bad in (("DE", "2026-09-22"), ("JP", "2031-01-01"), ("JP", "2026-9-22"), ("JP", "x")):
         with pytest.raises(FactError):
             f.truth_business_day(*bad)
 
@@ -79,7 +79,8 @@ def test_facts_through_the_proxy(monkeypatch, tmp_path):
     c = TestClient(proxy.app)
     c.post("/admin/runs", json={"run": "f", "seed": "s"}, headers={"X-Admin-Token": "a"})
     h, found = {"X-Assay-Run": "f"}, []
-    assert c.get("/v1/manifest", headers=h).json()["facts"]["targets"] == {"nager": {"business_day": {"params": ["country", "date"], "field": "is_business_day"}}}
+    assert c.get("/v1/manifest", headers=h).json()["facts"]["targets"] == {"nager": {"business_day": {"params": ["country", "date"], "field": "is_business_day",
+                                                                                       "countries": list(facts.CALENDAR_COUNTRIES["nager"])}}}
     for day in ["2026-09-21", "2026-09-22", "2026-09-23", "2026-09-24"] * 4:
         r = c.get(f"/v1/call/nager/business_day?country=JP&date={day}", headers=h)
         if r.json()["is_business_day"] != (day == "2026-09-24"):
@@ -138,7 +139,9 @@ def test_new_regions_read_their_own_official_list():
 
 def test_new_regions_are_offered_only_from_their_round(monkeypatch, tmp_path):
     first = facts.REGIONS_FROM_ROUND
-    assert facts.countries_for(first - 1) == ("JP", "GB") and facts.countries_for(first) == facts.COUNTRIES
+    assert facts.countries_for(first - 1) == ("JP", "GB")
+    assert facts.countries_for(first) == ("JP", "GB", "GB-SCT", "GB-NIR", "HK")
+    assert facts.countries_for(facts.FROM_ROUND["FR"]) == facts.COUNTRIES == facts.countries_for(None)
     monkeypatch.setattr(proxy, "ADMIN_TOKEN", "a")
     monkeypatch.setattr(proxy, "LOG_DIR", tmp_path)
     monkeypatch.setattr(proxy, "_fetch", lambda path, params: (200, {"is_business_day": True}))
@@ -149,3 +152,47 @@ def test_new_regions_are_offered_only_from_their_round(monkeypatch, tmp_path):
     ask = lambda run: c.get("/v1/call/nager/business_day?country=GB-SCT&date=2027-01-05", headers={"X-Assay-Run": run}).status_code
     assert c.get("/v1/manifest", headers={"X-Assay-Run": "early"}).json()["facts"]["countries"] == ["JP", "GB"]
     assert ask("early") == 400 and ask("late") == 200
+
+
+GOUV = {zone: {f"{y}-0{m}-0{m}": "jour" for y in (2026, 2027) for m in range(1, 9)} for zone, _ in facts.FR_ZONES.values()}
+GOUV["saint-martin"]["2027-06-15"] = "abolition"  # made-up dates below: a region's own holiday on the wrong day
+OH_2027 = [{"startDate": f"2027-0{m}-0{m}", "endDate": f"2027-0{m}-0{m}", "nationwide": True} for m in range(1, 9)] + [
+    {"startDate": "2027-06-14", "endDate": "2027-06-14", "nationwide": False, "subdivisions": [{"code": "FR-GP"}, {"code": "FR-MF"}]}]
+
+
+def fr_http(url, data=None):
+    for zone, days in GOUV.items():
+        if url == facts.GOUV_FR.format(zone=zone):
+            return json.dumps(days).encode()
+    if url == facts.OPENHOLIDAYS.format(y="2027"):
+        return json.dumps(OH_2027).encode()
+    raise AssertionError(url)
+
+
+def test_openholidays_is_asked_only_about_the_regions_it_covers():
+    f = Facts(fr_http)
+    assert f.truth_business_day("FR-MF", "2027-06-15") is False and f.truth_business_day("FR", "2027-06-15") is True
+    assert f.ask_business_day("openholidays", "FR-MF", "2027-06-15")["is_business_day"] is True  # wrong
+    assert f.ask_business_day("openholidays", "FR-GP", "2027-06-14")["is_business_day"] is False
+    assert f.ask_business_day("openholidays", "FR", "2027-06-14")["is_business_day"] is True  # not nationwide
+    assert f.ask_business_day("openholidays", "FR", "2027-03-03")["is_business_day"] is False
+    for target, country in (("nager", "FR-MF"), ("openholidays", "JP"), ("nope", "FR")):
+        with pytest.raises(FactError):
+            f.ask_business_day(target, country, "2027-06-15")
+
+
+def test_the_manifest_lists_each_calendars_regions_and_refuses_others_for_free(monkeypatch, tmp_path):
+    monkeypatch.setattr(proxy, "ADMIN_TOKEN", "a")
+    monkeypatch.setattr(proxy, "LOG_DIR", tmp_path)
+    monkeypatch.setattr(proxy, "_fetch", lambda path, params: (200, {"is_business_day": True}))
+    spec = lambda t: {"business_day": (f"/facts/{t}/business_day", ("country", "date"), ("is_business_day",))}
+    monkeypatch.setattr(proxy, "FACTS", {"nager": spec("nager"), "openholidays": spec("openholidays")})
+    c = TestClient(proxy.app)
+    c.post("/admin/runs", json={"run": "fr", "seed": "s", "exam": "fr", "round": facts.FROM_ROUND["FR"]}, headers={"X-Admin-Token": "a"})
+    h = {"X-Assay-Run": "fr"}
+    m = c.get("/v1/manifest", headers=h).json()["facts"]
+    assert m["targets"]["openholidays"]["business_day"]["countries"] == list(facts.FR_ZONES)
+    assert "FR" not in m["targets"]["nager"]["business_day"]["countries"] and "FR" in m["countries"]
+    assert c.get("/v1/call/nager/business_day?country=FR&date=2027-06-15", headers=h).status_code == 400
+    assert c.get("/v1/call/openholidays/business_day?country=FR-MF&date=2027-06-15", headers=h).status_code == 200
+    assert len(c.get("/admin/runs/fr", headers={"X-Admin-Token": "a"}).json()["calls"]) == 1  # the refusal cost nothing

@@ -50,6 +50,8 @@ call id you need to report this answer. Asking the same question again gives a n
 | `business_day?country=JP&date=YYYY-MM-DD` | `{"country", "date", "is_business_day": true/false}`; Saturdays and Sundays are not business days |
 
 From round 24297 the business-day questions also cover `GB-SCT` (Scotland), `GB-NIR` (Northern Ireland) and `HK` (Hong Kong), each checked against its official list: gov.uk bank holidays for the two UK regions, and the general holidays published at 1823.gov.hk for Hong Kong. `GB` stays England and Wales. A hunter that reads `countries` from the manifest picks them up without changes; before that round, asking for them returns 400.
+
+From round 24303 a second calendar, `openholidays` (OpenHolidays API), is asked about France: `FR` (mainland) and the overseas regions `FR-GP`, `FR-MQ`, `FR-GY`, `FR-RE`, `FR-YT`, `FR-MF` and `FR-BL`, each checked against the French government's holiday API (calendrier.api.gouv.fr). Each calendar is asked only about the regions it covers: the manifest lists them under `countries` for that calendar, and asking a calendar about another region returns 400 without using your call budget.
 | `balance?address=&asset=` | `{"address", "asset", "balance"}` on the Base chain |
 
 `GET /v1/ref/{source}/{endpoint}?params` — ask a reference. References are never tampered with.

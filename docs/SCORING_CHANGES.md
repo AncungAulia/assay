@@ -1,5 +1,13 @@
 # Scoring changes
 
+## A second calendar, from round 24303 (announced 26 Dec 2026)
+
+Not a scoring change. From round 24303 the business-day questions also go to OpenHolidays API, for mainland
+France and its overseas regions, judged against the French government's own holiday API
+(calendrier.api.gouv.fr). Each calendar is asked only about the regions it says it covers: the first
+calendar has no French regional data, so it is not asked about France. As above, the change is in the
+repository about six hours before its round, and UID 4 is our own miner.
+
 ## New regions, from round 24297 (announced 26 Dec 2026)
 
 Not a scoring change: the rules stay at version 5. From round 24297 the business-day questions also cover

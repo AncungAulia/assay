@@ -5,10 +5,12 @@ Truth comes from the source that defines it, never from another API vendor:
 - working day, JP: the Cabinet Office of Japan holiday list (syukujitsu.csv)
 - working day, GB: gov.uk bank holidays (England and Wales); GB-SCT and GB-NIR from the same list
 - working day, HK: the general holidays published by the Hong Kong government (1823.gov.hk)
+- working day, FR and its overseas regions: the French government's holiday API (calendrier.api.gouv.fr)
 - balance:         eth_getBalance / balanceOf on Base, before and after the answer
 
 Two kinds of target answer these questions in live rounds, all free to call:
-a calendar API that several paid x402 sellers resell, and public Base RPC providers.
+two calendar APIs (one that several paid x402 sellers resell, and OpenHolidays), and public Base RPC providers.
+Each calendar is asked only about the regions it says it covers.
 """
 
 from __future__ import annotations
@@ -21,10 +23,17 @@ import urllib.request
 from datetime import date
 from typing import Any, Callable
 
-COUNTRIES, YEARS = ("JP", "GB", "GB-SCT", "GB-NIR", "HK"), (2026, 2027)
-# Regions added on 26 Dec 2026. They are offered from round REGIONS_FROM_ROUND on, announced in the
-# repository before that round, so every miner has the same time to prepare (docs/SCORING_CHANGES.md).
-NEW_REGIONS, REGIONS_FROM_ROUND = ("GB-SCT", "GB-NIR", "HK"), 24297
+# France and its overseas regions: our code -> (zone at calendrier.api.gouv.fr, OpenHolidays subdivision)
+FR_ZONES = {"FR": ("metropole", None), "FR-GP": ("guadeloupe", "FR-GP"), "FR-MQ": ("martinique", "FR-MQ"),
+            "FR-GY": ("guyane", "FR-GY"), "FR-RE": ("la-reunion", "FR-RU"), "FR-YT": ("mayotte", "FR-YT"),
+            "FR-MF": ("saint-martin", "FR-MF"), "FR-BL": ("saint-barthelemy", "FR-BL")}
+COUNTRIES, YEARS = ("JP", "GB", "GB-SCT", "GB-NIR", "HK", *FR_ZONES), (2026, 2027)
+# The regions each calendar says it covers. Nager has no French regions, so it is not asked about them.
+CALENDAR_COUNTRIES = {"nager": ("JP", "GB", "GB-SCT", "GB-NIR", "HK"), "openholidays": tuple(FR_ZONES)}
+# Regions added on 26 Dec 2026 are offered only from a later round, announced in the repository before
+# that round, so every miner has the same time to prepare (docs/SCORING_CHANGES.md).
+FROM_ROUND = {"GB-SCT": 24297, "GB-NIR": 24297, "HK": 24297, **{c: 24303 for c in FR_ZONES}}
+REGIONS_FROM_ROUND = 24297  # the first of them
 USDC = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
 ADDRESSES = ("0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045", "0x4200000000000000000000000000000000000006")
 ASSETS = ("ETH", "USDC")
@@ -32,9 +41,11 @@ CAO = "https://www8.cao.go.jp/chosei/shukujitsu/syukujitsu.csv"
 GOV_UK = "https://www.gov.uk/bank-holidays.json"
 GOV_UK_DIVISION = {"GB": "england-and-wales", "GB-SCT": "scotland", "GB-NIR": "northern-ireland"}
 HK_1823 = "https://www.1823.gov.hk/common/ical/en.json"
+GOUV_FR = "https://calendrier.api.gouv.fr/jours-feries/{zone}.json"
+OPENHOLIDAYS = "https://openholidaysapi.org/PublicHolidays?countryIsoCode=FR&languageIsoCode=EN&validFrom={y}-01-01&validTo={y}-12-31"
 TRUTH_RPC = "https://mainnet.base.org"
 RPC_TARGETS = {"rpc-publicnode": "https://base-rpc.publicnode.com", "rpc-drpc": "https://base.drpc.org"}
-TARGETS = {"nager": "business_day", **{t: "balance" for t in RPC_TARGETS}}
+TARGETS = {**{t: "business_day" for t in CALENDAR_COUNTRIES}, **{t: "balance" for t in RPC_TARGETS}}
 
 
 class FactError(RuntimeError):
@@ -43,7 +54,8 @@ class FactError(RuntimeError):
 
 def _http(url: str, data: dict | None = None) -> bytes:
     req = urllib.request.Request(url, data=json.dumps(data).encode() if data else None,
-                                 headers={"User-Agent": "price-check/1.0", "Content-Type": "application/json"})
+                                 headers={"User-Agent": "price-check/1.0", "Content-Type": "application/json",
+                                          "Accept": "application/json"})
     with urllib.request.urlopen(req, timeout=8) as r:
         return r.read(2_000_000)
 
@@ -58,9 +70,7 @@ def parse_cao(csv: bytes) -> set[str]:
 
 def countries_for(rnd: int | None) -> tuple[str, ...]:
     """The regions offered in a round. A run outside any round (tests, local tries) gets all of them."""
-    if rnd is None or rnd >= REGIONS_FROM_ROUND:
-        return COUNTRIES
-    return tuple(c for c in COUNTRIES if c not in NEW_REGIONS)
+    return tuple(c for c in COUNTRIES if rnd is None or rnd >= FROM_ROUND.get(c, 0))
 
 
 def parse_1823(raw: bytes) -> set[str]:
@@ -70,6 +80,11 @@ def parse_1823(raw: bytes) -> set[str]:
         d = d if isinstance(d, str) else d[0]
         out.add(f"{d[:4]}-{d[4:6]}-{d[6:8]}")
     return out
+
+
+def _days(first: str, last: str) -> list[str]:
+    a, b = date.fromisoformat(first), date.fromisoformat(last)
+    return [date.fromordinal(n).isoformat() for n in range(a.toordinal(), min(b.toordinal(), a.toordinal() + 31) + 1)]
 
 
 def is_business_day(day: str, holidays: set[str]) -> bool:
@@ -109,6 +124,8 @@ class Facts:
                 days = parse_cao(self.http(CAO))
             elif country == "HK":
                 days = parse_1823(self.http(HK_1823))
+            elif country in FR_ZONES:
+                days = set(json.loads(self.http(GOUV_FR.format(zone=FR_ZONES[country][0]))))
             else:
                 j = json.loads(self.http(GOV_UK))
                 days = {e["date"] for e in j[GOV_UK_DIVISION[country]]["events"]}
@@ -142,8 +159,15 @@ class Facts:
     # --- targets ----------------------------------------------------------------
     def ask_business_day(self, target: str, country: str, day: str) -> dict:
         check_question(country, day)
-        if target != "nager":
-            raise FactError("unknown target")
+        if country not in CALENDAR_COUNTRIES.get(target, ()):
+            raise FactError("this calendar does not cover that region")
+        if target == "openholidays":
+            url = OPENHOLIDAYS.format(y=day[:4])
+            rows = self._cached(url, 3600, lambda: json.loads(self.http(url)))
+            sub = FR_ZONES[country][1]
+            listed = {d for h in rows if h.get("nationwide") or (sub and sub in [s.get("code") for s in h.get("subdivisions") or []])
+                      for d in _days(h["startDate"], h.get("endDate") or h["startDate"])}
+            return {"country": country, "date": day, "is_business_day": is_business_day(day, listed), "source_url": url}
         code = country.split("-")[0]
         url = f"https://date.nager.at/api/v3/PublicHolidays/{day[:4]}/{code}"
         rows = self._cached(url, 3600, lambda: json.loads(self.http(url)))
