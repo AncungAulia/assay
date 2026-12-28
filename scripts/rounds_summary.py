@@ -74,12 +74,12 @@ def main() -> None:
         f"- Recomputed from the published files: **{status[MATCH]} MATCH, {status[MISMATCH]} MISMATCH, {status[INCOMPLETE]} INCOMPLETE** "
         "(incomplete = a file needed for the check is missing; see the table).",
         f"- Since scoring v2 (round {SCORING_V2}, only third-party errors are paid): {len(v2)} rounds, champion "
-        + ", ".join(f"uid {u} in {n}" for u, n in champs.most_common()) + ".",
+        + ", ".join(("burned (no miner earned a score)" if u == "0" else f"uid {u}") + f" in {n}" for u, n in champs.most_common()) + ".",
         f"- Third-party errors the champion reported in those rounds: "
         + ", ".join(f"`{k}` ({n} rounds)" for k, n in found.most_common()) + ".",
         f"- Code-copy rejections by the AST fingerprint: {dup} miner-rounds. Miners stopped by the recall/precision gate: {gated} miner-rounds.",
-        "- All miners on this testnet subnet are run by the subnet owner (one honest baseline-beater, a renamed copy, a spammer and the "
-        "blind-test hunter). No outside miner has joined yet.",
+        "- Miners: uid 1 to 4 are run by the subnet owner (an honest hunter, a renamed copy, a spammer and the blind-test hunter). "
+        "uid 5 is an outside miner (from round 24287) with its own open-source hunter.",
         "",
         "## Every round",
         "",

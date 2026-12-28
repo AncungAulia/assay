@@ -1,6 +1,6 @@
 # Testnet rounds (netuid 743)
 
-Generated 2026-12-26 10:44 UTC by `python scripts/rounds_summary.py` from the validator's own round reports (`rounds/`) and the proxy logs of every run (`proxy/`).
+Generated 2026-12-28 05:25 UTC by `python scripts/rounds_summary.py` from the validator's own round reports (`rounds/`) and the proxy logs of every run (`proxy/`).
 
 Check any of it yourself, offline, with only this repository:
 
@@ -11,13 +11,13 @@ python -m assay.verify evidence/testnet-743/rounds --logs evidence/testnet-743/p
 
 ## Summary
 
-- Rounds 24175 to 24291 (117 rounds, about 72 minutes each), no gaps.
-- Weights set on chain in 116 of 117 rounds.
-- Recomputed from the published files: **114 MATCH, 0 MISMATCH, 3 INCOMPLETE** (incomplete = a file needed for the check is missing; see the table).
-- Since scoring v2 (round 24187, only third-party errors are paid): 105 rounds, champion uid 4 in 105.
-- Third-party errors the champion reported in those rounds: `nager/business_day?country=JP,date=2026-09-22` (105 rounds), `nager/business_day?country=JP,date=2027-03-22` (105 rounds).
-- Code-copy rejections by the AST fingerprint: 105 miner-rounds. Miners stopped by the recall/precision gate: 113 miner-rounds.
-- All miners on this testnet subnet are run by the subnet owner (one honest baseline-beater, a renamed copy, a spammer and the blind-test hunter). No outside miner has joined yet.
+- Rounds 24175 to 24326 (152 rounds, about 72 minutes each), no gaps.
+- Weights set on chain in 151 of 152 rounds.
+- Recomputed from the published files: **149 MATCH, 0 MISMATCH, 3 INCOMPLETE** (incomplete = a file needed for the check is missing; see the table).
+- Since scoring v2 (round 24187, only third-party errors are paid): 140 rounds, champion uid 4 in 114, burned (no miner earned a score) in 15, uid 5 in 11.
+- Third-party errors the champion reported in those rounds: `nager/business_day?country=JP,date=2027-03-22` (125 rounds), `nager/business_day?country=JP,date=2026-09-22` (124 rounds), `nager/business_day?country=GB-SCT,date=2027-01-04` (2 rounds).
+- Code-copy rejections by the AST fingerprint: 140 miner-rounds. Miners stopped by the recall/precision gate: 151 miner-rounds.
+- Miners: uid 1 to 4 are run by the subnet owner (an honest hunter, a renamed copy, a spammer and the blind-test hunter). uid 5 is an outside miner (from round 24287) with its own open-source hunter.
 
 ## Every round
 
@@ -140,3 +140,38 @@ python -m assay.verify evidence/testnet-743/rounds --logs evidence/testnet-743/p
 | 24289 | 8744040 | 4 | 0 | 2 | yes | MATCH |  |
 | 24290 | 8744400 | 4 | 0 | 2 | yes | MATCH |  |
 | 24291 | 8744760 | 4 | 0 | 2 | yes | MATCH |  |
+| 24292 | 8745121 | 4 | 0 | 2 | yes | MATCH |  |
+| 24293 | 8745480 | 4 | 0 | 2 | yes | MATCH |  |
+| 24294 | 8745840 | 4 | 0 | 2 | yes | MATCH |  |
+| 24295 | 8746200 | 4 | 0 | 2 | yes | MATCH |  |
+| 24296 | 8746560 | 4 | 0 | 2 | yes | MATCH |  |
+| 24297 | 8746920 | 4 | 0 | 3 | yes | MATCH |  |
+| 24298 | 8747280 | 4 | 0 | 2 | yes | MATCH |  |
+| 24299 | 8747640 | 4 | 0 | 2 | yes | MATCH |  |
+| 24300 | 8748000 | 4 | 0 | 2 | yes | MATCH |  |
+| 24301 | 8748360 | 5 | 0 | 1.91304 | yes | MATCH |  |
+| 24302 | 8748720 | 5 | 0 | 1.91304 | yes | MATCH |  |
+| 24303 | 8749080 | 5 | 0 | 2 | yes | MATCH |  |
+| 24304 | 8749440 | 5 | 0 | 2 | yes | MATCH |  |
+| 24305 | 8749800 | 5 | 0 | 1.90909 | yes | MATCH |  |
+| 24306 | 8750160 | 5 | 0 | 2 | yes | MATCH |  |
+| 24307 | 8750520 | 5 | 0 | 2 | yes | MATCH |  |
+| 24308 | 8750880 | 5 | 0 | 2 | yes | MATCH |  |
+| 24309 | 8751240 | 5 | 0 | 1.90909 | yes | MATCH |  |
+| 24310 | 8751600 | 5 | 0 | 2 | yes | MATCH |  |
+| 24311 | 8751960 | 5 | 0 | 2 | yes | MATCH |  |
+| 24312 | 8752320 | 0 | 0 | burned | yes | MATCH |  |
+| 24313 | 8752680 | 0 | 0 | burned | yes | MATCH |  |
+| 24314 | 8753040 | 0 | 0 | burned | yes | MATCH |  |
+| 24315 | 8753400 | 0 | 0 | burned | yes | MATCH |  |
+| 24316 | 8753760 | 0 | 0 | burned | yes | MATCH |  |
+| 24317 | 8754120 | 0 | 0 | burned | yes | MATCH |  |
+| 24318 | 8754480 | 0 | 0 | burned | yes | MATCH |  |
+| 24319 | 8754840 | 0 | 0 | burned | yes | MATCH |  |
+| 24320 | 8755200 | 0 | 0.548697 | burned | yes | MATCH |  |
+| 24321 | 8755560 | 0 | 0 | burned | yes | MATCH |  |
+| 24322 | 8755920 | 0 | 0 | burned | yes | MATCH |  |
+| 24323 | 8756280 | 0 | 0 | burned | yes | MATCH |  |
+| 24324 | 8756640 | 0 | 0 | burned | yes | MATCH |  |
+| 24325 | 8757000 | 0 | 0 | burned | yes | MATCH |  |
+| 24326 | 8757360 | 0 | 0 | burned | yes | MATCH |  |
