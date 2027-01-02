@@ -29,8 +29,8 @@ import sys
 from pathlib import Path
 
 from .protocol import exam_seed, mutation_for
-from .validator.scorer import (ledger_after, round_shares, round_weights, rules_for, score_run, share_records, share_weights,
-                               shares_after)
+from .validator.scorer import (ledger_after, round_shares, round_weights, rules_for, score_run, share_group, share_records,
+                               share_weights, shares_after)
 
 
 def read_log(logs: Path, run: str) -> dict | None:
@@ -149,7 +149,8 @@ def verify_round(report: dict, logs: Path, netuid: int, previous: dict | None = 
             carried = shares_after({**report, "scoring": 9}, rnd)
             carried = [s for s in carried if s.round < rnd]
             notes.append("earlier shares taken from the report (previous round not given)")
-        shares = carried + round_shares(report, known or {}, {int(u) for u in report.get("owner_uids") or []})
+        shares = carried + round_shares(report, known or {}, {int(u) for u in report.get("owner_uids") or []},
+                                        {share_group(s.key) for s in carried})
         if share_records(shares) != (report.get("shares") or []):
             return MISMATCH, notes + [f"shares recomputed {share_records(shares)} but the report says {report.get('shares')}"]
         weights = share_weights(shares, rnd)

@@ -355,6 +355,9 @@ def known_after(report: dict | None) -> dict[str, int]:
 #   a share taken by the baseline is burned; the owner's own uids are left out, as in v8, so the subnet's
 #       reference hunters never block an outside miner
 #   weight = a miner's shares / all shares, paid and burned, over the last SHARE_WINDOW rounds
+#   one cause, one share: errors of one seller, endpoint and region (the same question on other dates)
+#       form a group worth one share per window. Several found in one round split it; a group that already
+#       earned in the window earns nothing more, so handing in one date per round gains nothing
 #
 # Splitting one hunter over many hotkeys gains nothing (one share per error), and repeating a known error
 # earns nothing (it is already in the ledger). The quality gate still decides who may hold a share.
@@ -370,9 +373,18 @@ class Share:
     worth: float = 1.0
 
 
-def round_shares(report: dict, known: dict[str, int] | set[str], owner_uids: set[int] = frozenset()) -> list[Share]:
+def share_group(key: str) -> str:
+    """The cause an error is counted under: its seller, endpoint and parameters without the date."""
+    head, _, query = key.partition("?")
+    params = [p for p in query.split(",") if p and not p.startswith(("date=", "ts="))]
+    return head + ("?" + ",".join(params) if params else "")
+
+
+def round_shares(report: dict, known: dict[str, int] | set[str], owner_uids: set[int] = frozenset(),
+                 earning_groups: set[str] = frozenset()) -> list[Share]:
     """The shares created in one round: each real seller error not in `known` (the ledger at the round's
-    start) goes to the first gated run that confirmed it."""
+    start) goes to the first gated run that confirmed it. Errors of one group split one share, and a group
+    in `earning_groups` (it holds a share still earning) creates none."""
     rnd = int(report["round"])
     order: list[tuple[int | None, dict]] = [(None, (report.get("baseline") or {}).get("score") or {})]
     miners = [(int(u), m) for u, m in (report.get("miners") or {}).items() if m.get("status") == "evaluated"]
@@ -386,7 +398,11 @@ def round_shares(report: dict, known: dict[str, int] | set[str], owner_uids: set
         for key in score.get("real_defects") or []:
             if key not in known and key not in taken:
                 taken[key] = holder
-    return [Share(k, rnd, h) for k, h in sorted(taken.items())]
+    groups: dict[str, list[str]] = {}
+    for key in taken:
+        if share_group(key) not in earning_groups:
+            groups.setdefault(share_group(key), []).append(key)
+    return sorted((Share(k, rnd, taken[k], 1.0 / len(keys)) for keys in groups.values() for k in keys), key=lambda s: s.key)
 
 
 def share_weights(shares: list[Share], rnd: int, window: int = SHARE_WINDOW, burn_uid: int = 0) -> dict[int, float]:

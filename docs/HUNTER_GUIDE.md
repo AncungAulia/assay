@@ -92,6 +92,8 @@ A claim about any other field is invalid.
   their first-seen commitment block. If the baseline found it, the share is burned. Your weight is your
   shares divided by all shares over the last 24 rounds (`shares` in the report). So look where the baseline
   does not: one error nobody else found pays, even if the baseline scores higher than you that round.
+  Errors of one seller, endpoint and region on different dates count as one cause: one share per 24
+  rounds, split if several are found in the same round.
 - **From round 24513, paid x402 calendar sellers are `business_day` targets too** (see the manifest). Their
   answers come from the validator's daily purchase of each seller's holiday list, so every answer carries
   `bought_at`, `tx` and `answer_sha256`. The baseline never asks them.

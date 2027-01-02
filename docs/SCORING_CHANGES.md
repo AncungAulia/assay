@@ -15,7 +15,7 @@ seller's answer), so anyone can check it on chain. A list bought more than 48 ho
 call fails, as any unavailable target does. The naive baseline checks prices only, so it does not look at
 these targets. Code: `assay/paid.py`; tests: `tests/unit/test_paid.py`.
 
-## Version 9, from round 24473 (announced 2 Jan 2027)
+## Version 9, from round 24473 (announced 2 Jan 2027, one rule added the same day)
 
 **Before:** one winner per round. A miner had to beat the naive baseline and every earlier miner by 10%,
 otherwise all weight was burned. A miner who found one real error that the baseline missed could still
@@ -31,6 +31,12 @@ get nothing, because the baseline also finds the easy price errors and scores hi
 - The owner's hunters (the UIDs in `"owner_uids"`) are left out: they hold no shares and never block a miner.
 - A miner's weight is its shares divided by all shares, paid and burned, over the last 24 rounds (about
   29 hours). With no shares in the window, all weight is burned.
+- **One cause, one share.** Errors of one seller, endpoint and region (the same question on different
+  dates) form one group, worth one share per 24-round window. Several dates found in the same round split
+  that share; a group that already holds a share still earning creates no new one. So a seller that misses
+  one holiday in 2026 and 2027 pays once, and handing in one date per round gains nothing. Price errors
+  keep their symbol, so each coin is its own group. This rule was added on 2 Jan, after an independent
+  review pointed out that one missing holiday could be split into several shares.
 
 Repeating an error that is already known earns nothing, and running one hunter on many hotkeys gains
 nothing, because each error has one share. The quality gate (recall of planted errors at least 0.5,
@@ -44,7 +50,8 @@ easy to state: every new error is one share, and what the free baseline finds is
 **Effect on past rounds:** `scripts/replay_v9.py` replays all 254 rounds from 24175 to 24428 with the
 findings as they were scored (`evidence/testnet-743/replay-v9.json`). Against version 8 on the same
 scores, v9 pays an outside miner in the same 48 rounds and burns the same 206; the two outside miners
-who found something keep about the same weight (9.5% and 8.5% on average, against 9.5% and 9.5%).
+who found something keep about the same weight (9.5% and 8.1% on average, against 9.5% and 9.5%), with
+one share each: Japan's two missing holidays count as one cause, and Saint-Martin's four as one.
 The real limit is how few errors there are to find: 33 new errors in 254 rounds, 27 of them found
 first by the baseline. Tests: `tests/unit/test_shares.py`, `tests/unit/test_v9_round.py`,
 `tests/unit/test_verify.py`.

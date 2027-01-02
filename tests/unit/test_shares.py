@@ -79,3 +79,29 @@ def test_splitting_one_hunter_over_many_hotkeys_gains_nothing():
 def test_weights_sum_to_one(burned):
     shares = [Share(f"b{i}", 100, None) for i in range(burned)] + [Share(A, 100, 5), Share(B, 100, 6)]
     assert sum(share_weights(shares, 100).values()) == pytest.approx(1.0)
+
+
+MF = "openholidays/business_day?country=FR-MF,date="
+
+
+def test_one_cause_is_one_share_split_between_its_dates():
+    from assay.validator.scorer import share_group
+    assert share_group(MF + "2026-05-27") == share_group(MF + "2027-05-28") == "openholidays/business_day?country=FR-MF"
+    assert share_group(A) == A                                              # a price error keeps its symbol
+    r = report(miners={6: (100, [MF + "2026-05-27", MF + "2026-05-28", MF + "2027-05-27", MF + "2027-05-28"])})
+    shares = round_shares(r, known={})
+    assert [s.worth for s in shares] == [0.25] * 4 and sum(s.worth for s in shares) == 1.0
+
+
+def test_dates_of_one_cause_found_by_two_miners_split_the_share():
+    r = report(miners={5: (100, [MF + "2026-05-27"]), 6: (200, [MF + "2026-05-28"])})
+    assert {(s.holder, s.worth) for s in round_shares(r, known={})} == {(5, 0.5), (6, 0.5)}
+
+
+def test_handing_in_one_date_per_round_gains_nothing():
+    from assay.validator.scorer import share_group
+    first = round_shares(report(rnd=100, miners={6: (100, [MF + "2026-05-27"])}), known={})
+    later = round_shares(report(rnd=101, miners={6: (100, [MF + "2026-05-28"])}), known={MF + "2026-05-27": 100},
+                         earning_groups={share_group(s.key) for s in first})
+    assert [s.worth for s in first] == [1.0] and later == []
+    assert share_weights(first + later, 101) == {6: 1.0}                    # the same weight as handing in all at once

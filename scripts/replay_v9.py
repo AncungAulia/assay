@@ -16,7 +16,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from assay.validator.scorer import SHARE_WINDOW, round_defects, round_shares, round_weights, share_weights  # noqa: E402
+from assay.validator.scorer import (SHARE_WINDOW, round_defects, round_shares, round_weights, share_group,  # noqa: E402
+                                   share_weights)
 
 ROUNDS = ROOT / "evidence" / "testnet-743" / "rounds"
 OUT = ROOT / "evidence" / "testnet-743" / "replay-v9.json"
@@ -45,13 +46,14 @@ def main() -> None:
     cumulative: set[str] = set()
     for r in reports:
         known = r["known_defects"] if "known_defects" in r else cumulative  # before v4 there was no ledger
-        new = round_shares(r, known, OWNER_UIDS)
+        earning = {share_group(s.key) for s in shares if r["round"] - SHARE_WINDOW < s.round}
+        new = round_shares(r, known, OWNER_UIDS, earning)
         shares += new
         cumulative |= round_defects(r)
         v9 = share_weights(shares, r["round"])
         real = {int(u): w for u, w in (r.get("weights") or {}).items()}
         rows.append({"round": r["round"], "scoring": r.get("scoring", 2),
-                     "new_shares": [{"key": s.key, "holder": s.holder} for s in new],
+                     "new_shares": [{"key": s.key, "holder": s.holder, "worth": s.worth} for s in new],
                      "weights_set": real, "weights_v8": v8_weights(r), "weights_v9": v9})
 
     def burned(w: dict) -> bool:
@@ -63,7 +65,9 @@ def main() -> None:
             total.update(row[key])
         return {u: round(v / len(rows), 4) for u, v in sorted(total.items())}
 
-    holders = Counter("burned" if s.holder is None else f"uid {s.holder}" for s in shares)
+    holders = Counter()
+    for s in shares:
+        holders["burned" if s.holder is None else f"uid {s.holder}"] += round(s.worth, 4)
     summary = {
         "rounds": len(rows), "first": rows[0]["round"], "last": rows[-1]["round"], "window": SHARE_WINDOW,
         "owner_uids": sorted(OWNER_UIDS), "shares": dict(holders),

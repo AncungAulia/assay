@@ -16,7 +16,7 @@ AI agents now **buy data per call**, over x402: a price, whether a date is a bus
 ![SDK](https://img.shields.io/badge/bittensor%20SDK-11.3.11-444444?style=for-the-badge)
 ![Rounds](https://img.shields.io/badge/testnet%20rounds-254%20in%20a%20row-8A5A00?style=for-the-badge)
 ![Verify](https://img.shields.io/badge/verify-251%20MATCH%2C%200%20MISMATCH-2E7D32?style=for-the-badge)
-![Tests](https://img.shields.io/badge/tests-215%20unit-2E7D32?style=for-the-badge)
+![Tests](https://img.shields.io/badge/tests-218%20unit-2E7D32?style=for-the-badge)
 ![Licence](https://img.shields.io/badge/licence-MIT-2E7D32?style=for-the-badge)
 
 <br>
@@ -88,6 +88,7 @@ From round 24473 (scoring v9, announced 2 Jan 2027):
 - **The first finder holds it.** Runs are taken in order: the naive baseline, then miners by the block of their first-seen commitment. A later copy of the same finding gets nothing.
 - **The free scan earns nothing.** A share the baseline takes is burned, so a miner is paid only for what a free tool does not find.
 - **The owner's hunters are left out.** Uids on the owner's coldkeys are scored but never weighted, and never block an outside miner.
+- **One cause, one share.** Errors of one seller, endpoint and region on different dates form one group, worth one share per 24 rounds. A seller that misses one holiday in two years pays once, and handing in one date per round gains nothing.
 - **Weight = shares over all shares, paid and burned, in the last 24 rounds** (about 29 hours). With no shares in that window, everything is burned.
 
 Running one hunter on many hotkeys gains nothing (each error has one share), and repeating a known error earns nothing. Before v9 the round went to one winner who had to beat the baseline by 10%. Replaying all 254 recorded rounds with v9 gives the same 48 paying rounds as the old rule: on today's data the limit is how few errors there are to find, not the payout shape. That is why paid sellers enter the exam next ([replay](evidence/testnet-743/replay-v9.json), [`scripts/replay_v9.py`](scripts/replay_v9.py)).
@@ -187,7 +188,7 @@ It runs from the next round. Your result appears in the round reports.
 
 ```bash
 pip install -e .[dev]
-pytest                                   # 215 unit tests
+pytest                                   # 218 unit tests
 python scripts/hunt_local.py hunters/naive hunters/repeat     # sandbox only, no chain
 scripts/localnet.sh && scripts/bootstrap_local.sh             # a local chain with the subnet and 3 miners
 python scripts/benchmark.py --reps 10    # the attack benchmark
@@ -213,7 +214,6 @@ python scripts/benchmark.py --reps 10    # the attack benchmark
 
 - **v9 and the paid sellers are new.** v9 pays from round 24473 and paid sellers enter at round 24513; the recorded rounds so far ran under earlier versions. Their rounds will be published here like the others.
 - **Few errors to find so far.** 33 new errors in 254 rounds, 27 of them price errors the free baseline found first. Paid sellers and more kinds of data are the fix.
-- **One error can be several shares.** A seller that misses one holiday in two years gives two errors. Grouping errors by cause is being considered.
 - **The owner is excluded by its coldkeys.** An owner could still mine from a new coldkey, as on any subnet; the owner's own hunters are public.
 - **One validator** (ours). Agreement between several validators is untested.
 - **Three kinds of data**: prices, business days, balances on Base.

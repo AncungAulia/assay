@@ -46,8 +46,8 @@ from ..evidence import snapshot
 from ..protocol import CommitmentError, HunterRef, exam_seed, parse_commitment, round_of_block, round_start_block
 from . import sandbox
 from .fetch import FetchError, fetch
-from .scorer import (ledger_after, round_shares, round_weights, rules_for, score_run, share_records, share_weights,
-                     shares_after)
+from .scorer import (ledger_after, round_shares, round_weights, rules_for, score_run, share_group, share_records,
+                     share_weights, shares_after)
 
 log = logging.getLogger("assay.validator")
 ROUND_ATTEMPTS = 3  # give up on a round after this many failures
@@ -235,7 +235,8 @@ class Validator:
             report["owner_uids"] = sorted(u for u, sub in subs.items() if sub.coldkey in OWNER_COLDKEYS)
             scores = {u: sc for u, sc in scores.items() if u not in report["owner_uids"]}
         if scoring >= 9:  # one share per new seller error, weights from the shares of the last 24 rounds
-            shares = shares_after(previous, rnd) + round_shares(report, known, set(report["owner_uids"]))
+            carried = shares_after(previous, rnd)
+            shares = carried + round_shares(report, known, set(report["owner_uids"]), {share_group(s.key) for s in carried})
             report["shares"] = share_records(shares)
             weights = share_weights(shares, rnd)
         else:

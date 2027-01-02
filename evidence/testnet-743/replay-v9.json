@@ -12,9 +12,9 @@
    4
   ],
   "shares": {
-   "burned": 27,
-   "uid 5": 2,
-   "uid 6": 4
+   "burned": 27.0,
+   "uid 5": 1.0,
+   "uid 6": 1.0
   },
   "rounds_fully_burned": {
    "set": 93,
@@ -39,8 +39,8 @@
     "6": 0.0945
    },
    "v9": {
-    "0": 0.8202,
-    "5": 0.0853,
+    "0": 0.8248,
+    "5": 0.0807,
     "6": 0.0945
    }
   }
@@ -52,55 +52,68 @@
    "new_shares": [
     {
      "key": "delta/price?symbol=ATOM",
-     "holder": null
+     "holder": null,
+     "worth": 1.0
     },
     {
      "key": "delta/price?symbol=AVAX",
-     "holder": null
+     "holder": null,
+     "worth": 1.0
     },
     {
      "key": "delta/price?symbol=BTC",
-     "holder": null
+     "holder": null,
+     "worth": 1.0
     },
     {
      "key": "delta/price?symbol=INJ",
-     "holder": null
+     "holder": null,
+     "worth": 1.0
     },
     {
      "key": "delta/price?symbol=SOL",
-     "holder": null
+     "holder": null,
+     "worth": 1.0
     },
     {
      "key": "epsilon/price?symbol=ARB",
-     "holder": null
+     "holder": null,
+     "worth": 1.0
     },
     {
      "key": "gamma/price?symbol=ATOM",
-     "holder": null
+     "holder": null,
+     "worth": 1.0
     },
     {
      "key": "gamma/price?symbol=AVAX",
-     "holder": null
+     "holder": null,
+     "worth": 1.0
     },
     {
      "key": "gamma/price?symbol=BTC",
-     "holder": null
+     "holder": null,
+     "worth": 1.0
     },
     {
      "key": "gamma/price?symbol=DOT",
-     "holder": null
+     "holder": null,
+     "worth": 1.0
     },
     {
      "key": "gamma/price?symbol=INJ",
-     "holder": null
+     "holder": null,
+     "worth": 1.0
     },
     {
      "key": "gamma/price?symbol=LINK",
-     "holder": null
+     "holder": null,
+     "worth": 1.0
     },
     {
      "key": "gamma/price?symbol=NEAR",
-     "holder": null
+     "holder": null,
+     "worth": 1.0
     }
    ],
    "weights_set": {
@@ -119,23 +132,28 @@
    "new_shares": [
     {
      "key": "delta/price?symbol=TAO",
-     "holder": null
+     "holder": null,
+     "worth": 1.0
     },
     {
      "key": "gamma/price?symbol=ETH",
-     "holder": null
+     "holder": null,
+     "worth": 1.0
     },
     {
      "key": "gamma/price?symbol=OP",
-     "holder": null
+     "holder": null,
+     "worth": 1.0
     },
     {
      "key": "gamma/price?symbol=SOL",
-     "holder": null
+     "holder": null,
+     "worth": 1.0
     },
     {
      "key": "gamma/price?symbol=TAO",
-     "holder": null
+     "holder": null,
+     "worth": 1.0
     }
    ],
    "weights_set": {
@@ -154,7 +172,8 @@
    "new_shares": [
     {
      "key": "gamma/price?symbol=ARB",
-     "holder": null
+     "holder": null,
+     "worth": 1.0
     }
    ],
    "weights_set": {
@@ -747,7 +766,8 @@
    "new_shares": [
     {
      "key": "coingecko/price?symbol=NEAR",
-     "holder": null
+     "holder": null,
+     "worth": 1.0
     }
    ],
    "weights_set": {
@@ -1480,7 +1500,8 @@
    "new_shares": [
     {
      "key": "coingecko/price?symbol=DOT",
-     "holder": null
+     "holder": null,
+     "worth": 1.0
     }
    ],
    "weights_set": {
@@ -1723,11 +1744,13 @@
    "new_shares": [
     {
      "key": "nager/business_day?country=JP,date=2026-09-22",
-     "holder": 5
+     "holder": 5,
+     "worth": 0.5
     },
     {
      "key": "nager/business_day?country=JP,date=2027-03-22",
-     "holder": 5
+     "holder": 5,
+     "worth": 0.5
     }
    ],
    "weights_set": {
@@ -1737,8 +1760,8 @@
     "5": 1.0
    },
    "weights_v9": {
-    "0": 0.3333333333333333,
-    "5": 0.6666666666666666
+    "0": 0.5,
+    "5": 0.5
    }
   },
   {
@@ -1752,8 +1775,8 @@
     "5": 1.0
    },
    "weights_v9": {
-    "0": 0.3333333333333333,
-    "5": 0.6666666666666666
+    "0": 0.5,
+    "5": 0.5
    }
   },
   {
@@ -1767,8 +1790,8 @@
     "5": 1.0
    },
    "weights_v9": {
-    "0": 0.3333333333333333,
-    "5": 0.6666666666666666
+    "0": 0.5,
+    "5": 0.5
    }
   },
   {
@@ -1782,8 +1805,8 @@
     "5": 1.0
    },
    "weights_v9": {
-    "0": 0.3333333333333333,
-    "5": 0.6666666666666666
+    "0": 0.5,
+    "5": 0.5
    }
   },
   {
@@ -1797,8 +1820,8 @@
     "5": 1.0
    },
    "weights_v9": {
-    "0": 0.3333333333333333,
-    "5": 0.6666666666666666
+    "0": 0.5,
+    "5": 0.5
    }
   },
   {
@@ -1812,8 +1835,8 @@
     "5": 1.0
    },
    "weights_v9": {
-    "0": 0.3333333333333333,
-    "5": 0.6666666666666666
+    "0": 0.5,
+    "5": 0.5
    }
   },
   {
@@ -1827,8 +1850,8 @@
     "5": 1.0
    },
    "weights_v9": {
-    "0": 0.3333333333333333,
-    "5": 0.6666666666666666
+    "0": 0.5,
+    "5": 0.5
    }
   },
   {
@@ -2187,7 +2210,8 @@
    "new_shares": [
     {
      "key": "coingecko/price?symbol=TAO",
-     "holder": null
+     "holder": null,
+     "worth": 1.0
     }
    ],
    "weights_set": {
@@ -2654,19 +2678,23 @@
    "new_shares": [
     {
      "key": "openholidays/business_day?country=FR-MF,date=2026-05-27",
-     "holder": 6
+     "holder": 6,
+     "worth": 0.25
     },
     {
      "key": "openholidays/business_day?country=FR-MF,date=2026-05-28",
-     "holder": 6
+     "holder": 6,
+     "worth": 0.25
     },
     {
      "key": "openholidays/business_day?country=FR-MF,date=2027-05-27",
-     "holder": 6
+     "holder": 6,
+     "worth": 0.25
     },
     {
      "key": "openholidays/business_day?country=FR-MF,date=2027-05-28",
-     "holder": 6
+     "holder": 6,
+     "worth": 0.25
     }
    ],
    "weights_set": {
@@ -3021,7 +3049,8 @@
    "new_shares": [
     {
      "key": "coingecko/price?symbol=NEAR",
-     "holder": null
+     "holder": null,
+     "worth": 1.0
     }
    ],
    "weights_set": {
@@ -3096,19 +3125,23 @@
    "new_shares": [
     {
      "key": "coingecko/price?symbol=DOT",
-     "holder": null
+     "holder": null,
+     "worth": 1.0
     },
     {
      "key": "coingecko/price?symbol=INJ",
-     "holder": null
+     "holder": null,
+     "worth": 1.0
     },
     {
      "key": "coingecko/price?symbol=LINK",
-     "holder": null
+     "holder": null,
+     "worth": 1.0
     },
     {
      "key": "coingecko/price?symbol=OP",
-     "holder": null
+     "holder": null,
+     "worth": 1.0
     }
    ],
    "weights_set": {
