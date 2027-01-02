@@ -149,3 +149,19 @@ def test_v4_known_defects_must_follow_from_the_previous_round(tmp_path):
     finally:
         v.exam_seed = orig
     assert status == MISMATCH and "do not follow" in notes[0]
+
+
+def test_v7_clean_streaks_must_follow_from_the_previous_round(tmp_path):
+    from assay.verify import MISMATCH, verify_round
+    prev = {"round": 5, "scoring": 7, "known_defects": {"k": 1}, "clean_streaks": {"k": 3},
+            "baseline": {"score": {"real_defects": [], "clean_keys": ["k"], "wrong_keys": []}}, "miners": {}}
+    report = {"round": 6, "scoring": 7, "known_defects": {"k": 1}, "clean_streaks": {"k": 9},
+              "exam": {"seed": "s", "start_block_hash": "0x1", "start_block": 1}}
+    import assay.verify as v
+    orig = v.exam_seed
+    v.exam_seed = lambda *a: "s"
+    try:
+        status, notes = verify_round(report, tmp_path, 743, prev)
+    finally:
+        v.exam_seed = orig
+    assert status == MISMATCH and "clean streaks" in notes[0] and "'k': 4" in notes[0]

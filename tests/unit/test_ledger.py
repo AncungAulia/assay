@@ -24,7 +24,7 @@ def test_round_report_carries_the_ledger_and_passes_it_to_scoring(tmp_path, monk
     async def read_submissions(client, block):
         return {}
 
-    def evaluate(label, path, exam, seed, known=None, rnd=None):
+    def evaluate(label, path, exam, seed, known=None, rnd=None, scoring=6):
         seen.append((label, known, rnd))
         return {"score": {"score": 0.0}}
 

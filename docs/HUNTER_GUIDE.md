@@ -80,5 +80,11 @@ A claim about any other field is invalid.
 - An error pays only while it is new: in the first 24 rounds after anyone first found it. Older errors
   still count for precision but add nothing to `value`. Each round report lists the known errors
   (`known_defects`) and the round each was first found, so you can see what is still worth finding.
+  From round 24433 (scoring v7), a known error that the seller answers correctly in 24 rounds, with no
+  wrong answer in between, leaves that list, so if it comes back it is new again (`clean_streaks` in the
+  report shows the count).
 - `score = recall x precision² x value`. A newcomer must beat the current best by more than 10%.
-- All hunters in a round receive the same answers to the same questions.
+- All hunters in a round receive the same answers to the same questions. That includes the exchange
+  references: a `ticker` answer may be the one an earlier hunter in the round got, so "price now" can be
+  a minute or two old. Before claiming a price that is only a little off, check it with `at` at the
+  seller's own timestamp.

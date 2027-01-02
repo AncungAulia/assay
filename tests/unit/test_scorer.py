@@ -300,3 +300,54 @@ def test_v6_recall_never_exceeds_one_whatever_the_claims():
     log = log_with(["m1", "m2"], CALLS)
     log["findings"] += [{"call_id": "m1"}, {"call_id": "m2", "field": None}]
     assert score_run(log).recall == 1.0
+
+
+def test_v7_every_real_answer_is_judged_claimed_or_not():
+    from assay.validator.scorer import rules_for
+    calls = CALLS + [call("x", 104.0, symbol="DOT", target="gamma"),         # wrong, nobody claims it
+                     call("p", 104.0, symbol="ATOM", target="delta")]
+    calls[-1]["practice"] = True                                             # practice sellers never count
+    s = score_run(log_with(["m1", "m2", "r1"], calls), rules_for(7))
+    assert s.clean_keys == ["alpha/price?symbol=TAO"]                        # planted m1/m2 are not answers
+    assert s.wrong_keys == ["beta/price?symbol=SOL", "gamma/price?symbol=DOT"]
+    assert score_run(log_with(["m1", "m2", "r1"], calls), rules_for(6)).clean_keys == []
+
+
+def _v7_report(rnd, known, streaks, clean=(), wrong=(), defects=(), scoring=7):
+    return {"round": rnd, "scoring": scoring, "known_defects": dict(known), "clean_streaks": dict(streaks),
+            "baseline": {"score": {"real_defects": [], "clean_keys": list(clean), "wrong_keys": []}},
+            "miners": {"6": {"status": "evaluated",
+                             "score": {"real_defects": list(defects), "clean_keys": [], "wrong_keys": list(wrong)}}}}
+
+
+def test_v7_a_known_error_answered_correctly_long_enough_can_be_found_again():
+    from assay.validator.scorer import REOPEN_ROUNDS, ledger_after, rules_for
+    key = "coingecko/price?symbol=TAO"
+    known, streaks = {key: 100}, {}
+    for rnd in range(200, 200 + REOPEN_ROUNDS - 1):                          # right, round after round
+        known, streaks = ledger_after(_v7_report(rnd, known, streaks, clean=[key]))
+    assert known == {key: 100} and streaks == {key: REOPEN_ROUNDS - 1}
+    held = ledger_after(_v7_report(300, known, streaks))                     # nobody asked: streak holds
+    assert held == (known, streaks)
+    known, streaks = ledger_after(_v7_report(301, known, streaks, clean=[key]))
+    assert known == {} and streaks == {}                                     # out of the ledger
+    log = log_with(["m1", "m2", "r1"], CALLS)
+    again = score_run(log, rules_for(7), known, 302)
+    assert again.paid_defects == ["beta/price?symbol=SOL"] and again.score == 1.0   # a new discovery pays
+
+
+def test_v7_one_wrong_answer_resets_the_streak_and_lasting_errors_never_reopen():
+    from assay.validator.scorer import ledger_after
+    key = "openholidays/business_day?country=FR-MF,date=2026-05-27"
+    known, streaks = ledger_after(_v7_report(10, {key: 1}, {key: 20}, wrong=[key]))   # served wrong, unclaimed
+    assert known == {key: 1} and streaks == {}
+    known, streaks = ledger_after(_v7_report(11, known, streaks, clean=[key], defects=[key]))  # right and wrong
+    assert streaks == {}
+    known, streaks = ledger_after(_v7_report(12, known, {"not-known": 5}, clean=["not-known"]))
+    assert streaks == {}                                                     # only known errors have streaks
+
+
+def test_v7_leaves_v6_rounds_unchanged():
+    from assay.validator.scorer import known_after, ledger_after
+    rep = _v7_report(50, {"a": 40}, {"a": 23}, clean=["a"], scoring=6)
+    assert ledger_after(rep) == ({"a": 40}, {}) and known_after(rep) == {"a": 40}

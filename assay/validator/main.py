@@ -28,6 +28,7 @@ import argparse
 import asyncio
 import json
 import logging
+import os
 import secrets
 import time
 import urllib.request
@@ -44,13 +45,19 @@ from ..evidence import snapshot
 from ..protocol import CommitmentError, HunterRef, exam_seed, parse_commitment, round_of_block, round_start_block
 from . import sandbox
 from .fetch import FetchError, fetch
-from .scorer import known_after, round_weights, rules_for, score_run
+from .scorer import ledger_after, round_weights, rules_for, score_run
 
 log = logging.getLogger("assay.validator")
 ROUND_ATTEMPTS = 3  # give up on a round after this many failures
 CHAIN_TIMEOUT = 120  # seconds; a silent connection counts as a lost one
 BASELINE_DIR = Path(__file__).resolve().parents[2] / "hunters" / "naive"
-SCORING_VERSION = 6  # written into every round report; assay.verify picks the matching rules
+SCORING_VERSION = 7  # written into every round report; assay.verify picks the matching rules
+# v7 starts at a round announced in the repository beforehand (docs/SCORING_CHANGES.md); earlier rounds stay v6.
+V7_FROM_ROUND = int(os.environ.get("ASSAY_V7_FROM_ROUND", "0")) or None
+
+
+def scoring_for_round(rnd: int) -> int:
+    return SCORING_VERSION if V7_FROM_ROUND is not None and rnd >= V7_FROM_ROUND else 6
 
 
 @dataclass
@@ -126,12 +133,12 @@ class Validator:
         raise RuntimeError("proxy did not come up")
 
     def evaluate(self, label: str, hunter_dir: Path, exam: str, seed: str,
-                 known: dict[str, int] | None = None, rnd: int | None = None) -> dict:
+                 known: dict[str, int] | None = None, rnd: int | None = None, scoring: int = 6) -> dict:
         run = secrets.token_hex(12)
         self._admin("POST", "/admin/runs", {"run": run, "miner": label, "exam": exam, "seed": seed, "round": rnd})
         res = sandbox.run_hunter(hunter_dir, run, self.s)
         runlog = self._admin("GET", f"/admin/runs/{run}")
-        sc = score_run(runlog, rules_for(SCORING_VERSION), known, rnd)
+        sc = score_run(runlog, rules_for(scoring), known, rnd)
         log.info("%-10s exit=%s calls=%d score=%.3f recall=%d/%d precision=%.2f real=%s",
                  label, res.exit_code, len(runlog["calls"]), sc.score, sc.caught, sc.planted, sc.precision, sc.real_defects)
         summary = asdict(sc)
@@ -145,7 +152,8 @@ class Validator:
         rnd = round_of_block(block, self.s.round_blocks)
         subs = await self.read_submissions(client, block)
         seen_block = {uid: sub.first_seen for uid, sub in subs.items() if sub.first_seen is not None}
-        report: dict = {"round": rnd, "block": block, "world": self.s.world, "scoring": SCORING_VERSION,
+        scoring = scoring_for_round(rnd)
+        report: dict = {"round": rnd, "block": block, "world": self.s.world, "scoring": scoring,
                         "baseline": None, "miners": {}, "weights": None}
 
         # Hunters and downloads run in a thread: blocking the event loop stops the websocket's keepalive.
@@ -157,9 +165,11 @@ class Validator:
         seed = exam_seed(self.s.netuid, rnd, info.hash)
         exam = f"round-{rnd}-{secrets.token_hex(4)}"
         report["exam"] = {"start_block": start, "start_block_hash": info.hash, "seed": seed}
-        known = known_after(self._previous_report(rnd))
+        known, streaks = ledger_after(self._previous_report(rnd))
         report["known_defects"] = known
-        report["baseline"] = await asyncio.to_thread(self.evaluate, "baseline", BASELINE_DIR, exam, seed, known, rnd)
+        if scoring >= 7:
+            report["clean_streaks"] = streaks
+        report["baseline"] = await asyncio.to_thread(self.evaluate, "baseline", BASELINE_DIR, exam, seed, known, rnd, scoring)
         baseline_score = report["baseline"]["score"]["score"]
 
         # fetch and dedupe identical code (earliest submitter keeps it)
@@ -191,7 +201,7 @@ class Validator:
 
         scores: dict[int, float] = {}
         for uid, fh in fetched.items():
-            result = await asyncio.to_thread(self.evaluate, f"uid{uid}", fh.path, exam, seed, known, rnd)
+            result = await asyncio.to_thread(self.evaluate, f"uid{uid}", fh.path, exam, seed, known, rnd, scoring)
             report["miners"][uid].update(status="evaluated", **result)
             scores[uid] = result["score"]["score"]
 

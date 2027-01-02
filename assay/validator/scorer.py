@@ -67,6 +67,11 @@ class Rules:
     # scoring v6 (found by Loophole): an empty field is filled in before the duplicate check, so one claim
     # cannot count twice, and recall counts planted calls caught, not claims, so it never exceeds 1. Before v6: False.
     one_claim_per_answer: bool = True
+    # scoring v7 (suggested by an outside miner): a known error that the seller then answers correctly in
+    # `reopen_after` rounds, with no wrong answer in between, leaves the ledger, so if it comes back it is a
+    # new discovery. Prices are wrong for a minute and then right again; a lasting calendar error never
+    # reopens, because it is never answered correctly. 0 = never (before v7).
+    reopen_after: int = 0
 
 
 @dataclass
@@ -97,6 +102,8 @@ class RunScore:
     practice_defects: list[str] = field(default_factory=list)  # found, but not paid
     confirmed_distinct: int = 0  # planted errors caught + distinct seller errors confirmed
     paid_defects: list[str] = field(default_factory=list)  # real defects that still add to value
+    clean_keys: list[str] = field(default_factory=list)  # v7: questions answered correctly in this run
+    wrong_keys: list[str] = field(default_factory=list)  # v7: questions answered wrongly (claimed or not)
 
 
 ANSWER_FIELD = {"price": "price", "business_day": "is_business_day", "balance": "balance"}
@@ -223,8 +230,25 @@ def score_run(log: dict, rules: Rules = Rules(), known: dict[str, int] | None = 
         paid = list(real)
     value = float(len(paid))
     score = trust * value if gate else 0.0
+    clean, wrong = _answer_keys(calls, rules) if rules.reopen_after else ([], [])
     return RunScore(planted, caught, confirmed, false, disputed, invalid, real,
-                    recall, precision, gate, trust, value, score, results, practice, distinct, paid)
+                    recall, precision, gate, trust, value, score, results, practice, distinct, paid, clean, wrong)
+
+
+def _answer_keys(calls: dict[str, dict], rules: Rules) -> tuple[list[str], list[str]]:
+    """Scoring v7: judge every real answer in a run, claimed or not (planted and practice calls excluded).
+    A question is clean only if every judgeable answer to it was right; disputed answers count for neither."""
+    right: set[str] = set()
+    wrong: set[str] = set()
+    for c in calls.values():
+        if c.get("kind") != "target" or c.get("mutant") or c.get("practice"):
+            continue
+        verdict, _ = judge_call(c, ANSWER_FIELD.get(c.get("endpoint"), "price"), rules)
+        if verdict is Verdict.FALSE:
+            right.add(_defect_key(c, rules.canonical_keys))
+        elif verdict is Verdict.CONFIRMED:
+            wrong.add(_defect_key(c, rules.canonical_keys))
+    return sorted(right - wrong), sorted(wrong)
 
 
 def round_weights(scores: dict[int, float], baseline: float, first_seen: dict[int, int] | None = None,
@@ -248,12 +272,14 @@ def round_weights(scores: dict[int, float], baseline: float, first_seen: dict[in
 
 
 FRESH_ROUNDS = 24  # scoring v4: about 29 hours of 72-minute rounds
+REOPEN_ROUNDS = 24  # scoring v7: answered correctly in this many rounds -> the error may be found again
 
 
 def rules_for(scoring: int) -> Rules:
     """The rules a round report was scored with (its "scoring" field; reports before v3 have none)."""
     return Rules(distinct_precision=scoring >= 3, fresh_rounds=FRESH_ROUNDS if scoring >= 4 else 0,
-                 strict_fields=scoring >= 5, canonical_keys=scoring >= 5, one_claim_per_answer=scoring >= 6)
+                 strict_fields=scoring >= 5, canonical_keys=scoring >= 5, one_claim_per_answer=scoring >= 6,
+                 reopen_after=REOPEN_ROUNDS if scoring >= 7 else 0)
 
 
 def round_defects(report: dict) -> set[str]:
@@ -263,11 +289,47 @@ def round_defects(report: dict) -> set[str]:
     return {k for r in runs for k in ((r.get("score") or {}).get("real_defects") or [])}
 
 
-def known_after(report: dict | None) -> dict[str, int]:
-    """The known-defect ledger for the round after `report`. It starts empty at the first v4 round."""
+def _evaluated_runs(report: dict) -> list[dict]:
+    return [report.get("baseline") or {}] + [m for m in (report.get("miners") or {}).values()
+                                            if m.get("status") == "evaluated"]
+
+
+def round_clean(report: dict) -> set[str]:
+    """Scoring v7: questions answered correctly in a round and never wrongly, in any evaluated run."""
+    runs = [(r.get("score") or {}) for r in _evaluated_runs(report)]
+    right = {k for r in runs for k in (r.get("clean_keys") or [])}
+    wrong = {k for r in runs for k in (r.get("wrong_keys") or [])}
+    return right - wrong - round_defects(report)
+
+
+def ledger_after(report: dict | None) -> tuple[dict[str, int], dict[str, int]]:
+    """The known-defect ledger and, from v7, the clean streaks for the round after `report`.
+
+    A known error is answered correctly in a round -> its streak grows by one. Answered wrongly ->
+    the streak goes back to zero. Not asked about at all -> the streak stays as it was. At
+    REOPEN_ROUNDS the error leaves the ledger, so finding it again counts as a new discovery."""
     if not report or report.get("scoring", 2) < 4:
-        return {}
+        return {}, {}
     known = dict(report.get("known_defects") or {})
+    v7 = report.get("scoring", 2) >= 7
+    streaks = dict(report.get("clean_streaks") or {}) if v7 else {}
+    wrong = round_defects(report)
+    if v7:
+        wrong |= {k for r in _evaluated_runs(report) for k in ((r.get("score") or {}).get("wrong_keys") or [])}
     for k in sorted(round_defects(report)):
         known.setdefault(k, int(report["round"]))
-    return known
+    if v7:
+        for k in wrong:
+            streaks.pop(k, None)
+        for k in round_clean(report) - wrong:
+            if k in known:
+                streaks[k] = streaks.get(k, 0) + 1
+        streaks = {k: n for k, n in streaks.items() if k in known}
+        for k in [k for k, n in streaks.items() if n >= REOPEN_ROUNDS]:
+            del streaks[k], known[k]
+    return known, dict(sorted(streaks.items()))
+
+
+def known_after(report: dict | None) -> dict[str, int]:
+    """The known-defect ledger for the round after `report`. It starts empty at the first v4 round."""
+    return ledger_after(report)[0]

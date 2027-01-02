@@ -1,5 +1,29 @@
 # Scoring changes
 
+## Version 7, from round 24433 (announced 2 Jan 2027)
+
+**Before:** the ledger of known errors kept an error forever. Once anyone had found CoinGecko's TAO price
+wrong, every later wrong TAO price there paid nothing, even after weeks of right answers. That fits a
+holiday list, where an error just sits there. It does not fit prices, which are wrong for a minute and then
+right again.
+
+**Now:** the validator judges every real answer in a round, not only the ones a hunter claims (planted
+and practice calls excluded). A known error that the seller then answers correctly in 24 rounds, with no
+wrong answer in between, leaves the ledger, so if it comes back, finding it again is a new discovery and
+pays for 24 rounds as usual. A round in which nobody asks about it changes nothing. One wrong answer,
+claimed or not, starts the count again. An error that lasts, like a wrong holiday, is never answered
+correctly, so it never leaves. Every round report carries `"scoring": 7` and `"clean_streaks"`, the
+count for each known error at the start of the round; `python -m assay.verify` checks both.
+
+**Suggested by:** an outside miner, in [issue #3](https://github.com/AncungAulia/assay/issues/3).
+
+**Effect on past rounds:** none; rounds before 24433 keep their rules. Replaying rounds 24377 to 24426
+with version 7 on the validator's own logs: six CoinGecko errors (DOT, LINK, OP, INJ, NEAR, TAO) would
+have left the ledger between rounds 24407 and 24425, and none of them was wrong again before round 24426,
+so no weights would have changed. The naive baseline still has to be beaten by 10%: an error that the
+baseline finds too does not win a round on its own. Tests: `tests/unit/test_scorer.py`,
+`tests/unit/test_verify.py`.
+
 ## Version 6, 26 Dec 2026
 
 **Before:** version 5 read a claim with no field as a claim about the question's answer, but it checked for

@@ -29,7 +29,7 @@ import sys
 from pathlib import Path
 
 from .protocol import exam_seed, mutation_for
-from .validator.scorer import known_after, round_weights, rules_for, score_run
+from .validator.scorer import ledger_after, round_weights, rules_for, score_run
 
 
 def read_log(logs: Path, run: str) -> dict | None:
@@ -101,9 +101,12 @@ def verify_round(report: dict, logs: Path, netuid: int, previous: dict | None = 
     if scoring >= 4:
         known = report.get("known_defects") or {}
         if previous is not None:
-            want = known_after(previous)
+            want, want_streaks = ledger_after(previous)
             if want != known:
                 return MISMATCH, [f"known defects {known} do not follow from round {previous.get('round')} (expected {want})"]
+            streaks = report.get("clean_streaks") or {}
+            if scoring >= 7 and want_streaks != streaks:
+                return MISMATCH, [f"clean streaks {streaks} do not follow from round {previous.get('round')} (expected {want_streaks})"]
         else:
             notes.append("known defects taken from the report (previous round not given)")
     runs = {"baseline": report.get("baseline") or {}}
