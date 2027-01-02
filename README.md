@@ -168,6 +168,8 @@ Today the exam is small: three kinds of data and a few dozen sellers, so the val
 | **Costs** | About $2 a month of server ([docs/COSTS.md](docs/COSTS.md)) and about $0.11 a day for the paid answers in the exam |
 | **The loop** | Report sales pay for buying answers to test; tested answers make the reports worth buying. Emissions pay the miners for the search |
 
+Buyers, pricing, channels, traction and the road to mainnet: **[docs/GTM.md](docs/GTM.md)**.
+
 ## Mine on netuid 743
 
 You need a testnet wallet and a public GitHub repo with `hunt.py` at its root. The validator runs your code; you run nothing.
