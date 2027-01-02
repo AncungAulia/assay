@@ -1,5 +1,39 @@
 # Scoring changes
 
+## Version 9, from round 24473 (announced 2 Jan 2027)
+
+**Before:** one winner per round. A miner had to beat the naive baseline and every earlier miner by 10%,
+otherwise all weight was burned. A miner who found one real error that the baseline missed could still
+get nothing, because the baseline also finds the easy price errors and scores higher.
+
+**Now: one share per new seller error.**
+
+- A real seller error that is not in the ledger of known errors is a new discovery, worth one share.
+- The share goes to the first run that passed the quality gate and found it in that round: the naive
+  baseline first, then miners by the block of their first-seen commitment. A later copy of the same
+  finding gets nothing.
+- A share taken by the baseline is burned. What a free scan finds is not paid for.
+- The owner's hunters (the UIDs in `"owner_uids"`) are left out: they hold no shares and never block a miner.
+- A miner's weight is its shares divided by all shares, paid and burned, over the last 24 rounds (about
+  29 hours). With no shares in the window, all weight is burned.
+
+Repeating an error that is already known earns nothing, and running one hunter on many hotkeys gains
+nothing, because each error has one share. The quality gate (recall of planted errors at least 0.5,
+precision at least 0.6) still decides who may hold a share. Every round report carries `"scoring": 9`
+and `"shares"`, the shares still earning; `python -m assay.verify` recomputes the new shares from the
+logs and checks that the earlier ones follow from the previous round. Shares start empty at round 24473.
+
+**Why:** paying each discovery, not the best round, is how bounty subnets pay, and it makes the rule
+easy to state: every new error is one share, and what the free baseline finds is not paid.
+
+**Effect on past rounds:** `scripts/replay_v9.py` replays all 254 rounds from 24175 to 24428 with the
+findings as they were scored (`evidence/testnet-743/replay-v9.json`). Against version 8 on the same
+scores, v9 pays an outside miner in the same 48 rounds and burns the same 206; the two outside miners
+who found something keep about the same weight (9.5% and 8.5% on average, against 9.5% and 9.5%).
+The real limit is how few errors there are to find: 33 new errors in 254 rounds, 27 of them found
+first by the baseline. Tests: `tests/unit/test_shares.py`, `tests/unit/test_v9_round.py`,
+`tests/unit/test_verify.py`.
+
 ## Version 8, from round 24453 (announced 2 Jan 2027)
 
 Three fixes for holes found in an independent review of the mechanism.

@@ -25,10 +25,13 @@ Run score:
                 defects of our own practice sellers count for nothing)
     score     = gate * trust * value
 
-Round weights: winner-take-all with a standing champion (see ``round_weights``):
+Round weights up to scoring v8: winner-take-all with a standing champion (see ``round_weights``):
 a miner must beat the naive baseline and every earlier-committed miner by
 ``margin``; otherwise the earlier one keeps the crown, and if nobody beats the
 baseline all weight goes to UID 0 (burned).
+
+From scoring v9: one share per new seller error, to the first gated run that found it (the baseline's
+shares burn), and weight = shares / all shares over the last 24 rounds (see ``round_shares``).
 """
 
 from __future__ import annotations
@@ -340,3 +343,73 @@ def ledger_after(report: dict | None) -> tuple[dict[str, int], dict[str, int]]:
 def known_after(report: dict | None) -> dict[str, int]:
     """The known-defect ledger for the round after `report`. It starts empty at the first v4 round."""
     return ledger_after(report)[0]
+
+
+# --- scoring v9: one share per new seller error ---------------------------------
+# Winner-take-all over the baseline burned almost every round: the free baseline also finds the price
+# errors, and a miner had to beat it by 10%. v9 pays each discovery instead, as bounty subnets do:
+#
+#   a seller error that is not in the ledger is a new discovery, worth one share
+#   the share goes to the first gated run that found it in that round: the baseline first (the free scan),
+#       then miners by their first-seen commitment block, so a later copy of the same finding gets nothing
+#   a share taken by the baseline is burned; the owner's own uids are left out, as in v8, so the subnet's
+#       reference hunters never block an outside miner
+#   weight = a miner's shares / all shares, paid and burned, over the last SHARE_WINDOW rounds
+#
+# Splitting one hunter over many hotkeys gains nothing (one share per error), and repeating a known error
+# earns nothing (it is already in the ledger). The quality gate still decides who may hold a share.
+
+SHARE_WINDOW = 24  # rounds a share keeps earning, the same as the fresh window of v4
+
+
+@dataclass(frozen=True)
+class Share:
+    key: str
+    round: int
+    holder: int | None  # uid, or None when burned (found first by the baseline)
+    worth: float = 1.0
+
+
+def round_shares(report: dict, known: dict[str, int] | set[str], owner_uids: set[int] = frozenset()) -> list[Share]:
+    """The shares created in one round: each real seller error not in `known` (the ledger at the round's
+    start) goes to the first gated run that confirmed it."""
+    rnd = int(report["round"])
+    order: list[tuple[int | None, dict]] = [(None, (report.get("baseline") or {}).get("score") or {})]
+    miners = [(int(u), m) for u, m in (report.get("miners") or {}).items() if m.get("status") == "evaluated"]
+    for uid, m in sorted(miners, key=lambda x: (x[1].get("first_seen") or 2**62, x[0])):
+        if uid not in owner_uids:  # scored, never weighted, and never in the way (as in v8)
+            order.append((uid, m.get("score") or {}))
+    taken: dict[str, int | None] = {}
+    for holder, score in order:
+        if not score.get("gate"):
+            continue
+        for key in score.get("real_defects") or []:
+            if key not in known and key not in taken:
+                taken[key] = holder
+    return [Share(k, rnd, h) for k, h in sorted(taken.items())]
+
+
+def share_weights(shares: list[Share], rnd: int, window: int = SHARE_WINDOW, burn_uid: int = 0) -> dict[int, float]:
+    """Weights for round `rnd` from the shares of the last `window` rounds (this one included)."""
+    live = [s for s in shares if rnd - window < s.round <= rnd]
+    total = sum(s.worth for s in live)
+    if total <= 0:
+        return {burn_uid: 1.0}
+    w: dict[int, float] = {}
+    for s in live:
+        uid = burn_uid if s.holder is None else s.holder
+        w[uid] = w.get(uid, 0.0) + s.worth / total
+    return dict(sorted(w.items()))
+
+
+def shares_after(report: dict | None, rnd: int, window: int = SHARE_WINDOW) -> list[Share]:
+    """The shares still earning in round `rnd`, carried from the previous report. Shares start at the
+    first v9 round: reports before it have none."""
+    if not report or report.get("scoring", 2) < 9:
+        return []
+    return [Share(s["key"], int(s["round"]), s.get("holder"), float(s.get("worth", 1.0)))
+            for s in report.get("shares") or [] if rnd - window < int(s["round"]) <= rnd]
+
+
+def share_records(shares: list[Share]) -> list[dict]:
+    return [{"key": s.key, "round": s.round, "holder": s.holder, "worth": s.worth} for s in shares]

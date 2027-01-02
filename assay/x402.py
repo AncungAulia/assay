@@ -52,6 +52,28 @@ AUTH_TYPE = {"TransferWithAuthorization": [
 MAX_VALID_S = 300
 MAX_BODY = 500_000
 RPC = "https://mainnet.base.org"
+
+
+@dataclass(frozen=True)
+class Chain:
+    """Where USDC is paid. Base mainnet for buying from real sellers; Base Sepolia (testnet) for selling
+    Assay's own reports in the demo (assay/report_api.py)."""
+
+    network: str
+    chain_id: int
+    usdc: str
+    token_name: str  # the EIP-712 domain name of the USDC contract on that chain
+    rpc: str
+    explorer: str
+
+    @property
+    def domain(self) -> dict:
+        return {"name": self.token_name, "version": "2", "chainId": self.chain_id, "verifyingContract": self.usdc}
+
+
+BASE = Chain(NETWORK, CHAIN_ID, USDC, "USD Coin", RPC, "https://basescan.org")
+BASE_SEPOLIA = Chain("eip155:84532", 84532, "0x036CbD53842c5426634e7929541eC2318f3dCF7e", "USDC",
+                     "https://sepolia.base.org", "https://sepolia.basescan.org")
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -201,7 +223,7 @@ def parse_terms(headers: dict[str, str], body: bytes) -> dict | None:
     return None
 
 
-def pick_offer(terms: dict) -> dict:
+def pick_offer(terms: dict, chain: Chain = BASE) -> dict:
     """The plain 'exact amount of USDC on Base' offer, or Refused. Anything unusual is not an offer to us."""
     if terms.get("x402Version") != 2:
         raise Refused(f"x402 version {terms.get('x402Version')!r} not supported")
@@ -209,9 +231,9 @@ def pick_offer(terms: dict) -> dict:
         if not isinstance(a, dict):
             continue
         extra = a.get("extra") if isinstance(a.get("extra"), dict) else {}
-        if (a.get("scheme") == "exact" and a.get("network") == NETWORK and str(a.get("asset", "")).lower() == USDC.lower()
+        if (a.get("scheme") == "exact" and a.get("network") == chain.network and str(a.get("asset", "")).lower() == chain.usdc.lower()
                 and extra.get("assetTransferMethod", "eip3009") == "eip3009" and "verifyingContract" not in extra
-                and extra.get("name") == DOMAIN["name"] and str(extra.get("version")) == DOMAIN["version"]
+                and extra.get("name") == chain.token_name and str(extra.get("version")) == "2"
                 and re.fullmatch(r"0x[0-9a-fA-F]{40}", str(a.get("payTo", "")))
                 and re.fullmatch(r"[1-9][0-9]{0,17}", str(a.get("amount", "")))):
             return a
@@ -225,7 +247,7 @@ def _b64(s: str) -> bytes:
         return b""
 
 
-def sign_payment(account, offer: dict, terms: dict, nonce: str, now: int) -> str:
+def sign_payment(account, offer: dict, terms: dict, nonce: str, now: int, chain: Chain = BASE) -> str:
     """Header value that authorizes exactly this transfer and nothing else."""
     from eth_utils import to_checksum_address
 
@@ -233,7 +255,7 @@ def sign_payment(account, offer: dict, terms: dict, nonce: str, now: int) -> str
     timeout = timeout if type(timeout) is int and timeout > 0 else 60
     auth = {"from": account.address, "to": to_checksum_address(offer["payTo"]), "value": str(int(offer["amount"])),
             "validAfter": "0", "validBefore": str(now + min(timeout, MAX_VALID_S)), "nonce": nonce}
-    signed = account.sign_typed_data(DOMAIN, AUTH_TYPE, {
+    signed = account.sign_typed_data(chain.domain, AUTH_TYPE, {
         **auth, "value": int(auth["value"]), "validAfter": 0, "validBefore": int(auth["validBefore"]), "nonce": bytes.fromhex(nonce[2:])})
     payload = {"x402Version": 2, "payload": {"authorization": auth, "signature": "0x" + signed.signature.hex().removeprefix("0x")},
                "accepted": offer}

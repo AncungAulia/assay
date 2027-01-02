@@ -46,16 +46,18 @@ from ..evidence import snapshot
 from ..protocol import CommitmentError, HunterRef, exam_seed, parse_commitment, round_of_block, round_start_block
 from . import sandbox
 from .fetch import FetchError, fetch
-from .scorer import ledger_after, round_weights, rules_for, score_run
+from .scorer import (ledger_after, round_shares, round_weights, rules_for, score_run, share_records, share_weights,
+                     shares_after)
 
 log = logging.getLogger("assay.validator")
 ROUND_ATTEMPTS = 3  # give up on a round after this many failures
 CHAIN_TIMEOUT = 120  # seconds; a silent connection counts as a lost one
 BASELINE_DIR = Path(__file__).resolve().parents[2] / "hunters" / "naive"
-SCORING_VERSION = 8  # written into every round report; assay.verify picks the matching rules
+SCORING_VERSION = 9  # written into every round report; assay.verify picks the matching rules
 # Each version starts at a round announced in the repository beforehand (docs/SCORING_CHANGES.md).
 V7_FROM_ROUND = int(os.environ.get("ASSAY_V7_FROM_ROUND", "0")) or None
 V8_FROM_ROUND = int(os.environ.get("ASSAY_V8_FROM_ROUND", "0")) or None
+V9_FROM_ROUND = int(os.environ.get("ASSAY_V9_FROM_ROUND", "0")) or None
 # Scoring v8: the subnet owner's coldkeys. Their UIDs (the owner's own example and test hunters) are still
 # run and scored, but never receive weight, so the owner cannot pay itself (docs/SCORING_CHANGES.md).
 OWNER_COLDKEYS = frozenset({
@@ -65,6 +67,8 @@ OWNER_COLDKEYS = frozenset({
 
 
 def scoring_for_round(rnd: int) -> int:
+    if V9_FROM_ROUND is not None and rnd >= V9_FROM_ROUND:
+        return 9
     if V8_FROM_ROUND is not None and rnd >= V8_FROM_ROUND:
         return 8
     if V7_FROM_ROUND is not None and rnd >= V7_FROM_ROUND:
@@ -185,7 +189,8 @@ class Validator:
         seed = exam_seed(self.s.netuid, rnd, info.hash)
         exam = f"round-{rnd}-{secrets.token_hex(4)}"
         report["exam"] = {"start_block": start, "start_block_hash": info.hash, "seed": seed}
-        known, streaks = ledger_after(self._previous_report(rnd))
+        previous = self._previous_report(rnd)
+        known, streaks = ledger_after(previous)
         report["known_defects"] = known
         if scoring >= 7:
             report["clean_streaks"] = streaks
@@ -229,7 +234,12 @@ class Validator:
         if scoring >= 8:  # the owner's hunters are scored in the report but never weighted
             report["owner_uids"] = sorted(u for u, sub in subs.items() if sub.coldkey in OWNER_COLDKEYS)
             scores = {u: sc for u, sc in scores.items() if u not in report["owner_uids"]}
-        weights = round_weights(scores, baseline_score, {u: seen_block.get(u, 2**62) for u in scores})
+        if scoring >= 9:  # one share per new seller error, weights from the shares of the last 24 rounds
+            shares = shares_after(previous, rnd) + round_shares(report, known, set(report["owner_uids"]))
+            report["shares"] = share_records(shares)
+            weights = share_weights(shares, rnd)
+        else:
+            weights = round_weights(scores, baseline_score, {u: seen_block.get(u, 2**62) for u in scores})
         report["weights"] = weights
         tx = await set_weights(client, self.wallet, self.s.netuid, weights, version_key=self.s.spec_version)
         report["weights_set"], report["weights_tx"] = tx is not None, tx

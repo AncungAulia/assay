@@ -85,7 +85,13 @@ A claim about any other field is invalid.
   From round 24433 (scoring v7), a known error that the seller answers correctly in 24 rounds, with no
   wrong answer in between, leaves that list, so if it comes back it is new again (`clean_streaks` in the
   report shows the count).
-- `score = recall x precision² x value`. A newcomer must beat the current best by more than 10%.
+- `score = recall x precision² x value`. Until round 24472 a newcomer must beat the current best by more
+  than 10%.
+- **From round 24473 (scoring v9), each new error is one share.** An error that is not in `known_defects`
+  goes to the first run that passed the gate and found it in that round: the baseline first, then miners by
+  their first-seen commitment block. If the baseline found it, the share is burned. Your weight is your
+  shares divided by all shares over the last 24 rounds (`shares` in the report). So look where the baseline
+  does not: one error nobody else found pays, even if the baseline scores higher than you that round.
 - All hunters in a round receive the same answers to the same questions. That includes the exchange
   references: a `ticker` answer may be the one an earlier hunter in the round got, so "price now" can be
   a minute or two old. Before claiming a price that is only a little off, check it with `at` at the

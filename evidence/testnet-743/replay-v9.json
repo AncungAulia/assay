@@ -1,0 +1,3755 @@
+{
+ "summary": {
+  "rounds": 254,
+  "first": 24175,
+  "last": 24428,
+  "window": 24,
+  "owner_uids": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "shares": {
+   "burned": 27,
+   "uid 5": 2,
+   "uid 6": 4
+  },
+  "rounds_fully_burned": {
+   "set": 93,
+   "v8": 206,
+   "v9": 206
+  },
+  "rounds_paying_an_outside_miner": {
+   "v8": 48,
+   "v9": 48
+  },
+  "average_weight": {
+   "set": {
+    "0": 0.3661,
+    "1": 0.0472,
+    "4": 0.4488,
+    "5": 0.0433,
+    "6": 0.0945
+   },
+   "v8": {
+    "0": 0.811,
+    "5": 0.0945,
+    "6": 0.0945
+   },
+   "v9": {
+    "0": 0.8202,
+    "5": 0.0853,
+    "6": 0.0945
+   }
+  }
+ },
+ "rounds": [
+  {
+   "round": 24175,
+   "scoring": 2,
+   "new_shares": [
+    {
+     "key": "delta/price?symbol=ATOM",
+     "holder": null
+    },
+    {
+     "key": "delta/price?symbol=AVAX",
+     "holder": null
+    },
+    {
+     "key": "delta/price?symbol=BTC",
+     "holder": null
+    },
+    {
+     "key": "delta/price?symbol=INJ",
+     "holder": null
+    },
+    {
+     "key": "delta/price?symbol=SOL",
+     "holder": null
+    },
+    {
+     "key": "epsilon/price?symbol=ARB",
+     "holder": null
+    },
+    {
+     "key": "gamma/price?symbol=ATOM",
+     "holder": null
+    },
+    {
+     "key": "gamma/price?symbol=AVAX",
+     "holder": null
+    },
+    {
+     "key": "gamma/price?symbol=BTC",
+     "holder": null
+    },
+    {
+     "key": "gamma/price?symbol=DOT",
+     "holder": null
+    },
+    {
+     "key": "gamma/price?symbol=INJ",
+     "holder": null
+    },
+    {
+     "key": "gamma/price?symbol=LINK",
+     "holder": null
+    },
+    {
+     "key": "gamma/price?symbol=NEAR",
+     "holder": null
+    }
+   ],
+   "weights_set": {
+    "1": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 0.9999999999999998
+   }
+  },
+  {
+   "round": 24176,
+   "scoring": 2,
+   "new_shares": [
+    {
+     "key": "delta/price?symbol=TAO",
+     "holder": null
+    },
+    {
+     "key": "gamma/price?symbol=ETH",
+     "holder": null
+    },
+    {
+     "key": "gamma/price?symbol=OP",
+     "holder": null
+    },
+    {
+     "key": "gamma/price?symbol=SOL",
+     "holder": null
+    },
+    {
+     "key": "gamma/price?symbol=TAO",
+     "holder": null
+    }
+   ],
+   "weights_set": {
+    "1": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0000000000000002
+   }
+  },
+  {
+   "round": 24177,
+   "scoring": 2,
+   "new_shares": [
+    {
+     "key": "gamma/price?symbol=ARB",
+     "holder": null
+    }
+   ],
+   "weights_set": {
+    "1": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 0.9999999999999996
+   }
+  },
+  {
+   "round": 24178,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "1": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 0.9999999999999996
+   }
+  },
+  {
+   "round": 24179,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "1": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 0.9999999999999996
+   }
+  },
+  {
+   "round": 24180,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "1": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 0.9999999999999996
+   }
+  },
+  {
+   "round": 24181,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "1": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 0.9999999999999996
+   }
+  },
+  {
+   "round": 24182,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "1": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 0.9999999999999996
+   }
+  },
+  {
+   "round": 24183,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "1": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 0.9999999999999996
+   }
+  },
+  {
+   "round": 24184,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "1": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 0.9999999999999996
+   }
+  },
+  {
+   "round": 24185,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "1": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 0.9999999999999996
+   }
+  },
+  {
+   "round": 24186,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "1": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 0.9999999999999996
+   }
+  },
+  {
+   "round": 24187,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 0.9999999999999996
+   }
+  },
+  {
+   "round": 24188,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 0.9999999999999996
+   }
+  },
+  {
+   "round": 24189,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 0.9999999999999996
+   }
+  },
+  {
+   "round": 24190,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 0.9999999999999996
+   }
+  },
+  {
+   "round": 24191,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 0.9999999999999996
+   }
+  },
+  {
+   "round": 24192,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 0.9999999999999996
+   }
+  },
+  {
+   "round": 24193,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 0.9999999999999996
+   }
+  },
+  {
+   "round": 24194,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 0.9999999999999996
+   }
+  },
+  {
+   "round": 24195,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 0.9999999999999996
+   }
+  },
+  {
+   "round": 24196,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 0.9999999999999996
+   }
+  },
+  {
+   "round": 24197,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 0.9999999999999996
+   }
+  },
+  {
+   "round": 24198,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 0.9999999999999996
+   }
+  },
+  {
+   "round": 24199,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 0.9999999999999999
+   }
+  },
+  {
+   "round": 24200,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24201,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24202,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24203,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24204,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24205,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24206,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24207,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24208,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24209,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24210,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24211,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24212,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24213,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24214,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24215,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24216,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24217,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24218,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24219,
+   "scoring": 2,
+   "new_shares": [
+    {
+     "key": "coingecko/price?symbol=NEAR",
+     "holder": null
+    }
+   ],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24220,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24221,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24222,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24223,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24224,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24225,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24226,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24227,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24228,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24229,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24230,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24231,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24232,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24233,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24234,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24235,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24236,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24237,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24238,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24239,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24240,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24241,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24242,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24243,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24244,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24245,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24246,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24247,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24248,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24249,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24250,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24251,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24252,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24253,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24254,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24255,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24256,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24257,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24258,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24259,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24260,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24261,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24262,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24263,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24264,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24265,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24266,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24267,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24268,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24269,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24270,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24271,
+   "scoring": 2,
+   "new_shares": [
+    {
+     "key": "coingecko/price?symbol=DOT",
+     "holder": null
+    }
+   ],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24272,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24273,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24274,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24275,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24276,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24277,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24278,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24279,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24280,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24281,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24282,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24283,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24284,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24285,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24286,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24287,
+   "scoring": 2,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24288,
+   "scoring": 4,
+   "new_shares": [
+    {
+     "key": "nager/business_day?country=JP,date=2026-09-22",
+     "holder": 5
+    },
+    {
+     "key": "nager/business_day?country=JP,date=2027-03-22",
+     "holder": 5
+    }
+   ],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "5": 1.0
+   },
+   "weights_v9": {
+    "0": 0.3333333333333333,
+    "5": 0.6666666666666666
+   }
+  },
+  {
+   "round": 24289,
+   "scoring": 4,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "5": 1.0
+   },
+   "weights_v9": {
+    "0": 0.3333333333333333,
+    "5": 0.6666666666666666
+   }
+  },
+  {
+   "round": 24290,
+   "scoring": 4,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "5": 1.0
+   },
+   "weights_v9": {
+    "0": 0.3333333333333333,
+    "5": 0.6666666666666666
+   }
+  },
+  {
+   "round": 24291,
+   "scoring": 5,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "5": 1.0
+   },
+   "weights_v9": {
+    "0": 0.3333333333333333,
+    "5": 0.6666666666666666
+   }
+  },
+  {
+   "round": 24292,
+   "scoring": 5,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "5": 1.0
+   },
+   "weights_v9": {
+    "0": 0.3333333333333333,
+    "5": 0.6666666666666666
+   }
+  },
+  {
+   "round": 24293,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "5": 1.0
+   },
+   "weights_v9": {
+    "0": 0.3333333333333333,
+    "5": 0.6666666666666666
+   }
+  },
+  {
+   "round": 24294,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "5": 1.0
+   },
+   "weights_v9": {
+    "0": 0.3333333333333333,
+    "5": 0.6666666666666666
+   }
+  },
+  {
+   "round": 24295,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "5": 1.0
+   },
+   "weights_v9": {
+    "5": 1.0
+   }
+  },
+  {
+   "round": 24296,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "5": 1.0
+   },
+   "weights_v9": {
+    "5": 1.0
+   }
+  },
+  {
+   "round": 24297,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "5": 1.0
+   },
+   "weights_v9": {
+    "5": 1.0
+   }
+  },
+  {
+   "round": 24298,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "5": 1.0
+   },
+   "weights_v9": {
+    "5": 1.0
+   }
+  },
+  {
+   "round": 24299,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "5": 1.0
+   },
+   "weights_v9": {
+    "5": 1.0
+   }
+  },
+  {
+   "round": 24300,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "4": 1.0
+   },
+   "weights_v8": {
+    "5": 1.0
+   },
+   "weights_v9": {
+    "5": 1.0
+   }
+  },
+  {
+   "round": 24301,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "5": 1.0
+   },
+   "weights_v8": {
+    "5": 1.0
+   },
+   "weights_v9": {
+    "5": 1.0
+   }
+  },
+  {
+   "round": 24302,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "5": 1.0
+   },
+   "weights_v8": {
+    "5": 1.0
+   },
+   "weights_v9": {
+    "5": 1.0
+   }
+  },
+  {
+   "round": 24303,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "5": 1.0
+   },
+   "weights_v8": {
+    "5": 1.0
+   },
+   "weights_v9": {
+    "5": 1.0
+   }
+  },
+  {
+   "round": 24304,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "5": 1.0
+   },
+   "weights_v8": {
+    "5": 1.0
+   },
+   "weights_v9": {
+    "5": 1.0
+   }
+  },
+  {
+   "round": 24305,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "5": 1.0
+   },
+   "weights_v8": {
+    "5": 1.0
+   },
+   "weights_v9": {
+    "5": 1.0
+   }
+  },
+  {
+   "round": 24306,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "5": 1.0
+   },
+   "weights_v8": {
+    "5": 1.0
+   },
+   "weights_v9": {
+    "5": 1.0
+   }
+  },
+  {
+   "round": 24307,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "5": 1.0
+   },
+   "weights_v8": {
+    "5": 1.0
+   },
+   "weights_v9": {
+    "5": 1.0
+   }
+  },
+  {
+   "round": 24308,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "5": 1.0
+   },
+   "weights_v8": {
+    "5": 1.0
+   },
+   "weights_v9": {
+    "5": 1.0
+   }
+  },
+  {
+   "round": 24309,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "5": 1.0
+   },
+   "weights_v8": {
+    "5": 1.0
+   },
+   "weights_v9": {
+    "5": 1.0
+   }
+  },
+  {
+   "round": 24310,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "5": 1.0
+   },
+   "weights_v8": {
+    "5": 1.0
+   },
+   "weights_v9": {
+    "5": 1.0
+   }
+  },
+  {
+   "round": 24311,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "5": 1.0
+   },
+   "weights_v8": {
+    "5": 1.0
+   },
+   "weights_v9": {
+    "5": 1.0
+   }
+  },
+  {
+   "round": 24312,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24313,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24314,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24315,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24316,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24317,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24318,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24319,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24320,
+   "scoring": 6,
+   "new_shares": [
+    {
+     "key": "coingecko/price?symbol=TAO",
+     "holder": null
+    }
+   ],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24321,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24322,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24323,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24324,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24325,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24326,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24327,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24328,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24329,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24330,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24331,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24332,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24333,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24334,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24335,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24336,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24337,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24338,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24339,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24340,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24341,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24342,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24343,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24344,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24345,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24346,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24347,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24348,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24349,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24350,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24351,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24352,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24353,
+   "scoring": 6,
+   "new_shares": [
+    {
+     "key": "openholidays/business_day?country=FR-MF,date=2026-05-27",
+     "holder": 6
+    },
+    {
+     "key": "openholidays/business_day?country=FR-MF,date=2026-05-28",
+     "holder": 6
+    },
+    {
+     "key": "openholidays/business_day?country=FR-MF,date=2027-05-27",
+     "holder": 6
+    },
+    {
+     "key": "openholidays/business_day?country=FR-MF,date=2027-05-28",
+     "holder": 6
+    }
+   ],
+   "weights_set": {
+    "6": 1.0
+   },
+   "weights_v8": {
+    "6": 1.0
+   },
+   "weights_v9": {
+    "6": 1.0
+   }
+  },
+  {
+   "round": 24354,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "6": 1.0
+   },
+   "weights_v8": {
+    "6": 1.0
+   },
+   "weights_v9": {
+    "6": 1.0
+   }
+  },
+  {
+   "round": 24355,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "6": 1.0
+   },
+   "weights_v8": {
+    "6": 1.0
+   },
+   "weights_v9": {
+    "6": 1.0
+   }
+  },
+  {
+   "round": 24356,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "6": 1.0
+   },
+   "weights_v8": {
+    "6": 1.0
+   },
+   "weights_v9": {
+    "6": 1.0
+   }
+  },
+  {
+   "round": 24357,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "6": 1.0
+   },
+   "weights_v8": {
+    "6": 1.0
+   },
+   "weights_v9": {
+    "6": 1.0
+   }
+  },
+  {
+   "round": 24358,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "6": 1.0
+   },
+   "weights_v8": {
+    "6": 1.0
+   },
+   "weights_v9": {
+    "6": 1.0
+   }
+  },
+  {
+   "round": 24359,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "6": 1.0
+   },
+   "weights_v8": {
+    "6": 1.0
+   },
+   "weights_v9": {
+    "6": 1.0
+   }
+  },
+  {
+   "round": 24360,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "6": 1.0
+   },
+   "weights_v8": {
+    "6": 1.0
+   },
+   "weights_v9": {
+    "6": 1.0
+   }
+  },
+  {
+   "round": 24361,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "6": 1.0
+   },
+   "weights_v8": {
+    "6": 1.0
+   },
+   "weights_v9": {
+    "6": 1.0
+   }
+  },
+  {
+   "round": 24362,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "6": 1.0
+   },
+   "weights_v8": {
+    "6": 1.0
+   },
+   "weights_v9": {
+    "6": 1.0
+   }
+  },
+  {
+   "round": 24363,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "6": 1.0
+   },
+   "weights_v8": {
+    "6": 1.0
+   },
+   "weights_v9": {
+    "6": 1.0
+   }
+  },
+  {
+   "round": 24364,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "6": 1.0
+   },
+   "weights_v8": {
+    "6": 1.0
+   },
+   "weights_v9": {
+    "6": 1.0
+   }
+  },
+  {
+   "round": 24365,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "6": 1.0
+   },
+   "weights_v8": {
+    "6": 1.0
+   },
+   "weights_v9": {
+    "6": 1.0
+   }
+  },
+  {
+   "round": 24366,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "6": 1.0
+   },
+   "weights_v8": {
+    "6": 1.0
+   },
+   "weights_v9": {
+    "6": 1.0
+   }
+  },
+  {
+   "round": 24367,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "6": 1.0
+   },
+   "weights_v8": {
+    "6": 1.0
+   },
+   "weights_v9": {
+    "6": 1.0
+   }
+  },
+  {
+   "round": 24368,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "6": 1.0
+   },
+   "weights_v8": {
+    "6": 1.0
+   },
+   "weights_v9": {
+    "6": 1.0
+   }
+  },
+  {
+   "round": 24369,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "6": 1.0
+   },
+   "weights_v8": {
+    "6": 1.0
+   },
+   "weights_v9": {
+    "6": 1.0
+   }
+  },
+  {
+   "round": 24370,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "6": 1.0
+   },
+   "weights_v8": {
+    "6": 1.0
+   },
+   "weights_v9": {
+    "6": 1.0
+   }
+  },
+  {
+   "round": 24371,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "6": 1.0
+   },
+   "weights_v8": {
+    "6": 1.0
+   },
+   "weights_v9": {
+    "6": 1.0
+   }
+  },
+  {
+   "round": 24372,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "6": 1.0
+   },
+   "weights_v8": {
+    "6": 1.0
+   },
+   "weights_v9": {
+    "6": 1.0
+   }
+  },
+  {
+   "round": 24373,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "6": 1.0
+   },
+   "weights_v8": {
+    "6": 1.0
+   },
+   "weights_v9": {
+    "6": 1.0
+   }
+  },
+  {
+   "round": 24374,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "6": 1.0
+   },
+   "weights_v8": {
+    "6": 1.0
+   },
+   "weights_v9": {
+    "6": 1.0
+   }
+  },
+  {
+   "round": 24375,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "6": 1.0
+   },
+   "weights_v8": {
+    "6": 1.0
+   },
+   "weights_v9": {
+    "6": 1.0
+   }
+  },
+  {
+   "round": 24376,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "6": 1.0
+   },
+   "weights_v8": {
+    "6": 1.0
+   },
+   "weights_v9": {
+    "6": 1.0
+   }
+  },
+  {
+   "round": 24377,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24378,
+   "scoring": 6,
+   "new_shares": [
+    {
+     "key": "coingecko/price?symbol=NEAR",
+     "holder": null
+    }
+   ],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24379,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24380,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24381,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24382,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24383,
+   "scoring": 6,
+   "new_shares": [
+    {
+     "key": "coingecko/price?symbol=DOT",
+     "holder": null
+    },
+    {
+     "key": "coingecko/price?symbol=INJ",
+     "holder": null
+    },
+    {
+     "key": "coingecko/price?symbol=LINK",
+     "holder": null
+    },
+    {
+     "key": "coingecko/price?symbol=OP",
+     "holder": null
+    }
+   ],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24384,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24385,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24386,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24387,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24388,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24389,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24390,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24391,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24392,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24393,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24394,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24395,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24396,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24397,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24398,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24399,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24400,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24401,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24402,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24403,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24404,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24405,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24406,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24407,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24408,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24409,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24410,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24411,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24412,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24413,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24414,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24415,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24416,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24417,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24418,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24419,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24420,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24421,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24422,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24423,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24424,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24425,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24426,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24427,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  },
+  {
+   "round": 24428,
+   "scoring": 6,
+   "new_shares": [],
+   "weights_set": {
+    "0": 1.0
+   },
+   "weights_v8": {
+    "0": 1.0
+   },
+   "weights_v9": {
+    "0": 1.0
+   }
+  }
+ ]
+}

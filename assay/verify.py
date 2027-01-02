@@ -29,7 +29,8 @@ import sys
 from pathlib import Path
 
 from .protocol import exam_seed, mutation_for
-from .validator.scorer import ledger_after, round_weights, rules_for, score_run
+from .validator.scorer import (ledger_after, round_shares, round_weights, rules_for, score_run, share_records, share_weights,
+                               shares_after)
 
 
 def read_log(logs: Path, run: str) -> dict | None:
@@ -120,10 +121,15 @@ def verify_round(report: dict, logs: Path, netuid: int, previous: dict | None = 
         bad = check_mutants(log, seed)
         if bad:
             return MISMATCH, [f"{label}: {bad}"]
-        got = score_run(log, rules_for(scoring), known, int(report["round"])).score
+        run = score_run(log, rules_for(scoring), known, int(report["round"]))
+        got = run.score
         reported = (entry.get("score") or {}).get("score")
         if reported is None or not math.isclose(got, reported, rel_tol=1e-9, abs_tol=1e-12):
             return MISMATCH, [f"{label}: rescored {got} but the report says {reported}"]
+        if scoring >= 9:  # shares follow from the gate and the errors found, so those must match too
+            said = entry.get("score") or {}
+            if bool(said.get("gate")) != run.gate or sorted(said.get("real_defects") or []) != sorted(run.real_defects):
+                return MISMATCH, [f"{label}: rescored gate/errors {run.gate} {run.real_defects} differ from the report"]
         if label == "baseline":
             baseline = got
         else:
@@ -135,7 +141,20 @@ def verify_round(report: dict, logs: Path, netuid: int, previous: dict | None = 
     if scoring >= 8:  # the owner's hunters are scored but never weighted
         owner = {int(u) for u in report.get("owner_uids") or []}
         scores = {u: s for u, s in scores.items() if u not in owner}
-    weights = round_weights(scores, baseline or 0.0, {u: first_seen.get(u, 2**62) for u in scores})
+    if scoring >= 9:
+        rnd = int(report["round"])
+        if previous is not None:
+            carried = shares_after(previous, rnd)
+        else:
+            carried = shares_after({**report, "scoring": 9}, rnd)
+            carried = [s for s in carried if s.round < rnd]
+            notes.append("earlier shares taken from the report (previous round not given)")
+        shares = carried + round_shares(report, known or {}, {int(u) for u in report.get("owner_uids") or []})
+        if share_records(shares) != (report.get("shares") or []):
+            return MISMATCH, notes + [f"shares recomputed {share_records(shares)} but the report says {report.get('shares')}"]
+        weights = share_weights(shares, rnd)
+    else:
+        weights = round_weights(scores, baseline or 0.0, {u: first_seen.get(u, 2**62) for u in scores})
     reported_w = {int(k): float(v) for k, v in (report.get("weights") or {}).items()}
     if weights != reported_w:
         return MISMATCH, notes + [f"weights recomputed {weights} but the report says {reported_w}"]

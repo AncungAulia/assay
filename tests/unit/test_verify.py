@@ -173,3 +173,59 @@ def test_v8_owner_uids_are_scored_but_never_weighted(tmp_path):
     owner = {4}
     assert round_weights(scores, 1.0) == {4: 1.0}                           # before v8 the owner's hunter won
     assert round_weights({u: s for u, s in scores.items() if u not in owner}, 1.0) == {6: 1.0}
+
+
+def make_v9_round(d):
+    """The same round scored with v9: shares instead of winner-take-all."""
+    from assay.validator.scorer import round_shares, rules_for, share_records, share_weights
+
+    r = make_round(d)
+    r.update(scoring=9, known_defects={}, owner_uids=[])
+    for entry in [r["baseline"]] + [m for m in r["miners"].values() if m.get("status") == "evaluated"]:
+        log = {"calls": [], "findings": []}
+        with (d / f"{entry['run']}.jsonl").open() as f:
+            for line in f:
+                rec = json.loads(line)
+                if rec["type"] == "call":
+                    log["calls"].append({k: v for k, v in rec.items() if k != "type"})
+                elif rec["type"] == "findings":
+                    log["findings"] = rec["findings"]
+        s = score_run(log, rules_for(9), {}, ROUND)
+        entry["score"] = {"score": s.score, "gate": s.gate, "real_defects": s.real_defects}
+    shares = round_shares(r, {}, set())
+    r["shares"] = share_records(shares)
+    r["weights"] = {str(k): v for k, v in share_weights(shares, ROUND).items()}
+    return r
+
+
+def test_v9_round_with_shares_matches(tmp_path):
+    from assay.verify import MATCH
+    r = make_v9_round(tmp_path)
+    assert [s["holder"] for s in r["shares"]] == [4, 4] and r["weights"] == {"4": 1.0}
+    status, notes = verify_round(r, tmp_path, NETUID)
+    assert status == MATCH, notes
+
+
+def test_v9_a_share_given_to_the_wrong_miner_is_caught(tmp_path):
+    from assay.verify import MISMATCH
+    r = make_v9_round(tmp_path)
+    r["shares"][0]["holder"] = 3
+    status, notes = verify_round(r, tmp_path, NETUID)
+    assert status == MISMATCH and "shares recomputed" in notes[-1]
+
+
+def test_v9_an_invented_error_is_caught(tmp_path):
+    from assay.verify import MISMATCH
+    r = make_v9_round(tmp_path)
+    r["miners"]["4"]["score"]["real_defects"].append("beta/price?symbol=S9")
+    status, notes = verify_round(r, tmp_path, NETUID)
+    assert status == MISMATCH and "gate/errors" in notes[-1]
+
+
+def test_v9_shares_carry_over_from_the_previous_round(tmp_path):
+    from assay.validator.scorer import shares_after
+    prev = {"round": ROUND - 1, "scoring": 9, "shares": [
+        {"key": "old", "round": ROUND - 24, "holder": 6, "worth": 1.0},   # out of the window now
+        {"key": "new", "round": ROUND - 23, "holder": 7, "worth": 1.0}]}
+    assert [s.key for s in shares_after(prev, ROUND)] == ["new"]
+    assert shares_after({**prev, "scoring": 8}, ROUND) == []             # shares start at the first v9 round
