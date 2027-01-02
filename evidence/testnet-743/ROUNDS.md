@@ -1,6 +1,6 @@
 # Testnet rounds (netuid 743)
 
-Generated 2026-12-28 05:25 UTC by `python scripts/rounds_summary.py` from the validator's own round reports (`rounds/`) and the proxy logs of every run (`proxy/`).
+Generated 2027-01-02 07:48 UTC by `python scripts/rounds_summary.py` from the validator's own round reports (`rounds/`) and the proxy logs of every run (`proxy/`).
 
 Check any of it yourself, offline, with only this repository:
 
@@ -11,13 +11,13 @@ python -m assay.verify evidence/testnet-743/rounds --logs evidence/testnet-743/p
 
 ## Summary
 
-- Rounds 24175 to 24326 (152 rounds, about 72 minutes each), no gaps.
-- Weights set on chain in 151 of 152 rounds.
-- Recomputed from the published files: **149 MATCH, 0 MISMATCH, 3 INCOMPLETE** (incomplete = a file needed for the check is missing; see the table).
-- Since scoring v2 (round 24187, only third-party errors are paid): 140 rounds, champion uid 4 in 114, burned (no miner earned a score) in 15, uid 5 in 11.
-- Third-party errors the champion reported in those rounds: `nager/business_day?country=JP,date=2027-03-22` (125 rounds), `nager/business_day?country=JP,date=2026-09-22` (124 rounds), `nager/business_day?country=GB-SCT,date=2027-01-04` (2 rounds).
-- Code-copy rejections by the AST fingerprint: 140 miner-rounds. Miners stopped by the recall/precision gate: 151 miner-rounds.
-- Miners: uid 1 to 4 are run by the subnet owner (an honest hunter, a renamed copy, a spammer and the blind-test hunter). uid 5 is an outside miner (from round 24287) with its own open-source hunter.
+- Rounds 24175 to 24428 (254 rounds, about 72 minutes each), no gaps.
+- Weights set on chain in 253 of 254 rounds.
+- Recomputed from the published files: **251 MATCH, 0 MISMATCH, 3 INCOMPLETE** (incomplete = a file needed for the check is missing; see the table).
+- Since scoring v2 (round 24187, only third-party errors are paid): 242 rounds, champion uid 4 in 114, burned (no miner earned a score) in 93, uid 6 in 24, uid 5 in 11.
+- Third-party errors the champion reported in those rounds: `nager/business_day?country=JP,date=2027-03-22` (149 rounds), `nager/business_day?country=JP,date=2026-09-22` (148 rounds), `nager/business_day?country=GB-SCT,date=2027-01-04` (26 rounds), `openholidays/business_day?country=FR-MF,date=2026-05-27` (24 rounds), `openholidays/business_day?country=FR-MF,date=2026-05-28` (24 rounds), `openholidays/business_day?country=FR-MF,date=2027-05-27` (24 rounds), `openholidays/business_day?country=FR-MF,date=2027-05-28` (24 rounds).
+- Code-copy rejections by the AST fingerprint: 242 miner-rounds. Miners stopped by the recall/precision gate: 262 miner-rounds.
+- Miners: uid 1 to 4 are run by the subnet owner (an honest hunter, a renamed copy, a spammer and the blind-test hunter). uid 5, 6 and 7 are outside miners, each with its own open-source hunter written from the public guide (from rounds 24287, 24353 and 24411). From scoring v8 (round 24453) the owner's uids are scored but never weighted.
 
 ## Every round
 
@@ -175,3 +175,105 @@ python -m assay.verify evidence/testnet-743/rounds --logs evidence/testnet-743/p
 | 24324 | 8756640 | 0 | 0 | burned | yes | MATCH |  |
 | 24325 | 8757000 | 0 | 0 | burned | yes | MATCH |  |
 | 24326 | 8757360 | 0 | 0 | burned | yes | MATCH |  |
+| 24327 | 8757720 | 0 | 0 | burned | yes | MATCH |  |
+| 24328 | 8758080 | 0 | 0 | burned | yes | MATCH |  |
+| 24329 | 8758440 | 0 | 0 | burned | yes | MATCH |  |
+| 24330 | 8758800 | 0 | 0 | burned | yes | MATCH |  |
+| 24331 | 8759160 | 0 | 0 | burned | yes | MATCH |  |
+| 24332 | 8759520 | 0 | 0 | burned | yes | MATCH |  |
+| 24333 | 8759880 | 0 | 0 | burned | yes | MATCH |  |
+| 24334 | 8760241 | 0 | 0 | burned | yes | MATCH |  |
+| 24335 | 8760600 | 0 | 0 | burned | yes | MATCH |  |
+| 24336 | 8760960 | 0 | 0 | burned | yes | MATCH |  |
+| 24337 | 8761320 | 0 | 0 | burned | yes | MATCH |  |
+| 24338 | 8761680 | 0 | 0 | burned | yes | MATCH |  |
+| 24339 | 8762040 | 0 | 0 | burned | yes | MATCH |  |
+| 24340 | 8762400 | 0 | 0 | burned | yes | MATCH |  |
+| 24341 | 8762760 | 0 | 0 | burned | yes | MATCH |  |
+| 24342 | 8763120 | 0 | 0 | burned | yes | MATCH |  |
+| 24343 | 8763480 | 0 | 0 | burned | yes | MATCH |  |
+| 24344 | 8763840 | 0 | 0 | burned | yes | MATCH |  |
+| 24345 | 8764200 | 0 | 0 | burned | yes | MATCH |  |
+| 24346 | 8764560 | 0 | 0 | burned | yes | MATCH |  |
+| 24347 | 8764920 | 0 | 0 | burned | yes | MATCH |  |
+| 24348 | 8765280 | 0 | 0 | burned | yes | MATCH |  |
+| 24349 | 8765640 | 0 | 0 | burned | yes | MATCH |  |
+| 24350 | 8766000 | 0 | 0 | burned | yes | MATCH |  |
+| 24351 | 8766360 | 0 | 0 | burned | yes | MATCH |  |
+| 24352 | 8766720 | 0 | 0 | burned | yes | MATCH |  |
+| 24353 | 8767080 | 6 | 0 | 4 | yes | MATCH |  |
+| 24354 | 8767440 | 6 | 0 | 4 | yes | MATCH |  |
+| 24355 | 8767800 | 6 | 0 | 3.89189 | yes | MATCH |  |
+| 24356 | 8768160 | 6 | 0 | 3.88889 | yes | MATCH |  |
+| 24357 | 8768520 | 6 | 0 | 3.89189 | yes | MATCH |  |
+| 24358 | 8768880 | 6 | 0 | 4 | yes | MATCH |  |
+| 24359 | 8769240 | 6 | 0 | 4 | yes | MATCH |  |
+| 24360 | 8769600 | 6 | 0 | 3.89474 | yes | MATCH |  |
+| 24361 | 8769960 | 6 | 0 | 4 | yes | MATCH |  |
+| 24362 | 8770320 | 6 | 0 | 4 | yes | MATCH |  |
+| 24363 | 8770680 | 6 | 0 | 4 | yes | MATCH |  |
+| 24364 | 8771040 | 6 | 0 | 3.88235 | yes | MATCH |  |
+| 24365 | 8771400 | 6 | 0 | 4 | yes | MATCH |  |
+| 24366 | 8771760 | 6 | 0 | 4 | yes | MATCH |  |
+| 24367 | 8772120 | 6 | 0 | 4 | yes | MATCH |  |
+| 24368 | 8772480 | 6 | 0 | 4 | yes | MATCH |  |
+| 24369 | 8772840 | 6 | 0 | 4 | yes | MATCH |  |
+| 24370 | 8773200 | 6 | 0 | 4 | yes | MATCH |  |
+| 24371 | 8773560 | 6 | 0 | 4 | yes | MATCH |  |
+| 24372 | 8773920 | 6 | 0 | 4 | yes | MATCH |  |
+| 24373 | 8774280 | 6 | 0 | 3.89189 | yes | MATCH |  |
+| 24374 | 8774640 | 6 | 0 | 4 | yes | MATCH |  |
+| 24375 | 8775000 | 6 | 0 | 3.89189 | yes | MATCH |  |
+| 24376 | 8775360 | 6 | 0 | 4 | yes | MATCH |  |
+| 24377 | 8775720 | 0 | 0 | burned | yes | MATCH |  |
+| 24378 | 8776080 | 0 | 0.897507 | burned | yes | MATCH |  |
+| 24379 | 8776440 | 0 | 0 | burned | yes | MATCH |  |
+| 24380 | 8776800 | 0 | 0 | burned | yes | MATCH |  |
+| 24381 | 8777160 | 0 | 0 | burned | yes | MATCH |  |
+| 24382 | 8777520 | 0 | 0 | burned | yes | MATCH |  |
+| 24383 | 8777880 | 0 | 1.88082 | burned | yes | MATCH |  |
+| 24384 | 8778240 | 0 | 0 | burned | yes | MATCH |  |
+| 24385 | 8778600 | 0 | 0 | burned | yes | MATCH |  |
+| 24386 | 8778960 | 0 | 0 | burned | yes | MATCH |  |
+| 24387 | 8779320 | 0 | 0 | burned | yes | MATCH |  |
+| 24388 | 8779680 | 0 | 0 | burned | yes | MATCH |  |
+| 24389 | 8780040 | 0 | 0 | burned | yes | MATCH |  |
+| 24390 | 8780400 | 0 | 0 | burned | yes | MATCH |  |
+| 24391 | 8780760 | 0 | 0 | burned | yes | MATCH |  |
+| 24392 | 8781120 | 0 | 0 | burned | yes | MATCH |  |
+| 24393 | 8781480 | 0 | 0 | burned | yes | MATCH |  |
+| 24394 | 8781840 | 0 | 0 | burned | yes | MATCH |  |
+| 24395 | 8782200 | 0 | 1 | burned | yes | MATCH |  |
+| 24396 | 8782560 | 0 | 0 | burned | yes | MATCH |  |
+| 24397 | 8782920 | 0 | 0 | burned | yes | MATCH |  |
+| 24398 | 8783280 | 0 | 0 | burned | yes | MATCH |  |
+| 24399 | 8783640 | 0 | 0 | burned | yes | MATCH |  |
+| 24400 | 8784000 | 0 | 0 | burned | yes | MATCH |  |
+| 24401 | 8784360 | 0 | 0 | burned | yes | MATCH |  |
+| 24402 | 8784720 | 0 | 0 | burned | yes | MATCH |  |
+| 24403 | 8785080 | 0 | 0 | burned | yes | MATCH |  |
+| 24404 | 8785440 | 0 | 0 | burned | yes | MATCH |  |
+| 24405 | 8785800 | 0 | 0 | burned | yes | MATCH |  |
+| 24406 | 8786160 | 0 | 0 | burned | yes | MATCH |  |
+| 24407 | 8786520 | 0 | 0 | burned | yes | MATCH |  |
+| 24408 | 8786880 | 0 | 0 | burned | yes | MATCH |  |
+| 24409 | 8787240 | 0 | 0 | burned | yes | MATCH |  |
+| 24410 | 8787600 | 0 | 0 | burned | yes | MATCH |  |
+| 24411 | 8787960 | 0 | 0 | burned | yes | MATCH |  |
+| 24412 | 8788320 | 0 | 0 | burned | yes | MATCH |  |
+| 24413 | 8788680 | 0 | 0 | burned | yes | MATCH |  |
+| 24414 | 8789040 | 0 | 0 | burned | yes | MATCH |  |
+| 24415 | 8789400 | 0 | 0 | burned | yes | MATCH |  |
+| 24416 | 8789760 | 0 | 0 | burned | yes | MATCH |  |
+| 24417 | 8790120 | 0 | 0 | burned | yes | MATCH |  |
+| 24418 | 8790480 | 0 | 0 | burned | yes | MATCH |  |
+| 24419 | 8790840 | 0 | 0 | burned | yes | MATCH |  |
+| 24420 | 8791200 | 0 | 0 | burned | yes | MATCH |  |
+| 24421 | 8791560 | 0 | 0 | burned | yes | MATCH |  |
+| 24422 | 8791920 | 0 | 0 | burned | yes | MATCH |  |
+| 24423 | 8792280 | 0 | 0 | burned | yes | MATCH |  |
+| 24424 | 8792640 | 0 | 0 | burned | yes | MATCH |  |
+| 24425 | 8793000 | 0 | 0 | burned | yes | MATCH |  |
+| 24426 | 8793360 | 0 | 0 | burned | yes | MATCH |  |
+| 24427 | 8793720 | 0 | 0 | burned | yes | MATCH |  |
+| 24428 | 8794080 | 0 | 0 | burned | yes | MATCH |  |

@@ -79,7 +79,8 @@ def main() -> None:
         + ", ".join(f"`{k}` ({n} rounds)" for k, n in found.most_common()) + ".",
         f"- Code-copy rejections by the AST fingerprint: {dup} miner-rounds. Miners stopped by the recall/precision gate: {gated} miner-rounds.",
         "- Miners: uid 1 to 4 are run by the subnet owner (an honest hunter, a renamed copy, a spammer and the blind-test hunter). "
-        "uid 5 is an outside miner (from round 24287) with its own open-source hunter.",
+        "uid 5, 6 and 7 are outside miners, each with its own open-source hunter written from the public guide "
+        "(from rounds 24287, 24353 and 24411). From scoring v8 (round 24453) the owner's uids are scored but never weighted.",
         "",
         "## Every round",
         "",
