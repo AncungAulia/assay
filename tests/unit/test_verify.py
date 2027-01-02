@@ -165,3 +165,11 @@ def test_v7_clean_streaks_must_follow_from_the_previous_round(tmp_path):
     finally:
         v.exam_seed = orig
     assert status == MISMATCH and "clean streaks" in notes[0] and "'k': 4" in notes[0]
+
+
+def test_v8_owner_uids_are_scored_but_never_weighted(tmp_path):
+    from assay.validator.scorer import round_weights
+    scores = {4: 2.0, 6: 1.5}
+    owner = {4}
+    assert round_weights(scores, 1.0) == {4: 1.0}                           # before v8 the owner's hunter won
+    assert round_weights({u: s for u, s in scores.items() if u not in owner}, 1.0) == {6: 1.0}

@@ -351,3 +351,24 @@ def test_v7_leaves_v6_rounds_unchanged():
     from assay.validator.scorer import known_after, ledger_after
     rep = _v7_report(50, {"a": 40}, {"a": 23}, clean=["a"], scoring=6)
     assert ledger_after(rep) == ({"a": 40}, {}) and known_after(rep) == {"a": 40}
+
+
+def test_v8_practice_errors_no_longer_cover_for_gambled_claims():
+    """Found in review: each practice seller error was a free correct claim in precision."""
+    from assay.validator.scorer import rules_for
+    calls = [call("m1", 108.0, mutant=True), call("m2", 93.0, mutant=True, symbol="ETH")]
+    calls += [dict(call(f"p{i}", 104.0, symbol=f"P{i}", target="delta"), practice=True) for i in range(5)]
+    calls += [call(f"g{i}", 100.0, symbol=f"G{i}", target="coingecko") for i in range(3)]  # 3 gambles, all wrong
+    log = log_with([c["call_id"] for c in calls], calls)
+    old = score_run(log, rules_for(7))
+    assert old.precision == pytest.approx(7 / 10) and old.gate             # practice padded it past 0.6
+    new = score_run(log, rules_for(8))
+    assert new.precision == pytest.approx(2 / 5) and not new.gate           # practice claims are neutral now
+    assert new.practice_defects == old.practice_defects and len(new.practice_defects) == 5
+
+
+def test_v8_an_honest_hunter_that_also_reports_practice_errors_is_unchanged():
+    from assay.validator.scorer import rules_for
+    calls = CALLS + [dict(call("p1", 104.0, symbol="ARB", target="epsilon"), practice=True)]
+    s = score_run(log_with(["m1", "m2", "r1", "p1"], calls), rules_for(8))
+    assert (s.precision, s.gate, s.score) == (1.0, True, 1.0)

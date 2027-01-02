@@ -72,6 +72,10 @@ class Rules:
     # new discovery. Prices are wrong for a minute and then right again; a lasting calendar error never
     # reopens, because it is never answered correctly. 0 = never (before v7).
     reopen_after: int = 0
+    # scoring v8 (found in review): errors of the practice sellers (run by the subnet itself) no longer count
+    # as correct claims in precision. They are easy, known and free, so up to ~26 of them could cover for
+    # gambled claims about real sellers. A practice claim is now neutral: neither right nor wrong. Before v8: False.
+    practice_out_of_precision: bool = True
 
 
 @dataclass
@@ -219,7 +223,10 @@ def score_run(log: dict, rules: Rules = Rules(), known: dict[str, int] | None = 
     planted = len(planted_ids)
     recall = caught / planted if planted else 0.0
     distinct = caught + len(found)
-    counted = distinct if rules.distinct_precision else confirmed
+    if rules.distinct_precision:
+        counted = caught + (len(real) if rules.practice_out_of_precision else len(found))
+    else:
+        counted = confirmed
     judged = counted + false + invalid
     precision = counted / judged if judged else 0.0
     gate = planted > 0 and recall >= rules.min_recall and precision >= rules.min_precision
@@ -279,7 +286,7 @@ def rules_for(scoring: int) -> Rules:
     """The rules a round report was scored with (its "scoring" field; reports before v3 have none)."""
     return Rules(distinct_precision=scoring >= 3, fresh_rounds=FRESH_ROUNDS if scoring >= 4 else 0,
                  strict_fields=scoring >= 5, canonical_keys=scoring >= 5, one_claim_per_answer=scoring >= 6,
-                 reopen_after=REOPEN_ROUNDS if scoring >= 7 else 0)
+                 reopen_after=REOPEN_ROUNDS if scoring >= 7 else 0, practice_out_of_precision=scoring >= 8)
 
 
 def round_defects(report: dict) -> set[str]:

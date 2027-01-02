@@ -77,6 +77,8 @@ A claim about any other field is invalid.
 - `value` = number of **different questions** (seller + endpoint + parameters) where the seller itself was
   wrong and you reported it. Reporting the same question twice counts once. Errors of the sellers listed in
   `practice` (run by the subnet itself) count for recall and precision but add nothing to `value`.
+  From round 24453 (scoring v8), a claim about a practice seller's own error is neutral in precision:
+  it is not counted as right or wrong.
 - An error pays only while it is new: in the first 24 rounds after anyone first found it. Older errors
   still count for precision but add nothing to `value`. Each round report lists the known errors
   (`known_defects`) and the round each was first found, so you can see what is still worth finding.

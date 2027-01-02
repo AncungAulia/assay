@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import hashlib
 import json
 import logging
 import os
@@ -51,13 +52,24 @@ log = logging.getLogger("assay.validator")
 ROUND_ATTEMPTS = 3  # give up on a round after this many failures
 CHAIN_TIMEOUT = 120  # seconds; a silent connection counts as a lost one
 BASELINE_DIR = Path(__file__).resolve().parents[2] / "hunters" / "naive"
-SCORING_VERSION = 7  # written into every round report; assay.verify picks the matching rules
-# v7 starts at a round announced in the repository beforehand (docs/SCORING_CHANGES.md); earlier rounds stay v6.
+SCORING_VERSION = 8  # written into every round report; assay.verify picks the matching rules
+# Each version starts at a round announced in the repository beforehand (docs/SCORING_CHANGES.md).
 V7_FROM_ROUND = int(os.environ.get("ASSAY_V7_FROM_ROUND", "0")) or None
+V8_FROM_ROUND = int(os.environ.get("ASSAY_V8_FROM_ROUND", "0")) or None
+# Scoring v8: the subnet owner's coldkeys. Their UIDs (the owner's own example and test hunters) are still
+# run and scored, but never receive weight, so the owner cannot pay itself (docs/SCORING_CHANGES.md).
+OWNER_COLDKEYS = frozenset({
+    "5GnVzi6Ssuj4fpz2kyc85eZgdsJEKEWWi9vexaXFxb6jXCFE",  # subnet owner (UID 0)
+    "5EEydZCq6Zvpr4pwnYz53Z93djF1QiZAAvxUrr1eibcjP7JQ",  # owner's example hunters (UIDs 1-4)
+})
 
 
 def scoring_for_round(rnd: int) -> int:
-    return SCORING_VERSION if V7_FROM_ROUND is not None and rnd >= V7_FROM_ROUND else 6
+    if V8_FROM_ROUND is not None and rnd >= V8_FROM_ROUND:
+        return 8
+    if V7_FROM_ROUND is not None and rnd >= V7_FROM_ROUND:
+        return 7
+    return 6
 
 
 @dataclass
@@ -65,6 +77,7 @@ class Submission:
     hotkey: str
     ref: HunterRef | None
     first_seen: int | None
+    coldkey: str = ""
 
 
 class Validator:
@@ -90,14 +103,20 @@ class Validator:
             if n.uid == 0 or n.hotkey == self.wallet.hotkey.ss58_address:
                 continue
             c = await client.read("channel_commitment", netuid=self.s.netuid, hotkey_ss58=n.hotkey)
-            pending_key = f"{n.hotkey}|pending"
+            pending_prefix = f"{n.hotkey}|pending"
             text, seen = None, None
             if c is not None and c.data:  # plaintext: the chain keeps the commit block
                 text, seen = c.data, c.block
             elif c is not None and c.revealed:  # opened timelock: chain only keeps the reveal block
                 last = c.revealed[-1]
                 text, seen = last.get("data"), int(last.get("block") or block)
-            elif c is not None and c.fields:  # still encrypted: note when we first saw it
+            elif c is not None and c.fields:  # still encrypted: note when we first saw *this* payload
+                # Keyed by the payload itself: replacing a sealed commitment restarts its clock, so an old
+                # sealed placeholder cannot lend its early block to code written later (found in review).
+                blob = hashlib.sha256(json.dumps(c.fields, default=str, sort_keys=True).encode()).hexdigest()[:16]
+                pending_key = f"{pending_prefix}|{blob}"
+                for k in [k for k in self.first_seen if k.startswith(pending_prefix) and k != pending_key]:
+                    del self.first_seen[k]
                 self.first_seen.setdefault(pending_key, block)
             ref = None
             if text:
@@ -107,10 +126,11 @@ class Validator:
                     log.info("uid %s: ignoring commitment (%s)", n.uid, exc)
             if ref is not None:
                 key = f"{n.hotkey}|{ref.encode()}"
-                earliest = min(seen, self.first_seen.pop(pending_key, seen))
+                pending = [self.first_seen.pop(k) for k in [k for k in self.first_seen if k.startswith(pending_prefix)]]
+                earliest = min([seen, *pending])
                 self.first_seen[key] = min(self.first_seen.get(key, earliest), earliest)
                 seen = self.first_seen[key]
-            out[n.uid] = Submission(n.hotkey, ref, seen if ref else None)
+            out[n.uid] = Submission(n.hotkey, ref, seen if ref else None, getattr(n, "coldkey", "") or "")
         self.first_seen_path.write_text(json.dumps(self.first_seen))
         return out
 
@@ -206,6 +226,9 @@ class Validator:
             scores[uid] = result["score"]["score"]
 
         self._admin("DELETE", f"/admin/exams/{exam}")
+        if scoring >= 8:  # the owner's hunters are scored in the report but never weighted
+            report["owner_uids"] = sorted(u for u, sub in subs.items() if sub.coldkey in OWNER_COLDKEYS)
+            scores = {u: sc for u, sc in scores.items() if u not in report["owner_uids"]}
         weights = round_weights(scores, baseline_score, {u: seen_block.get(u, 2**62) for u in scores})
         report["weights"] = weights
         tx = await set_weights(client, self.wallet, self.s.netuid, weights, version_key=self.s.spec_version)

@@ -1,5 +1,34 @@
 # Scoring changes
 
+## Version 8, from round 24453 (announced 2 Jan 2027)
+
+Three fixes for holes found in an independent review of the mechanism.
+
+**1. A sealed commitment's clock restarts when it changes.** Before, the validator noted the first block at
+which a hotkey had *any* sealed (timelocked) commitment, and kept that block when the commitment finally
+opened. So a miner could park a sealed placeholder early, keep replacing it, and finally open one that
+points at a copy of the champion's code. It would count as the earlier submission, the champion would be
+marked as the duplicate, and the copy would take the weight. Now the block is noted per sealed payload:
+replacing it starts the clock again. A sealed commitment that is not replaced keeps its commit block, as
+before. This applies from the validator update on 2 Jan; no miner had a sealed commitment pending then.
+
+**2. Practice errors no longer count in precision.** The practice sellers are run by the subnet itself and
+their errors are easy, known and free. Each one counted as a correct claim in precision, so a hunter could
+report them all (up to about 26) and then gamble on borderline claims about real sellers and still pass
+the 0.6 gate. This is the same kind of padding version 3 closed for a repeated error. A claim about a
+practice error is now neutral: not right, not wrong. It still shows in `practice_defects`.
+
+**3. The owner's hunters are never weighted.** The owner runs example and test hunters (UIDs 1 to 4, on
+the owner's coldkeys listed in `assay/validator/main.py`). They are still run and scored in every report,
+but from version 8 they never receive weight: the round report lists them in `"owner_uids"`, and
+`assay.verify` leaves them out when it recomputes the weights. Before, the owner's blind-test hunter (UID 4)
+was champion in many early rounds.
+
+**Effect on past rounds:** rescoring all 767 version-6 and 7 runs with rule 2, six change. Three are
+the baseline, whose own practice claims had helped it (round 24383: precision 0.69 to 0.54, below the
+gate), and three are the owner's UID 1. No hunter outside the owner's would have won a round it lost.
+Tests: `tests/unit/test_scorer.py`, `tests/unit/test_verify.py`, `tests/unit/test_commitment_clock.py`.
+
 ## Version 7, from round 24433 (announced 2 Jan 2027)
 
 **Before:** the ledger of known errors kept an error forever. Once anyone had found CoinGecko's TAO price

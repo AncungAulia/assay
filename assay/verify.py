@@ -132,6 +132,9 @@ def verify_round(report: dict, logs: Path, netuid: int, previous: dict | None = 
 
     first_seen = {int(u): m.get("first_seen") if m.get("first_seen") is not None else 2**62
                   for u, m in (report.get("miners") or {}).items()}
+    if scoring >= 8:  # the owner's hunters are scored but never weighted
+        owner = {int(u) for u in report.get("owner_uids") or []}
+        scores = {u: s for u, s in scores.items() if u not in owner}
     weights = round_weights(scores, baseline or 0.0, {u: first_seen.get(u, 2**62) for u in scores})
     reported_w = {int(k): float(v) for k, v in (report.get("weights") or {}).items()}
     if weights != reported_w:
