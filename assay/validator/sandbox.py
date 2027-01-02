@@ -62,6 +62,9 @@ def up(admin_token: str, state_dir: str = ".state", world: str = "sim") -> None:
     for name in (PROXY_NAME, TARGETS_NAME):
         _docker("rm", "-f", name, check=False)
     common = ["-d", "--restart", "unless-stopped", "-v", f"{REPO_ROOT}:/app:ro", "-w", "/app"]
+    paid = os.environ.get("PAID_CACHE_DIR")  # paid sellers' purchases (assay/paid.py): read-only, no key in here
+    if paid and Path(paid).is_dir():
+        common += ["-v", f"{Path(paid).resolve()}:/paid:ro", "-e", "PAID_CACHE_DIR=/paid"]
     _docker("run", "--name", TARGETS_NAME, "--network", NET_UP, *common, "-e", f"WORLD={world}",
             RUNTIME_IMAGE, "python", "-m", "uvicorn", "assay.targets.app:app", "--host", "0.0.0.0", "--port", "9000")
     log_dir = (Path(state_dir) / "proxy").resolve()

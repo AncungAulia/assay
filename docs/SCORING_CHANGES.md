@@ -1,5 +1,20 @@
 # Scoring changes
 
+## New targets: paid x402 calendar sellers, from round 24513 (announced 2 Jan 2027)
+
+From round 24513, the `business_day` section of the manifest also lists paid x402 data sellers: APIs that
+agents pay per call, in USDC on Base, for a country's holiday list. They are asked about the regions they
+sell (Japan, Hong Kong, France) for 2026 and 2027, and judged against the same official lists as the free
+calendars. The scoring rules do not change: an error in their answers is a real seller error, and from
+version 9 the first gated hunter to find a new one holds its share.
+
+How the answers are bought: once a day the validator buys each seller's list of a year, under hard caps
+(at most $0.01 a call, $0.25 a day and $3 in all), and every hunter in a round is answered from the latest
+purchase. Each answer names that purchase (`bought_at`, the payment transaction `tx`, the SHA-256 of the
+seller's answer), so anyone can check it on chain. A list bought more than 48 hours ago is not served: the
+call fails, as any unavailable target does. The naive baseline checks prices only, so it does not look at
+these targets. Code: `assay/paid.py`; tests: `tests/unit/test_paid.py`.
+
 ## Version 9, from round 24473 (announced 2 Jan 2027)
 
 **Before:** one winner per round. A miner had to beat the naive baseline and every earlier miner by 10%,

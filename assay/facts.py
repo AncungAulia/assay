@@ -8,19 +8,24 @@ Truth comes from the source that defines it, never from another API vendor:
 - working day, FR and its overseas regions: the French government's holiday API (calendrier.api.gouv.fr)
 - balance:         eth_getBalance / balanceOf on Base, before and after the answer
 
-Two kinds of target answer these questions in live rounds, all free to call:
+Two kinds of target answer these questions in live rounds, free to call:
 two calendar APIs (one that several paid x402 sellers resell, and OpenHolidays), and public Base RPC providers.
 Each calendar is asked only about the regions it says it covers.
+
+Paid x402 calendar sellers are targets too, from the round named in their index (assay/paid.py): the
+validator buys their holiday lists on a schedule and every answer here comes from that purchase.
 """
 
 from __future__ import annotations
 
 import json
+import os
 import re
 import threading
 import time
 import urllib.request
 from datetime import date
+from pathlib import Path
 from typing import Any, Callable
 
 # France and its overseas regions: our code -> (zone at calendrier.api.gouv.fr, OpenHolidays subdivision)
@@ -46,6 +51,29 @@ OPENHOLIDAYS = "https://openholidaysapi.org/PublicHolidays?countryIsoCode=FR&lan
 TRUTH_RPC = "https://mainnet.base.org"
 RPC_TARGETS = {"rpc-publicnode": "https://base-rpc.publicnode.com", "rpc-drpc": "https://base.drpc.org"}
 TARGETS = {**{t: "business_day" for t in CALENDAR_COUNTRIES}, **{t: "balance" for t in RPC_TARGETS}}
+
+# Paid x402 calendar sellers, bought by assay/paid.py into this folder (mounted read-only).
+PAID_DIR = Path(os.environ.get("PAID_CACHE_DIR", "/paid"))
+
+
+def _paid_index() -> dict:
+    try:
+        return json.loads((PAID_DIR / "index.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+PAID = _paid_index()
+PAID_TARGETS = {t: tuple(c for c in s["countries"] if c in COUNTRIES) for t, s in (PAID.get("sellers") or {}).items()}
+PAID_FROM_ROUND = int(PAID.get("from_round") or 0)
+CALENDAR_COUNTRIES.update(PAID_TARGETS)
+TARGETS.update({t: "business_day" for t in PAID_TARGETS})
+
+
+def targets_for(rnd: int | None) -> frozenset[str]:
+    """The fact targets offered in a round: the paid sellers only from their announced round."""
+    late = set(PAID_TARGETS) if rnd is not None and rnd < PAID_FROM_ROUND else set()
+    return frozenset(t for t in TARGETS if t not in late)
 
 
 class FactError(RuntimeError):
@@ -161,6 +189,8 @@ class Facts:
         check_question(country, day)
         if country not in CALENDAR_COUNTRIES.get(target, ()):
             raise FactError("this calendar does not cover that region")
+        if target in PAID_TARGETS:
+            return self._paid_answer(target, country, day)
         if target == "openholidays":
             url = OPENHOLIDAYS.format(y=day[:4])
             rows = self._cached(url, 3600, lambda: json.loads(self.http(url)))
@@ -175,6 +205,19 @@ class Facts:
         region = "GB-ENG" if country == "GB" else country if "-" in country else None
         listed = {h["date"] for h in rows if h.get("global") or (region and region in (h.get("counties") or []))}
         return {"country": country, "date": day, "is_business_day": is_business_day(day, listed), "source_url": url}
+
+    def _paid_answer(self, target: str, country: str, day: str) -> dict:
+        """From the last purchase of this seller's list. None recent enough: the call fails, it is never
+        answered from anything else."""
+        try:
+            bought = json.loads((PAID_DIR / target / f"{country}-{day[:4]}.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError) as exc:
+            raise FactError("no purchase of this list yet") from exc
+        if self.clock() - float(bought["bought_at"]) > float(PAID.get("max_age_s") or 48 * 3600):
+            raise FactError("the last purchase of this list is too old")
+        return {"country": country, "date": day, "is_business_day": is_business_day(day, set(bought["holidays"])),
+                "source_url": bought["url"], "bought_at": bought["bought_at"], "tx": bought.get("tx"),
+                "answer_sha256": bought.get("sha256")}
 
     def ask_balance(self, target: str, address: str, asset: str) -> dict:
         if target not in RPC_TARGETS:

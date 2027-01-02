@@ -92,6 +92,9 @@ A claim about any other field is invalid.
   their first-seen commitment block. If the baseline found it, the share is burned. Your weight is your
   shares divided by all shares over the last 24 rounds (`shares` in the report). So look where the baseline
   does not: one error nobody else found pays, even if the baseline scores higher than you that round.
+- **From round 24513, paid x402 calendar sellers are `business_day` targets too** (see the manifest). Their
+  answers come from the validator's daily purchase of each seller's holiday list, so every answer carries
+  `bought_at`, `tx` and `answer_sha256`. The baseline never asks them.
 - All hunters in a round receive the same answers to the same questions. That includes the exchange
   references: a `ticker` answer may be the one an earlier hunter in the round got, so "price now" can be
   a minute or two old. Before claiming a price that is only a little off, check it with `at` at the

@@ -98,6 +98,7 @@ class Exam:
     tape: dict[tuple, tuple] = field(default_factory=dict)
     replay: dict | None = None  # {"targets": [...], "references": [...], "symbols": [...]}
     countries: tuple[str, ...] = facts.COUNTRIES  # regions offered in this exam's round (facts.countries_for)
+    fact_targets: frozenset[str] = frozenset(facts.TARGETS)  # fact targets offered in this round (facts.targets_for)
 
 
 @dataclass
@@ -278,7 +279,8 @@ def manifest(x_assay_run: str | None = Header(default=None)):
         "references": {s: {e: {"params": list(spec[1])} for e, spec in eps.items()} for s, eps in REFERENCES.items()},
         "practice": sorted(PRACTICE),
         "symbols": SYMBOLS,
-        "facts": _fact_manifest(FACTS, FACT_REFERENCES, _run(x_assay_run).exam.countries),
+        "facts": _fact_manifest({t: e for t, e in FACTS.items() if t in _run(x_assay_run).exam.fact_targets},
+                                FACT_REFERENCES, _run(x_assay_run).exam.countries),
         "tolerance": 0.005,
         "max_calls": MAX_CALLS_PER_RUN,
     }
@@ -290,7 +292,7 @@ def call(target: str, endpoint: str, request: Request, x_assay_run: str | None =
     spec = (("", ("symbol",), ("price",)) if run.exam.replay is not None and target in run.exam.replay["targets"] and endpoint == "price"
             else {**TARGETS, **FACTS}.get(target, {}).get(endpoint) if run.exam.replay is None
             else run.exam.replay["facts"].get(target, {}).get(endpoint))
-    if spec is None:
+    if spec is None or (run.exam.replay is None and target in FACTS and target not in run.exam.fact_targets):
         raise HTTPException(404, "unknown target endpoint")
     path, allowed, numeric = spec
     params = _params(request, allowed)
@@ -377,8 +379,9 @@ def create_run(body: dict = Body(...), x_admin_token: str | None = Header(defaul
     exam = EXAMS.get(exam_id)
     if exam is None:
         rnd = body.get("round")
-        exam = EXAMS[exam_id] = Exam(exam=exam_id, seed=str(body["seed"]),
-                                     countries=facts.countries_for(int(rnd) if rnd is not None else None))
+        rnd = int(rnd) if rnd is not None else None
+        exam = EXAMS[exam_id] = Exam(exam=exam_id, seed=str(body["seed"]), countries=facts.countries_for(rnd),
+                                     fact_targets=facts.targets_for(rnd))
     run = Run(run=str(body["run"]), miner=str(body.get("miner", "")), exam=exam)
     RUNS[run.run] = run
     _log(run, {"type": "start", "miner": run.miner, "t": run.started})
